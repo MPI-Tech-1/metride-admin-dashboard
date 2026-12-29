@@ -22,7 +22,7 @@ export function RoleBadge({
     <Badge
       variant="outline"
       className={cn(
-        "border text-[11px] font-medium uppercase tracking-wide",
+        "border text-xs font-medium uppercase tracking-wide",
         roleStyles[role],
         className
       )}

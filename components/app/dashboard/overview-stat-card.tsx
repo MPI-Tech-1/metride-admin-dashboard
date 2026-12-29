@@ -67,7 +67,7 @@ export function OverviewStatCard({
             {formatTrendPercent(pct)}
           </Badge>
         ) : (
-          <span className="text-[11px] text-muted-foreground">Period trend n/a</span>
+          <span className="text-xs text-muted-foreground">Period trend n/a</span>
         )}
       </CardFooter>
     </Card>

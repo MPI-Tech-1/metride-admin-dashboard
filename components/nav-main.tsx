@@ -122,7 +122,7 @@ export function NavMain({ sections }: { sections: NavSection[] }) {
           key={section.label}
           className={cn(sectionIndex > 0 && "pt-0")}
         >
-          <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-wider text-sidebar-foreground/55">
+          <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-sidebar-foreground/55">
             {section.label}
           </SidebarGroupLabel>
           <SidebarMenu>

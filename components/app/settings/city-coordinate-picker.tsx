@@ -112,7 +112,7 @@ export function CityCoordinatesMap({
       </Map>
       {!disabled && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-3 pb-2 pt-8">
-          <p className="mx-auto max-w-fit rounded-md border border-border/60 bg-background/95 px-2.5 py-1 text-center text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
+          <p className="mx-auto max-w-fit rounded-md border border-border/60 bg-background/95 px-2.5 py-1 text-center text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
             Click anywhere to set the pin
           </p>
         </div>

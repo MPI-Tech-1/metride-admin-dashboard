@@ -221,7 +221,7 @@ export function LiveTrackingMap({
                 {/* Tooltip */}
                 <div className="pointer-events-none absolute -top-16 whitespace-nowrap rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
                   <p className="font-semibold">{driver.driverFullName}</p>
-                  <p className="text-[11px] text-background/70">{driver.customerFullName}</p>
+                  <p className="text-xs text-background/70">{driver.customerFullName}</p>
                   <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-foreground" />
                 </div>
                 {/* Marker */}
@@ -243,15 +243,15 @@ export function LiveTrackingMap({
           </p>
           <p className="mt-1 leading-relaxed opacity-90">
             Set{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
               GOOGLE_MAPS_API_KEY
             </code>{" "}
             +{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
               GOOGLE_MAPS_MAP_ID
             </code>{" "}
             on the server, or{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
               NEXT_PUBLIC_GOOGLE_MAPS_*
             </code>{" "}
             at build time.

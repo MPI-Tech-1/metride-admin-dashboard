@@ -68,11 +68,11 @@ export function ActiveDriversPanel({
       <div className="border-b border-border/80 px-4 py-3">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold tracking-tight">Active drivers</p>
-          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
             {drivers.length} online
           </span>
         </div>
-        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           Drivers reporting their location right now. Refreshes every 30s.
         </p>
 
@@ -118,7 +118,7 @@ export function ActiveDriversPanel({
                     >
                       <div className="relative shrink-0">
                         <Avatar size="default">
-                          <AvatarFallback className="text-[11px] font-semibold">
+                          <AvatarFallback className="text-xs font-semibold">
                             {getInitials(first, last)}
                           </AvatarFallback>
                         </Avatar>
@@ -141,17 +141,17 @@ export function ActiveDriversPanel({
                         >
                           {driver.fullName}
                         </p>
-                        <p className="truncate text-[11px] text-muted-foreground">
+                        <p className="truncate text-xs text-muted-foreground">
                           Online
                         </p>
-                        <p className="truncate font-mono text-[10px] tabular-nums text-muted-foreground/80">
+                        <p className="truncate font-mono text-xs tabular-nums text-muted-foreground/80">
                           {formatCoords(driver.lat, driver.lng)}
                         </p>
                       </div>
 
                       <span
                         className={cn(
-                          "shrink-0 text-[11px] font-medium transition-colors",
+                          "shrink-0 text-xs font-medium transition-colors",
                           isSelected
                             ? "text-primary"
                             : "text-muted-foreground group-hover:text-foreground"

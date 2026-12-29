@@ -92,7 +92,7 @@ export function NavUser({
                   {roleLabel && (
                     <Badge
                       variant="secondary"
-                      className="mt-0.5 w-fit text-[10px] font-medium uppercase tracking-wide"
+                      className="mt-0.5 w-fit text-xs font-medium uppercase tracking-wide"
                     >
                       {roleLabel}
                     </Badge>

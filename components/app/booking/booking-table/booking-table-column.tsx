@@ -311,8 +311,8 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
               variant="outline"
               className={
                 paymentTiming === "pay_now"
-                  ? "border-blue-200 bg-blue-50 text-blue-700 text-[10px] px-1.5 py-0"
-                  : "border-orange-200 bg-orange-50 text-orange-700 text-[10px] px-1.5 py-0"
+                  ? "border-blue-200 bg-blue-50 text-blue-700 text-xs px-1.5 py-0"
+                  : "border-orange-200 bg-orange-50 text-orange-700 text-xs px-1.5 py-0"
               }
             >
               {paymentTiming === "pay_now" ? "Paid Upfront" : "Pays on Arrival"}
@@ -321,14 +321,14 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
               variant="outline"
               className={
                 isPaid
-                  ? "border-green-200 bg-green-50 text-green-700 text-[10px] px-1.5 py-0"
-                  : "border-yellow-200 bg-yellow-50 text-yellow-700 text-[10px] px-1.5 py-0"
+                  ? "border-green-200 bg-green-50 text-green-700 text-xs px-1.5 py-0"
+                  : "border-yellow-200 bg-yellow-50 text-yellow-700 text-xs px-1.5 py-0"
               }
             >
               {isPaid ? "Paid" : "Pending"}
             </Badge>
           </div>
-          <p className="text-[11px] capitalize text-muted-foreground">{paymentMethod}</p>
+          <p className="text-xs capitalize text-muted-foreground">{paymentMethod}</p>
         </div>
       )
     },

@@ -142,7 +142,7 @@ export function VehiclePhotosSection({
                     </a>
                   ))}
                   {sectionPhotos.length > 6 && (
-                    <span className="flex size-8 items-center justify-center rounded-md border bg-muted text-[10px] font-medium text-muted-foreground">
+                    <span className="flex size-8 items-center justify-center rounded-md border bg-muted text-xs font-medium text-muted-foreground">
                       +{sectionPhotos.length - 6}
                     </span>
                   )}

@@ -275,11 +275,11 @@ function CitiesTableInner({
         <div className="rounded-xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-50">
           <p className="font-medium">Maps search disabled</p>
           <p className="mt-1 text-xs leading-relaxed opacity-90">
-            Set <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-900/50">GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-900/50">GOOGLE_MAPS_MAP_ID</code> on the server, or{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_ID</code> before{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px] dark:bg-amber-900/50">next build</code>. Enable Places API. Coordinates
+            Set <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_API_KEY</code> and{" "}
+            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_MAP_ID</code> on the server, or{" "}
+            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and{" "}
+            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_ID</code> before{" "}
+            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">next build</code>. Enable Places API. Coordinates
             can still be entered manually.
           </p>
         </div>

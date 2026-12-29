@@ -324,7 +324,7 @@ function VerifyStep({
           className="h-10"
         />
         {confirmPassword.length > 0 && newPassword !== confirmPassword ? (
-          <p className="text-[11px] text-destructive">
+          <p className="text-xs text-destructive">
             Passwords don&apos;t match.
           </p>
         ) : null}

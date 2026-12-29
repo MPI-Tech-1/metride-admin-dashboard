@@ -189,7 +189,7 @@ export function EarningsView({
                       {earning.booking.departureLocationName} →{" "}
                       {earning.booking.destinationLocationName}
                     </div>
-                    <div className="font-mono text-[11px] text-muted-foreground">
+                    <div className="font-mono text-xs text-muted-foreground">
                       {earning.booking.identifier}
                     </div>
                   </TableCell>

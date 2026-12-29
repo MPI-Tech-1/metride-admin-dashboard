@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Nunito } from "next/font/google"
+import { Geist_Mono, Inter } from "next/font/google"
 import { getServerSession } from "next-auth/next"
 
 import "./globals.css"
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   description: "Met Ride operations and admin dashboard.",
 }
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
+// latin-ext carries the Naira sign (U+20A6), so preload it with latin.
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 })
 
 const fontMono = Geist_Mono({
@@ -44,7 +44,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", nunito.variable)}
+      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body suppressHydrationWarning>
         <ThemeProvider>

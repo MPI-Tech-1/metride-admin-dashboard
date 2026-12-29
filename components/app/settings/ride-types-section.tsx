@@ -131,7 +131,7 @@ function RideTypeFormFields({
 
       <div className="rounded-lg border border-border/60 bg-muted/20 px-3 py-2.5">
         <p className="text-xs font-medium text-foreground">Pricing (naira)</p>
-        <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
           Enter amounts in <span className="font-medium">₦</span>. Values are
           sent to the API as <span className="font-mono">kobo</span> (×100).
         </p>

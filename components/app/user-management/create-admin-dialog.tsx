@@ -156,7 +156,7 @@ export function CreateAdminDialog({
                   <SelectItem key={r} value={r}>
                     <div className="flex flex-col">
                       <span className="font-medium">{ROLE_LABELS[r]}</span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {roleAccessDescription(r)}
                       </span>
                     </div>

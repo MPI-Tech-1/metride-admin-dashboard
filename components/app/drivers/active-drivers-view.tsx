@@ -190,7 +190,7 @@ export function ActiveDriversView({
                     </div>
                     <div className="pointer-events-none absolute -top-12 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-medium text-background opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100">
                       <p>{driver.fullName}</p>
-                      <p className="text-[11px] text-background/80">
+                      <p className="text-xs text-background/80">
                         Online · No active trip
                       </p>
                     </div>
@@ -208,15 +208,15 @@ export function ActiveDriversView({
             </p>
             <p className="mt-1 leading-relaxed opacity-90">
               Set{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
                 GOOGLE_MAPS_API_KEY
               </code>{" "}
               +{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
                 GOOGLE_MAPS_MAP_ID
               </code>{" "}
               on the server, or{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
+              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-xs dark:bg-amber-900/70">
                 NEXT_PUBLIC_GOOGLE_MAPS_*
               </code>{" "}
               at build time.
@@ -235,7 +235,7 @@ export function ActiveDriversView({
               >
                 <IconUsers size={14} />
                 Drivers
-                <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                   {drivers.length}
                 </span>
               </Button>
