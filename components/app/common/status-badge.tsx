@@ -7,6 +7,7 @@ const STATUS_VARIANTS: Record<string, StatusVariant> = {
   // Bookings
   created: "neutral",
   "assigned-a-driver": "info",
+  accepted: "info",
   completed: "success",
   cancelled: "destructive",
   // Trip progress
@@ -14,6 +15,13 @@ const STATUS_VARIANTS: Record<string, StatusVariant> = {
   "heading-to-pickup": "info",
   "picked-up": "info",
   "trip-ended": "success",
+  // Deliveries
+  "awaiting-payment": "warning",
+  searching: "warning",
+  assigned: "info",
+  "at-pickup": "info",
+  "in-transit": "info",
+  delivered: "success",
   // Approvals
   pending: "warning",
   approved: "success",
@@ -21,6 +29,8 @@ const STATUS_VARIANTS: Record<string, StatusVariant> = {
   // Money
   paid: "success",
   failed: "destructive",
+  "refund-due": "warning",
+  refunded: "neutral",
   credit: "success",
   debit: "destructive",
   // Accounts
@@ -28,7 +38,7 @@ const STATUS_VARIANTS: Record<string, StatusVariant> = {
   inactive: "neutral",
 }
 
-function toLabel(status: string) {
+export function statusLabel(status: string) {
   const words = status.replace(/[-_]+/g, " ").trim()
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
@@ -44,7 +54,7 @@ interface StatusBadgeProps {
 export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   return (
     <Badge variant={STATUS_VARIANTS[status] ?? "neutral"} className={className}>
-      {label ?? toLabel(status)}
+      {label ?? statusLabel(status)}
     </Badge>
   )
 }

@@ -22,24 +22,16 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-interface City {
+export interface TrackingCity {
   name: string
   lat: number
   lng: number
 }
 
-const CITIES: City[] = [
-  { name: "Maiduguri", lat: 11.847, lng: 13.168 },
-  { name: "Abuja", lat: 9.0579, lng: 7.4951 },
-  { name: "Lagos", lat: 6.5244, lng: 3.3792 },
-  { name: "Kano", lat: 12.0022, lng: 8.592 },
-  { name: "Port Harcourt", lat: 4.8156, lng: 7.0498 },
-  { name: "Enugu", lat: 6.4584, lng: 7.5464 },
-  { name: "Ibadan", lat: 7.3775, lng: 3.947 },
-  { name: "Kaduna", lat: 10.526, lng: 7.4394 },
-  { name: "Jos", lat: 9.8965, lng: 8.8583 },
-  { name: "Benin City", lat: 6.335, lng: 5.6038 },
-]
+/** Middle of Nigeria, for when no city could be loaded. */
+const COUNTRY_CENTER = { lat: 9.0765, lng: 8.6775 }
+const COUNTRY_ZOOM = 6
+const CITY_ZOOM = 13
 
 interface BookingDriver {
   bookingIdentifier: string
@@ -119,16 +111,20 @@ function DriverPolylines({
 }
 
 export function LiveTrackingMap({
+  cities,
   googleMaps,
   websocketUrl,
 }: {
+  cities: TrackingCity[]
   googleMaps: GoogleMapsClientConfig
   websocketUrl: string
 }) {
   const { data: session } = useSession()
   const [connected, setConnected] = useState(false)
   const [bookingDrivers, setBookingDrivers] = useState<BookingDriverMap>({})
-  const [selectedCity, setSelectedCity] = useState<City>(CITIES[0])
+  const [selectedCity, setSelectedCity] = useState<TrackingCity | undefined>(
+    cities[0]
+  )
   const socketRef = useRef<Socket | null>(null)
 
   const accessToken = session?.user?.accessToken
@@ -199,12 +195,12 @@ export function LiveTrackingMap({
       <APIProvider apiKey={googleMaps.apiKey}>
         <Map
           style={{ width: "100%", height: "100%" }}
-          defaultCenter={selectedCity}
-          defaultZoom={13}
+          defaultCenter={selectedCity ?? COUNTRY_CENTER}
+          defaultZoom={selectedCity ? CITY_ZOOM : COUNTRY_ZOOM}
           gestureHandling="greedy"
           mapId={googleMaps.mapId}
         >
-          <MapController center={selectedCity} />
+          {selectedCity ? <MapController center={selectedCity} /> : null}
           <DriverPolylines
             drivers={driverEntries.map(([id, driver]) => ({
               id,
@@ -263,26 +259,31 @@ export function LiveTrackingMap({
       </div>
 
       {/* City selector — top right */}
-      <div className="absolute top-3 right-3">
-        <Select
-          value={selectedCity.name}
-          onValueChange={(name) => {
-            const city = CITIES.find((c) => c.name === name)
-            if (city) setSelectedCity(city)
-          }}
-        >
-          <SelectTrigger className="w-44 bg-card shadow-sm dark:bg-card">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {CITIES.map((city) => (
-              <SelectItem key={city.name} value={city.name}>
-                {city.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      {selectedCity ? (
+        <div className="absolute top-3 right-3">
+          <Select
+            value={selectedCity.name}
+            onValueChange={(name) => {
+              const city = cities.find((c) => c.name === name)
+              if (city) setSelectedCity(city)
+            }}
+          >
+            <SelectTrigger
+              aria-label="City"
+              className="w-44 bg-card shadow-sm dark:bg-card"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {cities.map((city) => (
+                <SelectItem key={city.name} value={city.name}>
+                  {city.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ) : null}
 
       {/* Empty state */}
       {connected && driverEntries.length === 0 && (

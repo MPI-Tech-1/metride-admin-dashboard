@@ -34,6 +34,8 @@ export function BookingDetailActions({
   const [isCancelling, startCancel] = useTransition()
   const [isCompleting, startComplete] = useTransition()
 
+  // A declined booking still names the driver who turned it down.
+  const needsDriver = !hasDriver || status === "rejected"
   const isTerminal = status === "completed" || status === "cancelled"
 
   function handleCancel() {
@@ -66,7 +68,7 @@ export function BookingDetailActions({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        {!hasDriver && (
+        {needsDriver && (
           <Button variant="outline" onClick={() => setAssignOpen(true)}>
             Assign Driver
           </Button>

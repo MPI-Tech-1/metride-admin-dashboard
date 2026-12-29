@@ -83,7 +83,7 @@ function BookingRowActions({ booking }: { booking: ListBookingDTO }) {
             View details
           </DropdownMenuItem>
           <DropdownMenuItem>View customer</DropdownMenuItem>
-          {!booking.assignedDriver && (
+          {(!booking.assignedDriver || booking.status === "rejected") && (
             <DropdownMenuItem onClick={() => setAssignOpen(true)}>
               Assign driver
             </DropdownMenuItem>

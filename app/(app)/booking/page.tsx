@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic"
 
 import { Suspense } from "react"
+import { FilterSelect } from "@/components/app/common/filter-select"
 import { PageHeader } from "@/components/app/common/page-header"
 import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
@@ -9,11 +10,21 @@ import { BookingSectionCards } from "@/components/app/booking/section-cards"
 import { BookingsTable } from "@/components/app/booking/booking-table"
 import listBookings from "@/actions/bookings/listBookings"
 import getBookingMetrics from "@/actions/dashboard/getBookingMetrics"
+import {
+  BOOKING_FILTERS,
+  bookingFilterOptions,
+  NEEDS_DRIVER,
+} from "@/lib/bookings"
+import { oneOf } from "@/lib/one-of"
+import {
+  parsePagination,
+  type PaginationSearchParams,
+} from "@/lib/parse-pagination"
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; limit?: string }>
+  searchParams: Promise<PaginationSearchParams & { status?: string }>
 }) {
   const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -22,12 +33,14 @@ export default async function Page({
     },
   ]
 
-  const { page: pageParam, limit: limitParam } = await searchParams
-  const page = Number(pageParam) || 1
-  const limit = Number(limitParam) || 50
+  const params = await searchParams
+  const filter = oneOf(params.status, BOOKING_FILTERS)
 
   const [{ bookings, paginationMeta }, metrics] = await Promise.all([
-    listBookings({ page, limit }),
+    listBookings({
+      ...parsePagination(params),
+      ...(filter === NEEDS_DRIVER ? { needsDriver: true } : { status: filter }),
+    }),
     getBookingMetrics(),
   ])
 
@@ -37,6 +50,15 @@ export default async function Page({
         <PageHeader
           title="Bookings"
           description="View and manage all customer ride bookings."
+          actions={
+            <Suspense>
+              <FilterSelect
+                name="status"
+                label="Status"
+                options={bookingFilterOptions}
+              />
+            </Suspense>
+          }
         />
         <BookingSectionCards metrics={metrics} />
         <Suspense>

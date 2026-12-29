@@ -1,104 +1,114 @@
 export const dynamic = "force-dynamic"
 
-import { format } from "date-fns"
+import { Suspense } from "react"
 import { getServerSession } from "next-auth/next"
 
-import listBookings, {
-  type ListBookingDTO,
-} from "@/actions/bookings/listBookings"
-import getDashboardOverview, {
-  type DashboardOverview,
-} from "@/actions/dashboard/getDashboardOverview"
-import { authOptions } from "@/lib/auth"
+import {
+  getDashboardSummary,
+  getDashboardTrends,
+  getRecentActivity,
+} from "@/actions/dashboard/operationsDashboard"
 import { PageHeader } from "@/components/app/common/page-header"
 import { PageShell } from "@/components/app/common/page-shell"
+import { SegmentedFilter } from "@/components/app/common/segmented-filter"
+import { DashboardSection } from "@/components/app/dashboard/dashboard-section"
+import { NeedsAttentionList } from "@/components/app/dashboard/needs-attention"
+import { RecentActivity } from "@/components/app/dashboard/recent-activity"
+import { TodayCards } from "@/components/app/dashboard/today-cards"
+import { TrendCharts } from "@/components/app/dashboard/trend-charts"
 import AppLayout from "@/components/layouts/app-layout"
-import { DashboardOverviewPanels } from "@/components/app/dashboard/dashboard-overview"
-import { DashboardRecentBookings } from "@/components/app/dashboard/dashboard-recent-bookings"
-import { isPathAllowedForRole, normalizeRole } from "@/lib/permissions"
-import { BreadcrumbItem } from "@/types/breadcrumb"
+import { authOptions } from "@/lib/auth"
+import { ACTIVITY_TYPES, DEFAULT_TREND_DAYS, TREND_DAYS } from "@/lib/dashboard"
+import { businessHour } from "@/lib/format-date"
+import { oneOf } from "@/lib/one-of"
+import { normalizeRole } from "@/lib/permissions"
 
-function getGreeting(name: string) {
-  const hour = new Date().getHours()
+function greeting(name: string) {
+  const hour = businessHour()
   const timeOfDay =
     hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"
-  return { timeOfDay, name: name.split(" ")[0] }
+  return `${timeOfDay}, ${name.split(" ")[0]}`
 }
 
-export default async function Page() {
-  const breadcrumbs: BreadcrumbItem[] = [{ title: "Dashboard", href: "#" }]
-
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ days?: string; activity?: string }>
+}) {
+  const params = await searchParams
   const session = await getServerSession(authOptions)
-  const adminName = session?.user?.name ?? "Admin"
-  const { timeOfDay, name } = getGreeting(adminName)
   const role = normalizeRole(session?.user?.role)
-  const canSeeBookings = role ? isPathAllowedForRole("/booking", role) : false
-
-  // Each fetch is wrapped so a 403 from one doesn't crash the dashboard for
-  // roles that legitimately can't see every section.
-  const overviewPromise: Promise<DashboardOverview | null> =
-    getDashboardOverview().catch((overviewError) => {
-      console.error("getDashboardOverview failed", overviewError)
-      return null
-    })
-
-  const bookingsPromise: Promise<ListBookingDTO[]> = canSeeBookings
-    ? listBookings({ limit: 8 })
-        .then((result) => result.bookings)
-        .catch((bookingsError) => {
-          console.error("listBookings failed", bookingsError)
-          return []
-        })
-    : Promise.resolve([])
-
-  const [overview, bookings] = await Promise.all([
-    overviewPromise,
-    bookingsPromise,
-  ])
-
-  const generatedLabel = overview
-    ? format(new Date(overview.generatedAt), "MMM d, yyyy · HH:mm")
-    : null
+  const canSeeActivity = role === "admin" || role === "operations"
+  const summary = getDashboardSummary()
 
   return (
-    <AppLayout breadcrumbs={breadcrumbs}>
+    <AppLayout breadcrumbs={[{ title: "Dashboard", href: "#" }]}>
       <PageShell className="gap-8">
-        <PageHeader
-          title={`${timeOfDay}, ${name}`}
-          description={
-            <>
-              Booking, driver and customer metrics for your network.
-              {overview && generatedLabel ? (
-                <>
-                  {" "}
-                  Data as of{" "}
-                  <time
-                    dateTime={overview.generatedAt}
-                    className="whitespace-nowrap"
-                  >
-                    {generatedLabel} (UTC)
-                  </time>
-                  .
-                </>
-              ) : null}
-            </>
+        <PageHeader title={greeting(session?.user?.name ?? "Admin")} />
+
+        <DashboardSection
+          title="Needs attention"
+          data={summary}
+          skeletonClassName="h-14 rounded-xl"
+        >
+          {({ needsAttention }) => (
+            <NeedsAttentionList counts={needsAttention} />
+          )}
+        </DashboardSection>
+
+        <DashboardSection
+          title="Today"
+          data={summary}
+          skeletonClassName="h-32 rounded-xl"
+        >
+          {({ today }) => <TodayCards today={today} />}
+        </DashboardSection>
+
+        <DashboardSection
+          title="Trends"
+          data={getDashboardTrends(
+            oneOf(params.days, TREND_DAYS) ?? DEFAULT_TREND_DAYS
+          )}
+          skeletonClassName="h-96 rounded-xl"
+          actions={
+            <Suspense>
+              <SegmentedFilter
+                name="days"
+                label="Period"
+                defaultValue={DEFAULT_TREND_DAYS}
+                options={TREND_DAYS.map((days) => ({
+                  value: days,
+                  label: `${days} days`,
+                }))}
+              />
+            </Suspense>
           }
-        />
+        >
+          {(days) => <TrendCharts days={days} />}
+        </DashboardSection>
 
-        {overview ? (
-          <DashboardOverviewPanels overview={overview} />
-        ) : (
-          <div className="rounded-xl border border-dashed bg-card px-4 py-8 text-center">
-            <p className="text-sm font-medium">Overview unavailable</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              We couldn&apos;t load the metrics for this account. Try
-              refreshing, or contact an admin if this keeps happening.
-            </p>
-          </div>
-        )}
-
-        {canSeeBookings ? (
-          <DashboardRecentBookings bookings={bookings} />
+        {canSeeActivity ? (
+          <DashboardSection
+            title="Recent activity"
+            data={getRecentActivity(oneOf(params.activity, ACTIVITY_TYPES))}
+            skeletonClassName="h-96 rounded-xl"
+            actions={
+              <Suspense>
+                <SegmentedFilter
+                  name="activity"
+                  label="Type"
+                  defaultValue="all"
+                  options={[
+                    { value: "all", label: "All" },
+                    { value: "ride", label: "Rides" },
+                    { value: "delivery", label: "Deliveries" },
+                  ]}
+                />
+              </Suspense>
+            }
+          >
+            {(activity) => <RecentActivity activity={activity} />}
+          </DashboardSection>
         ) : null}
       </PageShell>
     </AppLayout>

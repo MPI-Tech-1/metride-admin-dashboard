@@ -68,11 +68,16 @@ export default async function listBookings({
   limit = 10,
   customerIdentifier,
   assignedDriverIdentifier,
+  status,
+  needsDriver,
 }: {
   page?: number
   limit?: number
   customerIdentifier?: string
   assignedDriverIdentifier?: string
+  status?: string
+  /** Only paid shuttles waiting for staff to give them a driver. */
+  needsDriver?: boolean
 } = {}): Promise<{
   bookings: ListBookingDTO[]
   paginationMeta: PaginationMeta
@@ -85,6 +90,8 @@ export default async function listBookings({
         limit,
         ...(customerIdentifier ? { customerIdentifier } : {}),
         ...(assignedDriverIdentifier ? { assignedDriverIdentifier } : {}),
+        status,
+        needsDriver,
       },
     }
   )

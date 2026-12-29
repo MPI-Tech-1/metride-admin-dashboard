@@ -27,9 +27,11 @@ interface ListDriverWithdrawalRequestsResponse {
 export default async function listDriverWithdrawalRequests({
   page = 1,
   limit = 10,
+  status,
 }: {
   page?: number
   limit?: number
+  status?: DriverWithdrawalRequestDTO["status"]
 } = {}): Promise<{
   withdrawalRequests: DriverWithdrawalRequestDTO[]
   paginationMeta: PaginationMeta
@@ -37,7 +39,7 @@ export default async function listDriverWithdrawalRequests({
   const { data } =
     await httpClientInstance.get<ListDriverWithdrawalRequestsResponse>(
       `/admins/wallet-management/driver/withdrawal-requests`,
-      { params: { page, limit } }
+      { params: { page, limit, status } }
     )
   return {
     withdrawalRequests: data.results.driverWalletWithdrawalRequests,

@@ -27,15 +27,24 @@ export default async function listDrivers({
   page = 1,
   limit = 50,
   searchQuery,
+  status,
 }: {
   page?: number
   limit?: number
   searchQuery?: string
+  status?: ListDriverDTO["status"]
 } = {}): Promise<{ drivers: ListDriverDTO[]; paginationMeta: PaginationMeta }> {
   try {
     const { data } = await httpClientInstance.get<ListDriversResponse>(
       `/admins/driver-management/drivers`,
-      { params: { page, limit, ...(searchQuery ? { searchQuery } : {}) } }
+      {
+        params: {
+          page,
+          limit,
+          ...(searchQuery ? { searchQuery } : {}),
+          status,
+        },
+      }
     )
     return {
       drivers: data.results.drivers,

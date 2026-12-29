@@ -19,22 +19,10 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbItem } from "@/types/breadcrumb"
 import { formatNaira } from "@/lib/format-currency"
+import { formatDistance, formatDuration } from "@/lib/format-trip"
 
 interface PageProps {
   params: Promise<{ id: string }>
-}
-
-function formatDuration(seconds: number): string {
-  const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `${minutes} min`
-  const h = Math.floor(minutes / 60)
-  const m = minutes % 60
-  return m > 0 ? `${h}h ${m}m` : `${h}h`
-}
-
-function formatDistance(meters: number): string {
-  if (meters < 1000) return `${meters} m`
-  return `${(meters / 1000).toFixed(1)} km`
 }
 
 function formatTime(time: string): string {

@@ -27,6 +27,8 @@ type RouteRule = { prefix: string; roles: readonly Role[] }
 const ROUTE_RULES: RouteRule[] = [
   // All authenticated roles
   { prefix: "/dashboard", roles: ALL_ROLES },
+  // Finance settles refunds, so it can look deliveries up.
+  { prefix: "/deliveries", roles: ALL_ROLES },
 
   // Admin only
   { prefix: "/user-management", roles: ["admin"] },
@@ -47,7 +49,9 @@ const ROUTE_RULES: RouteRule[] = [
 ]
 
 function isRole(value: unknown): value is Role {
-  return typeof value === "string" && (ROLES as readonly string[]).includes(value)
+  return (
+    typeof value === "string" && (ROLES as readonly string[]).includes(value)
+  )
 }
 
 export function normalizeRole(value: unknown): Role | null {

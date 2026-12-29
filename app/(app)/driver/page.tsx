@@ -1,17 +1,24 @@
 export const dynamic = "force-dynamic"
 
 import { Suspense } from "react"
+import { FilterSelect } from "@/components/app/common/filter-select"
 import { PageHeader } from "@/components/app/common/page-header"
 import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
 import { BreadcrumbItem } from "@/types/breadcrumb"
 import { DriversTable } from "@/components/app/driver/driver-table"
 import listDrivers from "@/actions/drivers/listDrivers"
+import { APPROVAL_STATUSES, approvalStatusOptions } from "@/lib/approvals"
+import { oneOf } from "@/lib/one-of"
+import {
+  parsePagination,
+  type PaginationSearchParams,
+} from "@/lib/parse-pagination"
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; limit?: string }>
+  searchParams: Promise<PaginationSearchParams & { status?: string }>
 }) {
   const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -20,11 +27,11 @@ export default async function Page({
     },
   ]
 
-  const { page: pageParam, limit: limitParam } = await searchParams
-  const page = Number(pageParam) || 1
-  const limit = Number(limitParam) || 50
-
-  const { drivers, paginationMeta } = await listDrivers({ page, limit })
+  const params = await searchParams
+  const { drivers, paginationMeta } = await listDrivers({
+    ...parsePagination(params),
+    status: oneOf(params.status, APPROVAL_STATUSES),
+  })
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
@@ -32,6 +39,15 @@ export default async function Page({
         <PageHeader
           title="Drivers"
           description="Manage and view driver information and performance."
+          actions={
+            <Suspense>
+              <FilterSelect
+                name="status"
+                label="Status"
+                options={approvalStatusOptions}
+              />
+            </Suspense>
+          }
         />
         <Suspense>
           <DriversTable drivers={drivers} paginationMeta={paginationMeta} />

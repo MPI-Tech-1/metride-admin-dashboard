@@ -14,6 +14,8 @@ import {
   Gift,
   MapPin,
   Car,
+  Package,
+  Banknote,
 } from "lucide-react"
 import { useSession } from "next-auth/react"
 
@@ -31,7 +33,11 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { isPathAllowedForRole, normalizeRole, type Role } from "@/lib/permissions"
+import {
+  isPathAllowedForRole,
+  normalizeRole,
+  type Role,
+} from "@/lib/permissions"
 import Link from "next/link"
 
 type RoleAwareNavItem = NavItem & {
@@ -59,6 +65,7 @@ const navSections: RoleAwareNavSection[] = [
     label: "Operations",
     items: [
       { title: "Bookings", url: "/booking", icon: CalendarCheck },
+      { title: "Deliveries", url: "/deliveries", icon: Package },
       { title: "Customers", url: "/customers", icon: Users },
       {
         title: "Drivers",
@@ -100,6 +107,11 @@ const navSections: RoleAwareNavSection[] = [
     label: "Configuration",
     items: [
       { title: "Promotions", url: "/promotions", icon: Tags },
+      {
+        title: "Delivery rates",
+        url: "/settings/delivery-rates",
+        icon: Banknote,
+      },
       {
         title: "Driver rewards",
         url: "/settings/driver-online-reward",
