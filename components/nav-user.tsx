@@ -1,10 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import { useTheme } from "next-themes"
 import {
   ChevronsUpDown,
   KeyRound,
   LogOut,
+  Monitor,
+  Moon,
+  Sun,
 } from "lucide-react"
 
 import { LogoutConfirmDialog } from "@/components/app/account/logout-confirm-dialog"
@@ -16,6 +20,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -26,6 +32,12 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ROLE_LABELS, type Role } from "@/lib/permissions"
+
+const THEME_OPTIONS = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+]
 
 function getInitials(name: string) {
   return name
@@ -47,6 +59,7 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
+  const { theme, setTheme } = useTheme()
   const initials = getInitials(user.name)
   const roleLabel = user.role ? ROLE_LABELS[user.role] : null
   const [resetPasswordOpen, setResetPasswordOpen] = useState(false)
@@ -67,7 +80,7 @@ export function NavUser({
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
+                <span className="truncate text-xs text-muted-foreground">{user.email}</span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
             </SidebarMenuButton>
@@ -92,7 +105,7 @@ export function NavUser({
                   {roleLabel && (
                     <Badge
                       variant="secondary"
-                      className="mt-0.5 w-fit text-xs font-medium uppercase tracking-wide"
+                      className="mt-0.5 w-fit font-medium"
                     >
                       {roleLabel}
                     </Badge>
@@ -100,6 +113,21 @@ export function NavUser({
                 </div>
               </div>
             </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>Theme</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+              {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
+                <DropdownMenuRadioItem
+                  key={value}
+                  value={value}
+                  // Keep the menu open so the result can be seen and changed.
+                  onSelect={(event) => event.preventDefault()}
+                >
+                  <Icon />
+                  {label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onSelect={(event) => {

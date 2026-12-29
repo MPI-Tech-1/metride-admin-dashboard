@@ -9,9 +9,9 @@ Implements [design.md](design.md). Each phase leaves the app working and is one 
 - [x] 1.4 Update `button`, `input`, `select`, `badge`, `card`, `table` (R3.3, R3.4)
 
 ## Phase 2: Shell and shared components
-- [ ] 2.1 Restyle sidebar, navigation, user menu and top bar (R4.2)
-- [ ] 2.2 Add the light/dark switch to the user menu (D4)
-- [ ] 2.3 Add `PageShell`, `PageHeader`, `MetricCard`, `StatusBadge` (R2, R3)
+- [x] 2.1 Restyle sidebar, navigation, user menu and top bar (R4.2)
+- [x] 2.2 Add the light/dark switch to the user menu (D4)
+- [x] 2.3 Add `PageShell`, `PageHeader`, `MetricCard`, `StatusBadge` (R2, R3)
 
 ## Phase 3: Dashboard and list pages
 - [ ] 3.1 Dashboard

@@ -51,7 +51,7 @@ Weights: 600 for titles and metric values, 500 for labels and names, 400 for the
 
 | New file | Purpose |
 |---|---|
-| `components/app/common/page-shell.tsx` | Page width (max 1440px), side padding and vertical spacing. Replaces the wrapper repeated on each page. |
+| `components/app/common/page-shell.tsx` | Page width (max 1440px) and vertical spacing. Replaces the wrapper repeated on each page. Side padding belongs to `AppLayout`, so nothing below it adds its own. |
 | `components/app/common/page-header.tsx` | `title`, `description?`, `actions?` |
 | `components/app/common/metric-card.tsx` | `label`, `value`, `icon?`, `hint?`, `trend?`, plus `MetricGrid`. Replaces both existing designs. |
 | `components/app/common/status-badge.tsx` | Maps a status to a label and badge variant. |
@@ -60,11 +60,11 @@ Status colours:
 
 | Variant | Statuses |
 |---|---|
-| `success` | completed, approved, credit, active |
+| `success` | completed, approved, paid, trip ended, credit, active |
 | `warning` | pending, awaiting action |
-| `info` | assigned, in progress |
-| `destructive` | cancelled, rejected, debit |
-| `neutral` | created, inactive, unknown values |
+| `info` | assigned, heading to pickup, picked up |
+| `destructive` | cancelled, rejected, failed, debit |
+| `neutral` | created, not started, inactive, unknown values |
 
 `status-badge.tsx` is the only place this mapping lives. Unknown statuses fall back to `neutral` with readable text, so a new backend status never breaks a screen.
 
