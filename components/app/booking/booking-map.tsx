@@ -92,12 +92,12 @@ export function BookingMap({
       >
         {/* Departure Marker */}
         <AdvancedMarker position={departure} title="Departure">
-          <div className="h-5 w-5 rounded-full border-2 border-white bg-green-500 shadow-lg" />
+          <div className="h-5 w-5 rounded-full border-2 border-white bg-success shadow-lg" />
         </AdvancedMarker>
 
         {/* Destination Marker */}
         <AdvancedMarker position={destination} title="Destination">
-          <div className="h-5 w-5 rounded-full border-2 border-white bg-red-500 shadow-lg" />
+          <div className="h-5 w-5 rounded-full border-2 border-white bg-destructive shadow-lg" />
         </AdvancedMarker>
 
         {/* GPS Logs */}
@@ -107,7 +107,7 @@ export function BookingMap({
             position={position}
             title={`GPS Log ${index + 1}`}
           >
-            <div className="h-3 w-3 rounded-full border border-white bg-blue-500 shadow" />
+            <div className="h-3 w-3 rounded-full border border-white bg-info shadow" />
           </AdvancedMarker>
         ))}
 

@@ -1,5 +1,6 @@
 "use client"
 
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { Search } from "lucide-react"
 import { toast } from "sonner"
@@ -40,7 +41,9 @@ export function AgreementsView({
   const [startsAt, setStartsAt] = useState("")
   const [hasEndDate, setHasEndDate] = useState(false)
   const [endsAt, setEndsAt] = useState("")
-  const [createdIdentifier, setCreatedIdentifier] = useState<string | null>(null)
+  const [createdIdentifier, setCreatedIdentifier] = useState<string | null>(
+    null
+  )
   const [pending, startTransition] = useTransition()
 
   function searchOwners() {
@@ -85,7 +88,9 @@ export function AgreementsView({
       return
     }
     if (!Number.isFinite(percentage) || percentage <= 0 || percentage > 100) {
-      toast.error("Commission percentage must be greater than 0 and at most 100.")
+      toast.error(
+        "Commission percentage must be greater than 0 and at most 100."
+      )
       return
     }
     if (
@@ -127,16 +132,13 @@ export function AgreementsView({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">MVest agreements</h1>
-        <p className="text-sm text-muted-foreground">
-          Link an active owner to an available driver vehicle and define their
-          commission.
-        </p>
-      </div>
+      <PageHeader
+        title="MVest agreements"
+        description="Link an active owner to an available driver vehicle and define their commission."
+      />
 
       {createdIdentifier ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-success/40 bg-success/5 p-4">
           <div>
             <p className="font-medium">Agreement created</p>
             <p className="font-mono text-xs text-muted-foreground">
@@ -153,7 +155,7 @@ export function AgreementsView({
         </div>
       ) : null}
 
-      <div className="grid gap-6 rounded-xl border p-5 lg:grid-cols-2">
+      <div className="grid gap-6 rounded-xl border bg-card p-5 lg:grid-cols-2">
         <section className="space-y-3">
           <FieldLabel>Owner</FieldLabel>
           <div className="flex gap-2">
@@ -291,8 +293,8 @@ export function AgreementsView({
         </div>
       </div>
 
-      <div className="rounded-xl border p-5">
-        <h2 className="font-semibold">Suspend an agreement</h2>
+      <div className="rounded-xl border bg-card p-5">
+        <h2 className="text-base font-semibold">Suspend an agreement</h2>
         <p className="mb-4 text-sm text-muted-foreground">
           Enter an agreement identifier. It is filled automatically after
           creation when the API returns it.

@@ -41,33 +41,33 @@ export function DriverSettingsCard({
   return (
     <>
       <section
-        className="relative overflow-hidden rounded-xl border border-primary/15 bg-gradient-to-br from-primary/8 via-primary/4 to-transparent p-5 shadow-sm sm:p-6"
+        className="rounded-xl border bg-card p-5"
         aria-labelledby="driver-settings-heading"
       >
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-start gap-4">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/20">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <IconPercentage size={22} stroke={1.75} />
             </div>
 
             <div className="min-w-0">
               <p
                 id="driver-settings-heading"
-                className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+                className="text-sm text-muted-foreground"
               >
                 Driver commission
               </p>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-3xl font-semibold tracking-tight tabular-nums text-foreground sm:text-4xl">
+                <span className="text-2xl font-semibold tracking-tight tabular-nums">
                   {display}
                 </span>
                 {numeric !== null && (
-                  <span className="text-lg font-semibold text-muted-foreground sm:text-xl">
+                  <span className="text-lg font-semibold text-muted-foreground">
                     %
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Share of each completed trip the driver receives. Update any
                 time.
               </p>
@@ -76,9 +76,8 @@ export function DriverSettingsCard({
 
           <Button
             type="button"
-            variant="default"
-            size="sm"
-            className="shrink-0 gap-1.5"
+            variant="outline"
+            className="shrink-0"
             onClick={() => setIsCommissionModalOpen(true)}
           >
             <IconPencil size={14} />

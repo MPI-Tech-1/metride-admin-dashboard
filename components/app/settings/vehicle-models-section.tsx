@@ -1,5 +1,6 @@
 "use client"
 
+import { PageHeader } from "@/components/app/common/page-header"
 import { useMemo, useState, useTransition } from "react"
 import Link from "next/link"
 import { Pencil, Plus } from "lucide-react"
@@ -121,28 +122,32 @@ export function VehicleModelsSection({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Models linked to a make (e.g. Camry under Toyota). Add makes first on{" "}
-          <Link
-            href="/settings/vehicle-makes"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
+      <PageHeader
+        title="Vehicle models"
+        description={
+          <>
+            Models linked to a make, such as Camry under Toyota. Add makes first
+            on{" "}
+            <Link
+              href="/settings/vehicle-makes"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Vehicle makes
+            </Link>
+            .
+          </>
+        }
+        actions={
+          <Button
+            type="button"
+            onClick={openCreate}
+            disabled={makes.length === 0}
           >
-            Vehicle makes
-          </Link>
-          .
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          className="shrink-0 gap-1.5"
-          onClick={openCreate}
-          disabled={makes.length === 0}
-        >
-          <Plus className="size-4" />
-          Add model
-        </Button>
-      </div>
+            <Plus className="size-4" />
+            Add model
+          </Button>
+        }
+      />
 
       {makes.length === 0 && (
         <p className="rounded-xl border border-border/80 bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
@@ -157,13 +162,15 @@ export function VehicleModelsSection({
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Model</TableHead>
-              <TableHead className="font-medium">Make</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Model</TableHead>
+              <TableHead>Make</TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -178,15 +185,10 @@ export function VehicleModelsSection({
               </TableRow>
             ) : (
               models.map((m) => (
-                <TableRow
-                  key={m.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={m.identifier}>
                   <TableCell className="font-medium">{m.name}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="font-normal">
-                      {m.vehicleMake.name}
-                    </Badge>
+                    <Badge variant="outline">{m.vehicleMake.name}</Badge>
                   </TableCell>
                   <TableCell className="text-right">
                     <Button
@@ -210,9 +212,7 @@ export function VehicleModelsSection({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-md">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add vehicle model
-            </DialogTitle>
+            <DialogTitle>Add vehicle model</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Choose the make and enter the model name.
             </DialogDescription>
@@ -226,7 +226,7 @@ export function VehicleModelsSection({
                   onValueChange={setModelMakeId}
                   disabled={pending || makes.length === 0}
                 >
-                  <SelectTrigger className="h-9 w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select make" />
                   </SelectTrigger>
                   <SelectContent>
@@ -239,7 +239,10 @@ export function VehicleModelsSection({
                 </Select>
               </Field>
               <Field>
-                <FieldLabel htmlFor="vmodel-name" className="text-sm font-medium">
+                <FieldLabel
+                  htmlFor="vmodel-name"
+                  className="text-sm font-medium"
+                >
                   Model name
                 </FieldLabel>
                 <Input
@@ -248,7 +251,6 @@ export function VehicleModelsSection({
                   onChange={(e) => setModelName(e.target.value)}
                   placeholder="e.g. Camry"
                   disabled={pending}
-                  className="h-9"
                 />
               </Field>
             </FieldGroup>
@@ -269,12 +271,13 @@ export function VehicleModelsSection({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!editModel} onOpenChange={(open) => !open && setEditModel(null)}>
+      <Dialog
+        open={!!editModel}
+        onOpenChange={(open) => !open && setEditModel(null)}
+      >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-md">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit vehicle model
-            </DialogTitle>
+            <DialogTitle>Edit vehicle model</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Change the model name or reassign it to another make.
             </DialogDescription>
@@ -288,7 +291,7 @@ export function VehicleModelsSection({
                   onValueChange={setEditModelMakeId}
                   disabled={pending}
                 >
-                  <SelectTrigger className="h-9 w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select make" />
                   </SelectTrigger>
                   <SelectContent>
@@ -312,7 +315,6 @@ export function VehicleModelsSection({
                   value={editModelName}
                   onChange={(e) => setEditModelName(e.target.value)}
                   disabled={pending}
-                  className="h-9"
                 />
               </Field>
             </FieldGroup>

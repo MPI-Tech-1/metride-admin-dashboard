@@ -207,7 +207,7 @@ export function OnlineRewardsView({
             ? ` · ${formatNaira(pageTotal)} on this page`
             : ""}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Select
             value={String(paginationMeta.perPage)}
             onValueChange={(value) => navigate(1, Number(value))}

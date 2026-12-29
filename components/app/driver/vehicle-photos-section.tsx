@@ -1,5 +1,6 @@
 "use client"
 
+import { SectionCard } from "@/components/app/common/section-card"
 import { useState, useTransition } from "react"
 import { IconCamera, IconPhotoOff } from "@tabler/icons-react"
 import { toast } from "sonner"
@@ -55,17 +56,10 @@ export function VehiclePhotosSection({
   }
 
   return (
-    <div className="rounded-lg border p-4 shadow-sm sm:p-6">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold sm:text-lg">Vehicle photos</h3>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-            Upload front, side, back, and interior photos of the driver&apos;s
-            vehicle.
-          </p>
-        </div>
-      </div>
-
+    <SectionCard
+      title="Vehicle photos"
+      description="Front, side, back and interior photos of the driver's vehicle."
+    >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SECTIONS.map(({ key, title }) => {
           const sectionPhotos = photos.filter((p) => p.section === key)
@@ -75,7 +69,7 @@ export function VehiclePhotosSection({
           return (
             <div
               key={key}
-              className="flex flex-col gap-3 rounded-xl border bg-card/40 p-3 shadow-sm"
+              className="flex flex-col gap-3 rounded-lg border p-3"
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">{title}</p>
@@ -159,6 +153,6 @@ export function VehiclePhotosSection({
           No vehicle photos yet — upload one for each section.
         </p>
       )}
-    </div>
+    </SectionCard>
   )
 }

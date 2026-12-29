@@ -1,5 +1,6 @@
 "use client"
 
+import { PageHeader } from "@/components/app/common/page-header"
 import { useMemo, useState, useTransition } from "react"
 import { Pencil, Plus } from "lucide-react"
 import { toast } from "sonner"
@@ -119,7 +120,7 @@ function VehicleFormFields({
           onValueChange={(v) => onChange("investorIdentifier", v)}
           disabled={disabled}
         >
-          <SelectTrigger className="h-9 w-full">
+          <SelectTrigger className="w-full">
             <SelectValue placeholder="Select investor" />
           </SelectTrigger>
           <SelectContent>
@@ -140,7 +141,7 @@ function VehicleFormFields({
           onValueChange={(v) => onChange("rideTypeIdentifier", v)}
           disabled={disabled}
         >
-          <SelectTrigger className="h-9 w-full">
+          <SelectTrigger className="w-full">
             <SelectValue placeholder="Select ride type" />
           </SelectTrigger>
           <SelectContent>
@@ -162,7 +163,7 @@ function VehicleFormFields({
             onValueChange={handleMakeChange}
             disabled={disabled}
           >
-            <SelectTrigger className="h-9 w-full">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Select make" />
             </SelectTrigger>
             <SelectContent>
@@ -181,7 +182,7 @@ function VehicleFormFields({
             onValueChange={(v) => onChange("vehicleModelIdentifier", v)}
             disabled={disabled || !form.vehicleMakeIdentifier}
           >
-            <SelectTrigger className="h-9 w-full">
+            <SelectTrigger className="w-full">
               <SelectValue
                 placeholder={
                   form.vehicleMakeIdentifier
@@ -220,7 +221,6 @@ function VehicleFormFields({
             placeholder="e.g. black"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
         <Field>
@@ -234,7 +234,6 @@ function VehicleFormFields({
             placeholder="e.g. ABC-123-XY"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
       </div>
@@ -254,7 +253,6 @@ function VehicleFormFields({
             placeholder="e.g. 4"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
         <Field>
@@ -271,7 +269,6 @@ function VehicleFormFields({
             placeholder="e.g. 70"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
       </div>
@@ -381,33 +378,33 @@ export function InvestorVehiclesSection({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Vehicles staked by investors, their ride types, and share percentages.
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          className="shrink-0 gap-1.5"
-          onClick={openCreate}
-        >
-          <Plus className="size-4" />
-          Add vehicle
-        </Button>
-      </div>
+      <PageHeader
+        title="Investor vehicles"
+        description={
+          "Vehicles staked by MVest investors and their ride share percentages."
+        }
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="size-4" />
+            Add vehicle
+          </Button>
+        }
+      />
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Investor</TableHead>
-              <TableHead className="font-medium">Ride type</TableHead>
-              <TableHead className="font-medium">Make / Model</TableHead>
-              <TableHead className="font-medium">Plate</TableHead>
-              <TableHead className="font-medium">Color</TableHead>
-              <TableHead className="font-medium">Seats</TableHead>
-              <TableHead className="font-medium">Share %</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Investor</TableHead>
+              <TableHead>Ride type</TableHead>
+              <TableHead>Make / Model</TableHead>
+              <TableHead>Plate</TableHead>
+              <TableHead>Color</TableHead>
+              <TableHead>Seats</TableHead>
+              <TableHead>Share %</TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -422,10 +419,7 @@ export function InvestorVehiclesSection({
               </TableRow>
             ) : (
               investorVehicles.map((vehicle) => (
-                <TableRow
-                  key={vehicle.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={vehicle.identifier}>
                   <TableCell className="font-medium">
                     {vehicle.investor.fullName}
                   </TableCell>
@@ -435,16 +429,16 @@ export function InvestorVehiclesSection({
                   <TableCell className="text-muted-foreground">
                     {vehicle.vehicleMake.name} {vehicle.vehicleModel.name}
                   </TableCell>
-                  <TableCell className="font-mono text-xs tabular-nums text-muted-foreground">
+                  <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
                     {vehicle.plateNumber}
                   </TableCell>
-                  <TableCell className="capitalize text-muted-foreground">
+                  <TableCell className="text-muted-foreground capitalize">
                     {vehicle.colorOfVehicle}
                   </TableCell>
-                  <TableCell className="tabular-nums text-muted-foreground">
+                  <TableCell className="text-muted-foreground tabular-nums">
                     {vehicle.seatCapacity}
                   </TableCell>
-                  <TableCell className="tabular-nums text-muted-foreground">
+                  <TableCell className="text-muted-foreground tabular-nums">
                     {parseFloat(vehicle.percentageShare).toFixed(0)}%
                   </TableCell>
                   <TableCell className="text-right">
@@ -470,9 +464,7 @@ export function InvestorVehiclesSection({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add investor vehicle
-            </DialogTitle>
+            <DialogTitle>Add investor vehicle</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Stake a new vehicle to an investor with a share percentage.
             </DialogDescription>
@@ -515,9 +507,7 @@ export function InvestorVehiclesSection({
       >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit investor vehicle
-            </DialogTitle>
+            <DialogTitle>Edit investor vehicle</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update the vehicle details or reassign to another investor.
             </DialogDescription>

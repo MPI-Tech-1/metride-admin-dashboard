@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic"
 
+import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
 import { PopularLocationsSection } from "@/components/app/settings/popular-locations-section"
 import listCities from "@/actions/settings/listCities"
@@ -21,22 +22,13 @@ export default async function Page() {
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 px-4 py-4 md:gap-6 md:py-6 lg:px-6">
-          <div>
-            <h1 className="text-2xl font-bold">Popular routes</h1>
-            <p className="text-sm text-muted-foreground">
-              Popular pickup and drop-off locations per city, shown during
-              booking.
-            </p>
-          </div>
-          <PopularLocationsSection
-            locations={locations}
-            cities={cities}
-            googleMaps={googleMaps}
-          />
-        </div>
-      </div>
+      <PageShell>
+        <PopularLocationsSection
+          locations={locations}
+          cities={cities}
+          googleMaps={googleMaps}
+        />
+      </PageShell>
     </AppLayout>
   )
 }

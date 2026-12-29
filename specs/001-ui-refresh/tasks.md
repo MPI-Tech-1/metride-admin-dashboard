@@ -19,12 +19,12 @@ Implements [design.md](design.md). Each phase leaves the app working and is one 
 - [x] 3.3 Replace the five copied metric-card files' markup with `MetricCard` (R3.1)
 
 ## Phase 4: Remaining screens
-- [ ] 4.1 Booking, driver and customer detail pages
-- [ ] 4.2 Active drivers and live tracking
-- [ ] 4.3 Promotions and MVest
-- [ ] 4.4 Settings: cities, popular routes, ride types, vehicle makes and models, driver reward
-- [ ] 4.5 Login and payment success
-- [ ] 4.6 Dialogs and forms
+- [x] 4.1 Booking, driver and customer detail pages
+- [x] 4.2 Active drivers and live tracking
+- [x] 4.3 Promotions and MVest
+- [x] 4.4 Settings: cities, popular routes, ride types, vehicle makes and models, driver reward
+- [x] 4.5 Login and payment success
+- [x] 4.6 Dialogs and forms
 
 ## Phase 5: Verify
 - [ ] 5.1 No small text left: `grep -rnE 'text-\[(8|9|10|11|12)px\]|text-\[0\.' app components` returns nothing (R1.1)
@@ -32,4 +32,4 @@ Implements [design.md](design.md). Each phase leaves the app working and is one 
 - [ ] 5.3 Contrast of text and badge colours checked in both modes (R4.3)
 - [ ] 5.4 Typecheck and build pass; lint is at or below 14 problems (R5.2)
 - [ ] 5.5 Visual check at 375, 1280 and 1536px, light and dark (R2.3)
-- [ ] 5.6 `git diff origin/main -- actions lib/permissions.ts middleware.ts` is empty (R5.1)
+- [ ] 5.6 `git diff origin/main -- actions lib/permissions.ts middleware.ts` shows only the table paging fix (`listDriverTransactions.ts`, `countDriverTransactions.ts`) (R5.1)

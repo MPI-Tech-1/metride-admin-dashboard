@@ -1,5 +1,8 @@
 "use client"
 
+import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
+import { StatusBadge } from "@/components/app/common/status-badge"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useMemo, useState, useTransition } from "react"
 import { APIProvider } from "@vis.gl/react-google-maps"
 import { Pencil, Plus } from "lucide-react"
@@ -38,10 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  canonicalGpsString,
-  isValidGpsPair,
-} from "@/lib/gps-coordinates"
+import { canonicalGpsString, isValidGpsPair } from "@/lib/gps-coordinates"
 import {
   isGoogleMapsClientReady,
   type GoogleMapsClientConfig,
@@ -118,7 +118,7 @@ function PopularLocationFormFields({
             onValueChange={onCityChange}
             disabled={disabled || cities.length === 0}
           >
-            <SelectTrigger className="h-9 w-full">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Select a city" />
             </SelectTrigger>
             <SelectContent>
@@ -138,7 +138,7 @@ function PopularLocationFormFields({
             onValueChange={onTypeChange}
             disabled={disabled}
           >
-            <SelectTrigger className="h-9 w-full">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
             <SelectContent>
@@ -163,7 +163,6 @@ function PopularLocationFormFields({
             onChange={(e) => onNameChange(e.target.value)}
             placeholder="e.g. Monday Market"
             disabled={disabled}
-            className="h-9"
           />
         </Field>
 
@@ -177,7 +176,7 @@ function PopularLocationFormFields({
           <FieldLabel
             htmlFor="pop-loc-active"
             title="Shown to customers during booking"
-            className="cursor-pointer text-sm font-normal leading-snug"
+            className="cursor-pointer text-sm leading-snug font-normal"
           >
             Active
           </FieldLabel>
@@ -332,21 +331,20 @@ export function PopularLocationsSection({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Frequent pickup and drop-off spots shown during booking.
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          className="shrink-0 gap-1.5"
-          onClick={openCreate}
-          disabled={cities.length === 0}
-        >
-          <Plus className="size-4" />
-          Add location
-        </Button>
-      </div>
+      <PageHeader
+        title="Popular routes"
+        description={"Frequent pickup and drop-off spots shown during booking."}
+        actions={
+          <Button
+            type="button"
+            onClick={openCreate}
+            disabled={cities.length === 0}
+          >
+            <Plus className="size-4" />
+            Add location
+          </Button>
+        }
+      />
 
       {cities.length === 0 && (
         <p className="rounded-xl border border-border/80 bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
@@ -356,31 +354,25 @@ export function PopularLocationsSection({
       )}
 
       {!mapsReady && cities.length > 0 && (
-        <div className="rounded-xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-50">
-          <p className="font-medium">Maps search disabled</p>
-          <p className="mt-1 text-xs leading-relaxed opacity-90">
-            Set <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_MAP_ID</code> on the server, or{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_ID</code> before{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">next build</code>. Both key and Map ID are
-            required. You can still type coordinates manually.
-          </p>
-        </div>
+        <MapsConfigNotice>
+          Coordinates can still be entered manually.
+        </MapsConfigNotice>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Location</TableHead>
-              <TableHead className="font-medium">City</TableHead>
-              <TableHead className="font-medium">Type</TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Location</TableHead>
+              <TableHead>City</TableHead>
+              <TableHead>Type</TableHead>
               <TableHead className="hidden font-medium md:table-cell">
                 GPS
               </TableHead>
               <TableHead className="w-[88px] font-medium">Status</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -395,32 +387,23 @@ export function PopularLocationsSection({
               </TableRow>
             ) : (
               locations.map((loc) => (
-                <TableRow
-                  key={loc.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={loc.identifier}>
                   <TableCell className="font-medium">{loc.name}</TableCell>
                   <TableCell className="text-muted-foreground">
                     {loc.city.name}
                   </TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="font-normal">
+                    <Badge variant="outline">
                       {formatLocationType(loc.typeOfLocation)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="hidden max-w-[200px] truncate font-mono text-xs tabular-nums text-muted-foreground md:table-cell">
+                  <TableCell className="hidden max-w-[200px] truncate font-mono text-xs text-muted-foreground tabular-nums md:table-cell">
                     {loc.gpsCoordinates}
                   </TableCell>
                   <TableCell>
-                    {loc.isActive ? (
-                      <Badge className="border-green-200 bg-green-100 font-normal text-green-800 dark:border-green-900 dark:bg-green-950/50 dark:text-green-100">
-                        Active
-                      </Badge>
-                    ) : (
-                      <Badge variant="outline" className="font-normal">
-                        Inactive
-                      </Badge>
-                    )}
+                    <StatusBadge
+                      status={loc.isActive ? "active" : "inactive"}
+                    />
                   </TableCell>
                   <TableCell className="text-right">
                     <Button
@@ -444,9 +427,7 @@ export function PopularLocationsSection({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-xl">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add popular location
-            </DialogTitle>
+            <DialogTitle>Add popular location</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Tie the place to a city and set GPS as{" "}
               <span className="font-mono">latitude, longitude</span>.
@@ -488,12 +469,13 @@ export function PopularLocationsSection({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!editLoc} onOpenChange={(open) => !open && setEditLoc(null)}>
+      <Dialog
+        open={!!editLoc}
+        onOpenChange={(open) => !open && setEditLoc(null)}
+      >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-xl">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit popular location
-            </DialogTitle>
+            <DialogTitle>Edit popular location</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update city, name, coordinates, type, or visibility.
             </DialogDescription>

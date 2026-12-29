@@ -1,5 +1,7 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Plus, Search } from "lucide-react"
@@ -12,7 +14,6 @@ import {
   type MvestOwnerDTO,
   type OwnerStatus,
 } from "@/actions/mvest/owners"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -137,7 +138,9 @@ export function OwnersView({
       !form.mobileNumber.trim() ||
       form.password.length < 8
     ) {
-      toast.error("Complete all personal details. Password needs 8+ characters.")
+      toast.error(
+        "Complete all personal details. Password needs 8+ characters."
+      )
       return
     }
     if (!bank || !accountVerified || !form.accountName) {
@@ -168,24 +171,22 @@ export function OwnersView({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">MVest owners</h1>
-          <p className="text-sm text-muted-foreground">
-            Manage vehicle owners and their verified payout accounts.
-          </p>
-        </div>
-        <Button
-          onClick={() => {
-            setForm(emptyForm)
-            setAccountVerified(false)
-            setOpen(true)
-          }}
-        >
-          <Plus className="size-4" />
-          Add owner
-        </Button>
-      </div>
+      <PageHeader
+        title="MVest owners"
+        description="Manage vehicle owners and their verified payout accounts."
+        actions={
+          <Button
+            onClick={() => {
+              setForm(emptyForm)
+              setAccountVerified(false)
+              setOpen(true)
+            }}
+          >
+            <Plus className="size-4" />
+            Add owner
+          </Button>
+        }
+      />
 
       <div className="flex flex-wrap gap-2">
         <div className="flex min-w-64 flex-1 gap-2">
@@ -226,9 +227,9 @@ export function OwnersView({
         </Select>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table className="min-w-[850px]">
-          <TableHeader className="bg-muted/60">
+          <TableHeader>
             <TableRow>
               <TableHead>Owner</TableHead>
               <TableHead>Contact</TableHead>
@@ -259,16 +260,7 @@ export function OwnersView({
                   </TableCell>
                   <TableCell>{owner.accountName}</TableCell>
                   <TableCell>
-                    <Badge
-                      variant={owner.status === "active" ? "default" : "secondary"}
-                      className={
-                        owner.status === "active"
-                          ? "bg-emerald-600 text-white"
-                          : undefined
-                      }
-                    >
-                      {owner.status}
-                    </Badge>
+                    <StatusBadge status={owner.status} />
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {owner.lastLoggedInAt
@@ -350,7 +342,9 @@ export function OwnersView({
               </Field>
             ))}
             <Field>
-              <FieldLabel htmlFor="owner-password">Temporary password</FieldLabel>
+              <FieldLabel htmlFor="owner-password">
+                Temporary password
+              </FieldLabel>
               <Input
                 id="owner-password"
                 type="password"
@@ -439,9 +433,7 @@ export function OwnersView({
                   readOnly
                   placeholder="Resolved account name"
                   className={
-                    accountVerified
-                      ? "border-emerald-500 bg-emerald-500/5"
-                      : undefined
+                    accountVerified ? "border-success bg-success/5" : undefined
                   }
                 />
               </Field>

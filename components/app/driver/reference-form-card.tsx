@@ -1,5 +1,6 @@
 "use client"
 
+import { SectionCard } from "@/components/app/common/section-card"
 import { useState, useTransition } from "react"
 import { IconExternalLink, IconFileDescription } from "@tabler/icons-react"
 import { toast } from "sonner"
@@ -37,16 +38,10 @@ export function ReferenceFormCard({
   }
 
   return (
-    <div className="rounded-lg border p-4 shadow-sm sm:p-6">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold sm:text-lg">Reference form</h3>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-            Signed reference form provided during onboarding.
-          </p>
-        </div>
-      </div>
-
+    <SectionCard
+      title="Reference form"
+      description="Signed reference form provided during onboarding."
+    >
       <div className="flex flex-col gap-3">
         <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-xl border bg-muted">
           {url ? (
@@ -92,6 +87,6 @@ export function ReferenceFormCard({
           )}
         </div>
       </div>
-    </div>
+    </SectionCard>
   )
 }

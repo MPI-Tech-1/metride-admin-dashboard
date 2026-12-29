@@ -1,5 +1,6 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
@@ -8,7 +9,6 @@ import type { DriverOnlineRewardSettingsDTO } from "@/actions/settings/getDriver
 import updateDriverOnlineRewardSettings, {
   type UpdateDriverOnlineRewardSettingsBody,
 } from "@/actions/settings/updateDriverOnlineRewardSettings"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -83,7 +83,8 @@ function parseForm(
   if (form.isEnabled && rewardAmount <= 0) {
     return {
       ok: false,
-      message: "Reward amount must be greater than ₦0 when the reward is enabled.",
+      message:
+        "Reward amount must be greater than ₦0 when the reward is enabled.",
     }
   }
 
@@ -161,12 +162,10 @@ export function DriverOnlineRewardSettingsForm({
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
           <CardTitle>Online reward</CardTitle>
-          <Badge
-            variant={current.isEnabled ? "default" : "secondary"}
-            className={current.isEnabled ? "bg-emerald-600 text-white" : ""}
-          >
-            {current.isEnabled ? "Enabled" : "Disabled"}
-          </Badge>
+          <StatusBadge
+            status={current.isEnabled ? "active" : "inactive"}
+            label={current.isEnabled ? "Enabled" : "Disabled"}
+          />
         </div>
         <CardDescription>
           {current.isEnabled
@@ -200,7 +199,9 @@ export function DriverOnlineRewardSettingsForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="reward-window-start">Window starts</FieldLabel>
+              <FieldLabel htmlFor="reward-window-start">
+                Window starts
+              </FieldLabel>
               <Input
                 id="reward-window-start"
                 type="time"
@@ -247,7 +248,9 @@ export function DriverOnlineRewardSettingsForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="reward-grace">Grace period (minutes)</FieldLabel>
+              <FieldLabel htmlFor="reward-grace">
+                Grace period (minutes)
+              </FieldLabel>
               <Input
                 id="reward-grace"
                 type="number"
@@ -284,7 +287,7 @@ export function DriverOnlineRewardSettingsForm({
         </FieldGroup>
       </CardContent>
 
-      <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t">
+      <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
         <span className="text-xs text-muted-foreground">
           Last updated {formatDateTime(current.updatedAt)}
         </span>

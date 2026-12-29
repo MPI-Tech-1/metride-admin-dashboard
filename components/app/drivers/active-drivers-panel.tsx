@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { IconCar, IconExternalLink, IconSearch, IconUsers } from "@tabler/icons-react"
-
 import {
-  Avatar,
-  AvatarFallback,
-} from "@/components/ui/avatar"
+  IconCar,
+  IconExternalLink,
+  IconSearch,
+  IconUsers,
+} from "@tabler/icons-react"
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import getInitials from "@/lib/get-initials"
 import { cn } from "@/lib/utils"
@@ -59,18 +62,11 @@ export function ActiveDriversPanel({
   }, [drivers, query])
 
   return (
-    <aside
-      className={cn(
-        "flex h-full w-full flex-col bg-background/95 backdrop-blur-sm",
-        className
-      )}
-    >
-      <div className="border-b border-border/80 px-4 py-3">
+    <aside className={cn("flex h-full w-full flex-col bg-card", className)}>
+      <div className="border-b px-4 py-3">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold tracking-tight">Active drivers</p>
-          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
-            {drivers.length} online
-          </span>
+          <p className="text-base font-semibold">Active drivers</p>
+          <Badge variant="success">{drivers.length} online</Badge>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           Drivers reporting their location right now. Refreshes every 30s.
@@ -79,14 +75,14 @@ export function ActiveDriversPanel({
         <div className="relative mt-3">
           <IconSearch
             size={14}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             type="search"
             placeholder="Search by name…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="h-9 pl-8 text-sm"
+            className="pl-8"
             aria-label="Search active drivers"
           />
         </div>
@@ -113,7 +109,7 @@ export function ActiveDriversPanel({
                     <button
                       type="button"
                       onClick={() => onSelectDriver(driver)}
-                      className="flex flex-1 items-center gap-3 text-left focus-visible:outline-none"
+                      className="flex flex-1 items-center gap-3 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                       aria-pressed={isSelected}
                     >
                       <div className="relative shrink-0">
@@ -123,10 +119,10 @@ export function ActiveDriversPanel({
                           </AvatarFallback>
                         </Avatar>
                         <span
-                          className="absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-full bg-emerald-600 ring-2 ring-background"
+                          className="absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-full bg-success ring-2 ring-card"
                           aria-hidden="true"
                         >
-                          <IconCar size={8} className="text-white" />
+                          <IconCar size={8} className="text-card" />
                         </span>
                       </div>
 
@@ -144,7 +140,7 @@ export function ActiveDriversPanel({
                         <p className="truncate text-xs text-muted-foreground">
                           Online
                         </p>
-                        <p className="truncate font-mono text-xs tabular-nums text-muted-foreground/80">
+                        <p className="truncate font-mono text-xs text-muted-foreground/80 tabular-nums">
                           {formatCoords(driver.lat, driver.lng)}
                         </p>
                       </div>

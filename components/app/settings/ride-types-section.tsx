@@ -1,5 +1,7 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import Link from "next/link"
 import { Pencil, Plus } from "lucide-react"
@@ -92,7 +94,6 @@ function RideTypeFormFields({
           onChange={(e) => onNameChange(e.target.value)}
           placeholder="e.g. Bus"
           disabled={disabled}
-          className="h-9"
         />
       </Field>
 
@@ -124,7 +125,6 @@ function RideTypeFormFields({
             value={numberOfSeats}
             onChange={(e) => onNumberOfSeatsChange(e.target.value)}
             disabled={disabled}
-            className="h-9"
           />
         </Field>
       </div>
@@ -139,9 +139,7 @@ function RideTypeFormFields({
 
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
         <Field>
-          <FieldLabel htmlFor="rt-ppk" className="text-xs font-medium">
-            Price per kilometer (₦)
-          </FieldLabel>
+          <FieldLabel htmlFor="rt-ppk">Price per kilometer (₦)</FieldLabel>
           <Input
             id="rt-ppk"
             inputMode="decimal"
@@ -149,13 +147,11 @@ function RideTypeFormFields({
             onChange={(e) => onPricePerKmChange(e.target.value)}
             placeholder="2500"
             disabled={disabled}
-            className="h-9 font-mono tabular-nums"
+            className="font-mono tabular-nums"
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="rt-base" className="text-xs font-medium">
-            Base price (₦)
-          </FieldLabel>
+          <FieldLabel htmlFor="rt-base">Base price (₦)</FieldLabel>
           <Input
             id="rt-base"
             inputMode="decimal"
@@ -163,13 +159,11 @@ function RideTypeFormFields({
             onChange={(e) => onBasePriceChange(e.target.value)}
             placeholder="1000"
             disabled={disabled}
-            className="h-9 font-mono tabular-nums"
+            className="font-mono tabular-nums"
           />
         </Field>
         <Field className="min-[420px]:col-span-2">
-          <FieldLabel htmlFor="rt-min" className="text-xs font-medium">
-            Minimum price (₦)
-          </FieldLabel>
+          <FieldLabel htmlFor="rt-min">Minimum price (₦)</FieldLabel>
           <Input
             id="rt-min"
             inputMode="decimal"
@@ -177,7 +171,7 @@ function RideTypeFormFields({
             onChange={(e) => onMinimumPriceChange(e.target.value)}
             placeholder="500"
             disabled={disabled}
-            className="h-9 max-w-md font-mono tabular-nums"
+            className="max-w-md font-mono tabular-nums"
           />
         </Field>
       </div>
@@ -352,41 +346,41 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Booking categories: seating and per-trip pricing. For manufacturer
-          names and trims, use{" "}
-          <Link
-            href="/settings/vehicle-makes"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            Vehicle makes
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/settings/vehicle-models"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            Vehicle models
-          </Link>
-          .
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          className="shrink-0 gap-1.5"
-          onClick={openCreate}
-        >
-          <Plus className="size-4" />
-          Add ride type
-        </Button>
-      </div>
+      <PageHeader
+        title="Ride types"
+        description={
+          <>
+            Service tiers with seating and per-trip pricing. Manufacturer names
+            and trims are under{" "}
+            <Link
+              href="/settings/vehicle-makes"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Vehicle makes
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/settings/vehicle-models"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Vehicle models
+            </Link>
+            .
+          </>
+        }
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="size-4" />
+            Add ride type
+          </Button>
+        }
+      />
 
-      <div className="overflow-hidden overflow-x-auto rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table className="min-w-[640px]">
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Name</TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
               <TableHead className="hidden min-w-[180px] font-medium md:table-cell">
                 Description
               </TableHead>
@@ -414,7 +408,7 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
             {rideTypes.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={7}
+                  colSpan={8}
                   className="h-24 text-center text-muted-foreground"
                 >
                   No ride types yet.
@@ -422,10 +416,7 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
               </TableRow>
             ) : (
               rideTypes.map((rt) => (
-                <TableRow
-                  key={rt.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={rt.identifier}>
                   <TableCell className="font-medium">{rt.name}</TableCell>
                   <TableCell className="hidden max-w-[240px] truncate text-sm text-muted-foreground md:table-cell">
                     {rt.description}
@@ -443,15 +434,7 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
                     {formatNaira(rt.minimumPrice)}
                   </TableCell>
                   <TableCell className="text-right">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
-                        rt.isActive
-                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                          : "bg-muted text-muted-foreground"
-                      }`}
-                    >
-                      {rt.isActive ? "Active" : "Inactive"}
-                    </span>
+                    <StatusBadge status={rt.isActive ? "active" : "inactive"} />
                   </TableCell>
                   <TableCell className="text-right">
                     <Button
@@ -475,9 +458,7 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add ride type
-            </DialogTitle>
+            <DialogTitle>Add ride type</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Define seating and prices. Money fields are naira; the API
               receives kobo.
@@ -519,9 +500,7 @@ export function RideTypesSection({ rideTypes }: { rideTypes: RideTypeDTO[] }) {
       <Dialog open={!!editRt} onOpenChange={(open) => !open && setEditRt(null)}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit ride type
-            </DialogTitle>
+            <DialogTitle>Edit ride type</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update copy, capacity, or fares. Amounts in naira; API uses kobo.
             </DialogDescription>

@@ -1,5 +1,7 @@
 "use client"
 
+import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { APIProvider } from "@vis.gl/react-google-maps"
 import { Pencil, Plus } from "lucide-react"
@@ -87,14 +89,14 @@ function CityFormFields({
           placeholder="e.g. Lagos"
           disabled={disabled}
           required
-          className="h-9 min-w-0 flex-1"
+          className="min-w-0 flex-1"
         />
       </div>
 
       {showPlacesSearch && (
-        <div className="space-y-4 rounded-xl border border-border/80 bg-muted/20 p-4 ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+        <div className="space-y-4 rounded-xl border bg-muted/30 p-4">
           <div className="space-y-1">
-            <p className="text-sm font-medium leading-none">Coordinates</p>
+            <p className="text-sm leading-none font-medium">Coordinates</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Search only updates latitude and longitude—not the city name.
             </p>
@@ -112,7 +114,7 @@ function CityFormFields({
               placeholder="Address or landmark…"
               disabled={disabled}
               onPlaceSelected={applyCoordinatesFromSearch}
-              className="h-9 min-w-0 flex-1 bg-background"
+              className="min-w-0 flex-1 bg-background"
             />
           </div>
           <Field className="gap-1.5">
@@ -149,7 +151,7 @@ function CityFormFields({
             placeholder="9.076478"
             disabled={disabled}
             required
-            className="h-9 min-w-0 flex-1 font-mono text-sm tabular-nums"
+            className="min-w-0 flex-1 font-mono text-sm tabular-nums"
           />
         </div>
         <div className="flex min-w-0 items-center gap-2">
@@ -167,7 +169,7 @@ function CityFormFields({
             placeholder="7.398574"
             disabled={disabled}
             required
-            className="h-9 min-w-0 flex-1 font-mono text-sm tabular-nums"
+            className="min-w-0 flex-1 font-mono text-sm tabular-nums"
           />
         </div>
       </div>
@@ -233,11 +235,7 @@ function CitiesTableInner({
 
   function submitEdit() {
     if (!editCity) return
-    if (
-      !editName.trim() ||
-      !editLatitude.trim() ||
-      !editLongitude.trim()
-    ) {
+    if (!editName.trim() || !editLatitude.trim() || !editLongitude.trim()) {
       toast.error("Name and coordinates are required.")
       return
     }
@@ -261,38 +259,33 @@ function CitiesTableInner({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Service-area cities and their geographic center points.
-        </p>
-        <Button type="button" size="sm" className="shrink-0 gap-1.5" onClick={openCreate}>
-          <Plus className="size-4" />
-          Add city
-        </Button>
-      </div>
+      <PageHeader
+        title="Cities"
+        description={"Service-area cities and their center points."}
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="size-4" />
+            Add city
+          </Button>
+        }
+      />
 
       {!mapsReady && (
-        <div className="rounded-xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-50">
-          <p className="font-medium">Maps search disabled</p>
-          <p className="mt-1 text-xs leading-relaxed opacity-90">
-            Set <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">GOOGLE_MAPS_MAP_ID</code> on the server, or{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">NEXT_PUBLIC_GOOGLE_MAPS_ID</code> before{" "}
-            <code className="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-xs dark:bg-amber-900/50">next build</code>. Enable Places API. Coordinates
-            can still be entered manually.
-          </p>
-        </div>
+        <MapsConfigNotice>
+          Coordinates can still be entered manually.
+        </MapsConfigNotice>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">City</TableHead>
-              <TableHead className="font-medium">Latitude</TableHead>
-              <TableHead className="font-medium">Longitude</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>City</TableHead>
+              <TableHead>Latitude</TableHead>
+              <TableHead>Longitude</TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -307,12 +300,12 @@ function CitiesTableInner({
               </TableRow>
             ) : (
               cities.map((city) => (
-                <TableRow key={city.identifier} className="transition-colors hover:bg-muted/40">
+                <TableRow key={city.identifier}>
                   <TableCell className="font-medium">{city.name}</TableCell>
-                  <TableCell className="font-mono text-xs tabular-nums text-muted-foreground">
+                  <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
                     {city.latitude}
                   </TableCell>
-                  <TableCell className="font-mono text-xs tabular-nums text-muted-foreground">
+                  <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
                     {city.longitude}
                   </TableCell>
                   <TableCell className="text-right">
@@ -337,9 +330,7 @@ function CitiesTableInner({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-xl">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add city
-            </DialogTitle>
+            <DialogTitle>Add city</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Name the city, then choose coordinates with search or the map.
             </DialogDescription>
@@ -391,10 +382,7 @@ function CitiesTableInner({
               type="button"
               onClick={submitCreate}
               disabled={
-                pending ||
-                !name.trim() ||
-                !latitude.trim() ||
-                !longitude.trim()
+                pending || !name.trim() || !latitude.trim() || !longitude.trim()
               }
             >
               {pending ? "Saving…" : "Create"}
@@ -403,22 +391,37 @@ function CitiesTableInner({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!editCity} onOpenChange={(open) => !open && setEditCity(null)}>
+      <Dialog
+        open={!!editCity}
+        onOpenChange={(open) => !open && setEditCity(null)}
+      >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-xl">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit city
-            </DialogTitle>
+            <DialogTitle>Edit city</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update the display name or adjust coordinates any time.
             </DialogDescription>
           </DialogHeader>
           <div className="py-2">
-          {mapsReady ? (
-            <APIProvider
-              apiKey={googleMaps.apiKey}
-              libraries={["places", "marker"]}
-            >
+            {mapsReady ? (
+              <APIProvider
+                apiKey={googleMaps.apiKey}
+                libraries={["places", "marker"]}
+              >
+                <CityFormFields
+                  name={editName}
+                  latitude={editLatitude}
+                  longitude={editLongitude}
+                  onNameChange={setEditName}
+                  onLatitudeChange={setEditLatitude}
+                  onLongitudeChange={setEditLongitude}
+                  searchInstanceKey={editSearchKey}
+                  disabled={pending}
+                  showPlacesSearch
+                  mapId={googleMaps.mapId}
+                />
+              </APIProvider>
+            ) : (
               <CityFormFields
                 name={editName}
                 latitude={editLatitude}
@@ -428,24 +431,10 @@ function CitiesTableInner({
                 onLongitudeChange={setEditLongitude}
                 searchInstanceKey={editSearchKey}
                 disabled={pending}
-                showPlacesSearch
-                mapId={googleMaps.mapId}
+                showPlacesSearch={false}
+                mapId=""
               />
-            </APIProvider>
-          ) : (
-            <CityFormFields
-              name={editName}
-              latitude={editLatitude}
-              longitude={editLongitude}
-              onNameChange={setEditName}
-              onLatitudeChange={setEditLatitude}
-              onLongitudeChange={setEditLongitude}
-              searchInstanceKey={editSearchKey}
-              disabled={pending}
-              showPlacesSearch={false}
-              mapId=""
-            />
-          )}
+            )}
           </div>
           <DialogFooter className="gap-2 border-t border-border/80 pt-4 sm:justify-end">
             <Button

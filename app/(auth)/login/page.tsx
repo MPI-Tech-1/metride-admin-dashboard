@@ -1,20 +1,20 @@
 import { Suspense } from "react"
 import Link from "next/link"
-import { CheckCircle2, Sparkles } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
 
 import { LoginForm } from "@/components/authentication/login/login-form"
 import { DrivisLogoSquare } from "@/components/brand/drivis-logos"
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-svh bg-gradient-to-br from-background via-muted/30 to-primary/[0.06] lg:grid-cols-2">
+    <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-6 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <Link
             href="/dashboard"
             className="flex items-center gap-3 font-semibold tracking-tight"
           >
-            <span className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-background shadow-sm ring-1 ring-border">
+            <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-background ring-1 ring-border">
               <DrivisLogoSquare fill priority />
             </span>
             <span className="text-lg">Drivis Admin</span>
@@ -31,18 +31,9 @@ export default function LoginPage() {
           © {new Date().getFullYear()} Drivis · Authorized personnel only
         </p>
       </div>
-      <div className="relative hidden overflow-hidden bg-muted/40 p-10 lg:flex lg:items-center">
-        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-primary/[0.12] blur-3xl" />
-        <div className="absolute -bottom-16 -right-16 h-72 w-72 rounded-full bg-primary/[0.08] blur-3xl" />
-        <div className="relative z-10 max-w-md space-y-6">
-          <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-background/95 shadow-md ring-1 ring-border/70 backdrop-blur">
-            <DrivisLogoSquare fill priority />
-          </div>
-          <p className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <Sparkles className="size-3.5" />
-            Admin operations center
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-balance">
+      <div className="hidden border-l bg-card p-10 lg:flex lg:items-center lg:justify-center">
+        <div className="max-w-md space-y-5">
+          <h2 className="text-3xl font-semibold tracking-tight text-balance">
             Run your transport platform from one dashboard
           </h2>
           <p className="text-sm text-muted-foreground">

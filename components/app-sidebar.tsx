@@ -85,7 +85,7 @@ const navSections: RoleAwareNavSection[] = [
         ],
       },
       {
-        title: "Mvest",
+        title: "MVest",
         url: "#",
         icon: TrendingUp,
         items: [
