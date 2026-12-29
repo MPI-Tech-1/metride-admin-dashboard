@@ -17,7 +17,7 @@ import {
 } from "lucide-react"
 import { useSession } from "next-auth/react"
 
-import { MetRideLogoMark } from "@/components/brand/met-ride-logos"
+import { DrivisLogoMark } from "@/components/brand/drivis-logos"
 import { NavMain, type NavSection, type NavItem } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
 import {
@@ -166,14 +166,14 @@ function SidebarBrand() {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton size="lg" asChild tooltip="Met Ride Admin">
+      <SidebarMenuButton size="lg" asChild tooltip="Drivis Admin">
         <Link href="/dashboard" prefetch className="gap-2.5">
           <span className="relative size-8 shrink-0 overflow-hidden rounded-lg bg-background/80 ring-1 ring-sidebar-border">
-            <MetRideLogoMark fill priority />
+            <DrivisLogoMark fill priority />
           </span>
           {showTitle ? (
             <span className="truncate font-semibold tracking-tight">
-              Met Ride Admin
+              Drivis Admin
             </span>
           ) : null}
         </Link>

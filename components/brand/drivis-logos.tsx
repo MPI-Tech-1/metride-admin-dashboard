@@ -11,12 +11,12 @@ type LogoProps = {
 }
 
 /** Circular mark — favicon, sidebar (collapsed), compact headers. */
-export function MetRideLogoMark({ className, priority, fill }: LogoProps) {
+export function DrivisLogoMark({ className, priority, fill }: LogoProps) {
   if (fill) {
     return (
       <Image
         src="/logo-mark.png"
-        alt="Met Ride"
+        alt="Drivis"
         fill
         sizes="128px"
         className={cn("object-contain", className)}
@@ -28,7 +28,7 @@ export function MetRideLogoMark({ className, priority, fill }: LogoProps) {
   return (
     <Image
       src="/logo-mark.png"
-      alt="Met Ride"
+      alt="Drivis"
       width={128}
       height={128}
       className={cn("object-contain", className)}
@@ -38,12 +38,12 @@ export function MetRideLogoMark({ className, priority, fill }: LogoProps) {
 }
 
 /** Square wordmark — login and marketing-style placements. */
-export function MetRideLogoSquare({ className, priority, fill }: LogoProps) {
+export function DrivisLogoSquare({ className, priority, fill }: LogoProps) {
   if (fill) {
     return (
       <Image
         src="/logo-square.png"
-        alt="Met Ride"
+        alt="Drivis"
         fill
         sizes="(max-width: 1024px) 120px, 256px"
         className={cn("object-contain", className)}
@@ -55,7 +55,7 @@ export function MetRideLogoSquare({ className, priority, fill }: LogoProps) {
   return (
     <Image
       src="/logo-square.png"
-      alt="Met Ride"
+      alt="Drivis"
       width={256}
       height={256}
       className={cn("object-contain", className)}

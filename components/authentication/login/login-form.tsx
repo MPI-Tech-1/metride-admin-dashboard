@@ -133,7 +133,7 @@ export function LoginForm({
                 name="email"
                 type="email"
                 inputMode="email"
-                placeholder="admin@metride.com"
+                placeholder="admin@example.com"
                 className="h-11 pl-10 text-base md:text-sm"
                 autoComplete="username"
                 autoFocus

@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: {
-    default: "Met Ride Admin",
-    template: "%s · Met Ride Admin",
+    default: "Drivis Admin",
+    template: "%s · Drivis Admin",
   },
-  description: "Met Ride operations and admin dashboard.",
+  description: "Drivis operations and admin dashboard.",
 }
 
 // latin-ext carries the Naira sign (U+20A6), so preload it with latin.

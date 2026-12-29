@@ -135,7 +135,7 @@ export function CreateAdminDialog({
               inputMode="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="john.doe@metride.app"
+              placeholder="john.doe@example.com"
               disabled={isPending}
               autoComplete="off"
             />

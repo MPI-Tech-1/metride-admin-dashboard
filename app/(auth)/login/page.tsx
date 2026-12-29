@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CheckCircle2, Sparkles } from "lucide-react"
 
 import { LoginForm } from "@/components/authentication/login/login-form"
-import { MetRideLogoSquare } from "@/components/brand/met-ride-logos"
+import { DrivisLogoSquare } from "@/components/brand/drivis-logos"
 
 export default function LoginPage() {
   return (
@@ -15,9 +15,9 @@ export default function LoginPage() {
             className="flex items-center gap-3 font-semibold tracking-tight"
           >
             <span className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-background shadow-sm ring-1 ring-border">
-              <MetRideLogoSquare fill priority />
+              <DrivisLogoSquare fill priority />
             </span>
-            <span className="text-lg">Met Ride Admin</span>
+            <span className="text-lg">Drivis Admin</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-center">
@@ -28,7 +28,7 @@ export default function LoginPage() {
           </div>
         </div>
         <p className="text-center text-xs text-muted-foreground md:text-left">
-          © {new Date().getFullYear()} Met Ride · Authorized personnel only
+          © {new Date().getFullYear()} Drivis · Authorized personnel only
         </p>
       </div>
       <div className="relative hidden overflow-hidden bg-muted/40 p-10 lg:flex lg:items-center">
@@ -36,7 +36,7 @@ export default function LoginPage() {
         <div className="absolute -bottom-16 -right-16 h-72 w-72 rounded-full bg-primary/[0.08] blur-3xl" />
         <div className="relative z-10 max-w-md space-y-6">
           <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-background/95 shadow-md ring-1 ring-border/70 backdrop-blur">
-            <MetRideLogoSquare fill priority />
+            <DrivisLogoSquare fill priority />
           </div>
           <p className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
             <Sparkles className="size-3.5" />
