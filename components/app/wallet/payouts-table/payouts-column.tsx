@@ -9,7 +9,7 @@ import { DriverWithdrawalRequestDTO } from "@/actions/wallet/listDriverWithdrawa
 import { formatNaira } from "@/lib/format-currency"
 import approveWithdrawalRequest from "@/actions/wallet/approveWithdrawalRequest"
 import rejectWithdrawalRequest from "@/actions/wallet/rejectWithdrawalRequest"
-import { Badge } from "@/components/ui/badge"
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -17,7 +17,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
 
 function PayoutActions({ row }: { row: DriverWithdrawalRequestDTO }) {
   const [approving, startApprove] = useTransition()
@@ -66,14 +65,14 @@ function PayoutActions({ row }: { row: DriverWithdrawalRequestDTO }) {
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuItem
           disabled={busy}
-          className="text-green-600 focus:text-green-600"
+          className="text-success focus:text-success"
           onClick={handleApprove}
         >
           {approving ? "Approving…" : "Approve"}
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={busy}
-          className="text-red-600 focus:text-red-600"
+          className="text-destructive focus:text-destructive"
           onClick={handleReject}
         >
           {rejecting ? "Rejecting…" : "Reject"}
@@ -81,12 +80,6 @@ function PayoutActions({ row }: { row: DriverWithdrawalRequestDTO }) {
       </DropdownMenuContent>
     </DropdownMenu>
   )
-}
-
-const statusStyles: Record<string, string> = {
-  pending: "border-yellow-200 bg-yellow-100 text-yellow-700",
-  approved: "border-green-200 bg-green-100 text-green-700",
-  rejected: "border-red-200 bg-red-100 text-red-700",
 }
 
 export const payoutsColumns: ColumnDef<DriverWithdrawalRequestDTO>[] = [
@@ -110,24 +103,14 @@ export const payoutsColumns: ColumnDef<DriverWithdrawalRequestDTO>[] = [
     id: "Status",
     accessorKey: "status",
     header: "Status",
-    cell: ({ row }) => {
-      const status = row.original.status
-      return (
-        <Badge
-          variant="outline"
-          className={`capitalize ${statusStyles[status] ?? ""}`}
-        >
-          {status}
-        </Badge>
-      )
-    },
+    cell: ({ row }) => <StatusBadge status={row.original.status} />,
   },
   {
     id: "Date",
     accessorKey: "createdAt",
     header: "Date",
     cell: ({ row }) => (
-      <span className="whitespace-nowrap text-sm text-muted-foreground">
+      <span className="text-sm whitespace-nowrap text-muted-foreground">
         {formatDistanceToNow(new Date(row.original.createdAt), {
           addSuffix: true,
         })}

@@ -5,7 +5,7 @@ import { formatDistanceToNow } from "date-fns"
 import { IconDotsVertical } from "@tabler/icons-react"
 import { DriverWalletTransactionDTO } from "@/actions/wallet/listDriverTransactions"
 import { formatNaira } from "@/lib/format-currency"
-import { Badge } from "@/components/ui/badge"
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -13,7 +13,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
 
 function TransactionActions({ tx }: { tx: DriverWalletTransactionDTO }) {
   if (!tx.providerTransactionReference) return null
@@ -63,8 +62,8 @@ export const driverTransactionColumns: ColumnDef<DriverWalletTransactionDTO>[] =
           <span
             className={
               typeOfTransaction === "credit"
-                ? "font-semibold text-green-600"
-                : "font-semibold text-red-600"
+                ? "font-semibold text-success"
+                : "font-semibold text-destructive"
             }
           >
             {typeOfTransaction === "credit" ? "+" : "-"}
@@ -77,42 +76,15 @@ export const driverTransactionColumns: ColumnDef<DriverWalletTransactionDTO>[] =
       id: "Type",
       accessorKey: "typeOfTransaction",
       header: "Type",
-      cell: ({ row }) => {
-        const type = row.original.typeOfTransaction
-        return (
-          <Badge
-            variant="outline"
-            className={
-              type === "credit"
-                ? "border-green-200 bg-green-100 capitalize text-green-700"
-                : "border-red-200 bg-red-100 capitalize text-red-700"
-            }
-          >
-            {type}
-          </Badge>
-        )
-      },
+      cell: ({ row }) => (
+        <StatusBadge status={row.original.typeOfTransaction} />
+      ),
     },
     {
       id: "Status",
       accessorKey: "status",
       header: "Status",
-      cell: ({ row }) => {
-        const status = row.original.status
-        const styles: Record<string, string> = {
-          completed: "border-green-200 bg-green-100 text-green-700",
-          pending: "border-yellow-200 bg-yellow-100 text-yellow-700",
-          failed: "border-red-200 bg-red-100 text-red-700",
-        }
-        return (
-          <Badge
-            variant="outline"
-            className={`capitalize ${styles[status] ?? ""}`}
-          >
-            {status}
-          </Badge>
-        )
-      },
+      cell: ({ row }) => <StatusBadge status={row.original.status} />,
     },
     {
       id: "Remark",
@@ -152,7 +124,7 @@ export const driverTransactionColumns: ColumnDef<DriverWalletTransactionDTO>[] =
       accessorKey: "createdAt",
       header: "Date",
       cell: ({ row }) => (
-        <span className="whitespace-nowrap text-sm text-muted-foreground">
+        <span className="text-sm whitespace-nowrap text-muted-foreground">
           {formatDistanceToNow(new Date(row.original.createdAt), {
             addSuffix: true,
           })}

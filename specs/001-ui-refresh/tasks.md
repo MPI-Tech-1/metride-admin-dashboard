@@ -14,9 +14,9 @@ Implements [design.md](design.md). Each phase leaves the app working and is one 
 - [x] 2.3 Add `PageShell`, `PageHeader`, `MetricCard`, `StatusBadge` (R2, R3)
 
 ## Phase 3: Dashboard and list pages
-- [ ] 3.1 Dashboard
-- [ ] 3.2 Remove `DataTable` side padding and migrate every page that uses it, together: bookings, customers, drivers, online rewards, driver wallets, payouts, admin users, and the customer and driver detail tabs (R2.1)
-- [ ] 3.3 Replace the five copied metric-card files' markup with `MetricCard` (R3.1)
+- [x] 3.1 Dashboard
+- [x] 3.2 Remove `DataTable` side padding and migrate every page that uses it, together: bookings, customers, drivers, online rewards, driver wallets, payouts, admin users, and the customer and driver detail tabs (R2.1)
+- [x] 3.3 Replace the five copied metric-card files' markup with `MetricCard` (R3.1)
 
 ## Phase 4: Remaining screens
 - [ ] 4.1 Booking, driver and customer detail pages

@@ -136,7 +136,7 @@ export function DataTable<TData>({
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Toolbar */}
-      <div className="flex items-center justify-end px-4 lg:px-6">
+      <div className="flex items-center justify-end">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
@@ -169,8 +169,8 @@ export function DataTable<TData>({
       </div>
 
       {/* Table */}
-      <div className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
-        <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="overflow-hidden rounded-xl border bg-card">
           <Table>
             <TableHeader className="sticky top-0 z-10 bg-muted">
               {table.getHeaderGroups().map((headerGroup) => (
@@ -198,7 +198,8 @@ export function DataTable<TData>({
                       getRowHref || onRowClick ? "cursor-pointer" : undefined
                     }
                     onClick={(e) => {
-                      if (getRowHref) handleRowClick(e, getRowHref(row.original))
+                      if (getRowHref)
+                        handleRowClick(e, getRowHref(row.original))
                       else onRowClick?.(row.original)
                     }}
                     onAuxClick={
@@ -232,7 +233,7 @@ export function DataTable<TData>({
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-1">
+        <div className="flex items-center justify-between">
           <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
             {paginationMeta.total === 0
               ? "No records"
@@ -243,7 +244,10 @@ export function DataTable<TData>({
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
-              <Label htmlFor="rows-per-page" className="text-sm font-normal text-muted-foreground">
+              <Label
+                htmlFor="rows-per-page"
+                className="text-sm font-normal text-muted-foreground"
+              >
                 Rows per page
               </Label>
               <Select

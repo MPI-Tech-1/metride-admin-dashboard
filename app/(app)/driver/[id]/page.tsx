@@ -56,25 +56,25 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-        <DriverLayout
-          driverId={id}
-          activeTab="overview"
-          driver={{
-            firstName: driver.firstName,
-            lastName: driver.lastName,
-            email: driver.email,
-            mobileNumber: driver.mobileNumber,
-            status: driver.status,
-            driverDocument: driver.driverDocument,
-          }}
-          header={
-            <DriverActions
-              driverId={driver.identifier}
-              initialStatus={driver.status}
-            />
-          }
-        >
-          <div className="space-y-6 px-4 pb-6 lg:px-6">
+      <DriverLayout
+        driverId={id}
+        activeTab="overview"
+        driver={{
+          firstName: driver.firstName,
+          lastName: driver.lastName,
+          email: driver.email,
+          mobileNumber: driver.mobileNumber,
+          status: driver.status,
+          driverDocument: driver.driverDocument,
+        }}
+        header={
+          <DriverActions
+            driverId={driver.identifier}
+            initialStatus={driver.status}
+          />
+        }
+      >
+        <div className="space-y-6">
           <DriverSettingsCard
             driverId={driver.identifier}
             commissionPercentage={
@@ -368,8 +368,8 @@ export default async function Page({ params }: PageProps) {
             driverId={driver.identifier}
             initialUrl={driver.driverDocument.referencePhotoUrl ?? null}
           />
-          </div>
-        </DriverLayout>
+        </div>
+      </DriverLayout>
     </AppLayout>
   )
 }

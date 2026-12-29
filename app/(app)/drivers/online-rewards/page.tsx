@@ -6,6 +6,8 @@ import getDriver from "@/actions/drivers/getDriver"
 import listDriverOnlineRewards from "@/actions/drivers/listDriverOnlineRewards"
 import type { SelectedDriver } from "@/components/app/drivers/driver-select"
 import { OnlineRewardsView } from "@/components/app/drivers/online-rewards-view"
+import { PageHeader } from "@/components/app/common/page-header"
+import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
 import type { BreadcrumbItem } from "@/types/breadcrumb"
 
@@ -52,25 +54,20 @@ export default async function Page({
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          <div className="px-4 lg:px-6">
-            <h1 className="text-2xl font-bold">Online rewards</h1>
-            <p className="text-sm text-muted-foreground">
-              Rewards paid to drivers for staying online through the reward
-              window.
-            </p>
-          </div>
-          <Suspense>
-            <OnlineRewardsView
-              rewards={rewards}
-              paginationMeta={paginationMeta}
-              date={date}
-              selectedDriver={selectedDriver}
-            />
-          </Suspense>
-        </div>
-      </div>
+      <PageShell>
+        <PageHeader
+          title="Online rewards"
+          description="Rewards paid to drivers for staying online through the reward window."
+        />
+        <Suspense>
+          <OnlineRewardsView
+            rewards={rewards}
+            paginationMeta={paginationMeta}
+            date={date}
+            selectedDriver={selectedDriver}
+          />
+        </Suspense>
+      </PageShell>
     </AppLayout>
   )
 }

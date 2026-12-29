@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { IconPlus, IconSearch } from "@tabler/icons-react"
 
 import type { AdminListItemDTO } from "@/actions/userManagement/listAdmins"
+import { PageHeader } from "@/components/app/common/page-header"
+import { PageShell } from "@/components/app/common/page-shell"
 import { CreateAdminDialog } from "@/components/app/user-management/create-admin-dialog"
 import { DeleteAdminDialog } from "@/components/app/user-management/delete-admin-dialog"
 import { buildAdminColumns } from "@/components/app/user-management/admin-table-columns"
@@ -47,15 +49,14 @@ export function UserManagementView({
   }, [searchQuery])
 
   const updateParams = useMemo(
-    () =>
-      (mutator: (next: URLSearchParams) => void) => {
-        const next = new URLSearchParams(searchParams?.toString() ?? "")
-        mutator(next)
-        const queryString = next.toString()
-        startNavigation(() => {
-          router.replace(queryString ? `${pathname}?${queryString}` : pathname)
-        })
-      },
+    () => (mutator: (next: URLSearchParams) => void) => {
+      const next = new URLSearchParams(searchParams?.toString() ?? "")
+      mutator(next)
+      const queryString = next.toString()
+      startNavigation(() => {
+        router.replace(queryString ? `${pathname}?${queryString}` : pathname)
+      })
+    },
     [pathname, router, searchParams]
   )
 
@@ -103,58 +104,45 @@ export function UserManagementView({
   }
 
   return (
-    <div className="@container/main flex flex-1 flex-col gap-2">
-      <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-        <div className="flex flex-col gap-4 px-4 lg:flex-row lg:items-end lg:justify-between lg:px-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              User management
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Add and remove admins, and assign the role that controls what
-              they can see.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative">
+    <PageShell>
+      <PageHeader
+        title="User management"
+        description="Add and remove admins, and assign the role that controls what they can see."
+        actions={
+          <>
+            <div className="relative w-full sm:w-auto">
               <IconSearch
                 size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
               />
               <Input
                 type="search"
                 placeholder="Search by name or email…"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="h-9 w-full pl-9 sm:w-72"
+                className="w-full pl-9 sm:w-72"
                 aria-label="Search admins"
               />
             </div>
-            <Button
-              type="button"
-              size="sm"
-              className="h-9 gap-1.5"
-              onClick={() => setCreateOpen(true)}
-            >
+            <Button type="button" onClick={() => setCreateOpen(true)}>
               <IconPlus size={14} />
               Add admin
             </Button>
-          </div>
-        </div>
+          </>
+        }
+      />
 
-        <div
-          className={isNavigating ? "opacity-70 transition-opacity" : undefined}
-          aria-busy={isNavigating}
-        >
-          <DataTable
-            data={admins}
-            columns={columns}
-            paginationMeta={paginationMeta}
-            onPageChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-          />
-        </div>
+      <div
+        className={isNavigating ? "opacity-70 transition-opacity" : undefined}
+        aria-busy={isNavigating}
+      >
+        <DataTable
+          data={admins}
+          columns={columns}
+          paginationMeta={paginationMeta}
+          onPageChange={handlePageChange}
+          onPageSizeChange={handlePageSizeChange}
+        />
       </div>
 
       <CreateAdminDialog open={createOpen} onOpenChange={setCreateOpen} />
@@ -162,6 +150,6 @@ export function UserManagementView({
         admin={adminToDelete}
         onClose={() => setAdminToDelete(null)}
       />
-    </div>
+    </PageShell>
   )
 }

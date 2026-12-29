@@ -1,12 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table"
-import { Badge } from "@/components/ui/badge"
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
-import {
-  IconCircleCheckFilled,
-  IconLoader,
-  IconDotsVertical,
-  IconCircleX,
-} from "@tabler/icons-react"
+import { IconDotsVertical } from "@tabler/icons-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,7 +42,7 @@ export const driverColumns: ColumnDef<ListDriverDTO>[] = [
     accessorKey: "Full Name",
     header: "Full Name",
     cell: ({ row }) => (
-      <span>{`${row.original.firstName} ${row.original.lastName}`}</span>
+      <span className="font-medium">{`${row.original.firstName} ${row.original.lastName}`}</span>
     ),
   },
   {
@@ -79,28 +74,11 @@ export const driverColumns: ColumnDef<ListDriverDTO>[] = [
     cell: ({ row }) => {
       const status = row.original.status
 
-      const statuses = {
-        approved: (
-          <span className="flex items-center">
-            <IconCircleCheckFilled className="fill-green-500 dark:fill-green-400" />
-            Approved
-          </span>
-        ),
-        rejected: (
-          <span className="flex items-center">
-            <IconCircleX className="fill-red-500 dark:fill-red-400" /> Rejected
-          </span>
-        ),
-        pending: (
-          <span className="flex items-center">
-            <IconLoader /> Pending Approval
-          </span>
-        ),
-      }
       return (
-        <Badge variant="outline" className="p-5 text-muted-foreground">
-          {statuses[status]}
-        </Badge>
+        <StatusBadge
+          status={status}
+          label={status === "pending" ? "Pending approval" : undefined}
+        />
       )
     },
   },

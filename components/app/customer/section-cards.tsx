@@ -1,16 +1,12 @@
 import {
-  IconUsers,
   IconUserCheck,
   IconUserOff,
   IconUserPlus,
+  IconUsers,
 } from "@tabler/icons-react"
-import {
-  Card,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { CustomerMetrics } from "@/actions/dashboard/getCustomerMetrics"
+
+import type { CustomerMetrics } from "@/actions/dashboard/getCustomerMetrics"
+import { MetricCard, MetricGrid } from "@/components/app/common/metric-card"
 
 interface CustomerSectionCardsProps {
   metrics: CustomerMetrics
@@ -18,62 +14,31 @@ interface CustomerSectionCardsProps {
 
 export function CustomerSectionCards({ metrics }: CustomerSectionCardsProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 px-4 lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
-      <Card className="@container/card">
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            {metrics.totalCustomerCount}
-          </CardTitle>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Total Customers <IconUsers className="size-4" />
-          </div>
-          <div className="text-muted-foreground">All registered customers</div>
-        </CardFooter>
-      </Card>
-
-      <Card className="@container/card">
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            {metrics.totalActiveCustomerForTheMonth}
-          </CardTitle>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Active This Month <IconUserCheck className="size-4" />
-          </div>
-          <div className="text-muted-foreground">Logged in within 30 days</div>
-        </CardFooter>
-      </Card>
-
-      <Card className="@container/card">
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            {metrics.totalNewCustomerForTheMonth}
-          </CardTitle>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            New This Month <IconUserPlus className="size-4" />
-          </div>
-          <div className="text-muted-foreground">Recently registered accounts</div>
-        </CardFooter>
-      </Card>
-
-      <Card className="@container/card">
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            {metrics.totalInActiveCustomer}
-          </CardTitle>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Inactive Customers <IconUserOff className="size-4" />
-          </div>
-          <div className="text-muted-foreground">No activity in 90+ days</div>
-        </CardFooter>
-      </Card>
-    </div>
+    <MetricGrid>
+      <MetricCard
+        label="Total customers"
+        value={metrics.totalCustomerCount}
+        hint="All registered customers"
+        icon={<IconUsers />}
+      />
+      <MetricCard
+        label="Active this month"
+        value={metrics.totalActiveCustomerForTheMonth}
+        hint="Logged in within 30 days"
+        icon={<IconUserCheck />}
+      />
+      <MetricCard
+        label="New this month"
+        value={metrics.totalNewCustomerForTheMonth}
+        hint="Recently registered accounts"
+        icon={<IconUserPlus />}
+      />
+      <MetricCard
+        label="Inactive"
+        value={metrics.totalInActiveCustomer}
+        hint="No activity in 90+ days"
+        icon={<IconUserOff />}
+      />
+    </MetricGrid>
   )
 }

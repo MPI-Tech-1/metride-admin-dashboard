@@ -11,6 +11,7 @@ import { ListBookingDTO } from "@/actions/bookings/listBookings"
 import cancelBooking from "@/actions/bookings/cancelBooking"
 import completeBooking from "@/actions/bookings/completeBooking"
 import { AssignDriverModal } from "@/components/app/booking/assign-driver-modal"
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -29,43 +30,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { formatNaira } from "@/lib/format-currency"
-
-function StatusBadge({ status }: { status: string }) {
-  const variants: Record<string, React.ComponentProps<typeof Badge>["variant"]> = {
-    created: "outline",
-    "assigned-a-driver": "default",
-    cancelled: "destructive",
-  }
-  if (status === "completed") {
-    return (
-      <Badge className="border-green-200 bg-green-100 capitalize text-green-700">
-        completed
-      </Badge>
-    )
-  }
-  return (
-    <Badge variant={variants[status] ?? "outline"} className="capitalize">
-      {status.replace(/-/g, " ")}
-    </Badge>
-  )
-}
-
-function TripProgressBadge({ progress }: { progress: string }) {
-  const colors: Record<string, string> = {
-    "not-started": "bg-muted text-muted-foreground border-border",
-    "heading-to-pickup": "bg-blue-100 text-blue-700 border-blue-200",
-    "picked-up": "bg-yellow-100 text-yellow-700 border-yellow-200",
-    "trip-ended": "bg-green-100 text-green-700 border-green-200",
-  }
-  return (
-    <Badge
-      variant="outline"
-      className={`capitalize ${colors[progress] ?? ""}`}
-    >
-      {progress.replace(/-/g, " ")}
-    </Badge>
-  )
-}
 
 function BookingRowActions({ booking }: { booking: ListBookingDTO }) {
   const router = useRouter()
@@ -128,10 +92,7 @@ function BookingRowActions({ booking }: { booking: ListBookingDTO }) {
             <DropdownMenuItem>View driver</DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={handleComplete}
-            disabled={isCompleting}
-          >
+          <DropdownMenuItem onClick={handleComplete} disabled={isCompleting}>
             {isCompleting ? (
               <span className="flex items-center gap-2">
                 <Loader2Icon className="size-3 animate-spin" />
@@ -214,10 +175,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
     accessorKey: "typeOfBooking",
     header: "Type",
     cell: ({ row }) => (
-      <Badge
-        variant={row.original.typeOfBooking === "shuttle" ? "default" : "secondary"}
-        className="capitalize"
-      >
+      <Badge variant="outline" className="capitalize">
         {row.original.typeOfBooking}
       </Badge>
     ),
@@ -232,7 +190,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
     id: "Trip Progress",
     accessorKey: "tripProgress",
     header: "Trip Progress",
-    cell: ({ row }) => <TripProgressBadge progress={row.original.tripProgress} />,
+    cell: ({ row }) => <StatusBadge status={row.original.tripProgress} />,
   },
   {
     id: "Ride Type",
@@ -259,7 +217,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
       return (
         <div className="min-w-[160px]">
           <p className="line-clamp-1 max-w-[200px] font-medium">{name}</p>
-          <p className="text-xs capitalize text-muted-foreground">{type}</p>
+          <p className="text-xs text-muted-foreground capitalize">{type}</p>
         </div>
       )
     },
@@ -273,7 +231,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
       return (
         <div className="min-w-[160px]">
           <p className="line-clamp-1 max-w-[200px] font-medium">{name}</p>
-          <p className="text-xs capitalize text-muted-foreground">{type}</p>
+          <p className="text-xs text-muted-foreground capitalize">{type}</p>
         </div>
       )
     },
@@ -300,35 +258,21 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
     accessorKey: "bookingPayment",
     header: "Payment",
     cell: ({ row }) => {
-      const { paymentMethod, basePrice, paymentStatus } = row.original.bookingPayment
+      const { paymentMethod, basePrice, paymentStatus } =
+        row.original.bookingPayment
       const { paymentTiming } = row.original
       const isPaid = paymentStatus === "completed"
       return (
-        <div className="flex min-w-[160px] flex-col gap-1.5">
-          <p className="font-medium">{formatNaira(basePrice)}</p>
-          <div className="flex flex-wrap items-center gap-1">
-            <Badge
-              variant="outline"
-              className={
-                paymentTiming === "pay_now"
-                  ? "border-blue-200 bg-blue-50 text-blue-700 text-xs px-1.5 py-0"
-                  : "border-orange-200 bg-orange-50 text-orange-700 text-xs px-1.5 py-0"
-              }
-            >
-              {paymentTiming === "pay_now" ? "Paid Upfront" : "Pays on Arrival"}
-            </Badge>
-            <Badge
-              variant="outline"
-              className={
-                isPaid
-                  ? "border-green-200 bg-green-50 text-green-700 text-xs px-1.5 py-0"
-                  : "border-yellow-200 bg-yellow-50 text-yellow-700 text-xs px-1.5 py-0"
-              }
-            >
-              {isPaid ? "Paid" : "Pending"}
-            </Badge>
+        <div className="flex min-w-[160px] flex-col items-start gap-1">
+          <div className="flex items-center gap-2">
+            <span className="font-medium">{formatNaira(basePrice)}</span>
+            <StatusBadge status={isPaid ? "paid" : "pending"} />
           </div>
-          <p className="text-xs capitalize text-muted-foreground">{paymentMethod}</p>
+          <p className="text-xs text-muted-foreground">
+            {paymentTiming === "pay_now" ? "Pays upfront" : "Pays on arrival"}
+            {" · "}
+            <span className="capitalize">{paymentMethod}</span>
+          </p>
         </div>
       )
     },

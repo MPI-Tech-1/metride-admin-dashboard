@@ -48,7 +48,7 @@ export default async function Page({ params }: PageProps) {
           driverDocument: driver.driverDocument,
         }}
       >
-        <div className="flex flex-col gap-4 pb-6">
+        <div className="flex flex-col gap-6">
           <WalletTransactionSectionCards
             pending={pending}
             completed={completed}

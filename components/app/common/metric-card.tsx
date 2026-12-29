@@ -8,14 +8,22 @@ import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
-function TrendBadge({ percent }: { percent: number }) {
+function TrendBadge({
+  percent,
+  lowerIsBetter,
+}: {
+  percent: number
+  lowerIsBetter: boolean
+}) {
   const rounded = Math.round(percent * 10) / 10
   const Icon =
     rounded > 0 ? IconTrendingUp : rounded < 0 ? IconTrendingDown : IconMinus
 
+  const improved = lowerIsBetter ? rounded < 0 : rounded > 0
+
   return (
     <Badge
-      variant={rounded > 0 ? "success" : rounded < 0 ? "destructive" : "neutral"}
+      variant={rounded === 0 ? "neutral" : improved ? "success" : "destructive"}
       className="tabular-nums"
     >
       <Icon aria-hidden />
@@ -33,9 +41,18 @@ interface MetricCardProps {
   hint?: string
   /** Percent change against the previous period. Hidden when not available. */
   trend?: number | null
+  /** For counts such as cancellations, where a rise is bad news. */
+  lowerIsBetter?: boolean
 }
 
-export function MetricCard({ label, value, icon, hint, trend }: MetricCardProps) {
+export function MetricCard({
+  label,
+  value,
+  icon,
+  hint,
+  trend,
+  lowerIsBetter = false,
+}: MetricCardProps) {
   const hasTrend = typeof trend === "number" && Number.isFinite(trend)
 
   return (
@@ -56,7 +73,9 @@ export function MetricCard({ label, value, icon, hint, trend }: MetricCardProps)
       </p>
       {hasTrend || hint ? (
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          {hasTrend ? <TrendBadge percent={trend} /> : null}
+          {hasTrend ? (
+            <TrendBadge percent={trend} lowerIsBetter={lowerIsBetter} />
+          ) : null}
           {hint ? <span>{hint}</span> : null}
         </div>
       ) : null}
@@ -64,7 +83,10 @@ export function MetricCard({ label, value, icon, hint, trend }: MetricCardProps)
   )
 }
 
-export function MetricGrid({ className, ...props }: React.ComponentProps<"div">) {
+export function MetricGrid({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(

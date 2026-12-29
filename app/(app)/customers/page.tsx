@@ -1,6 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { Suspense } from "react"
+import { PageHeader } from "@/components/app/common/page-header"
+import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
 import { BreadcrumbItem } from "@/types/breadcrumb"
 import { CustomerSectionCards } from "@/components/app/customer/section-cards"
@@ -31,20 +33,19 @@ export default async function Page({
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          <div>
-            <h1 className="text-2xl font-bold">Customers</h1>
-            <p className="text-sm text-muted-foreground">
-              View and manage all registered customer accounts.
-            </p>
-          </div>
-          <CustomerSectionCards metrics={metrics} />
-          <Suspense>
-            <CustomersTable customers={customers} paginationMeta={paginationMeta} />
-          </Suspense>
-        </div>
-      </div>
+      <PageShell>
+        <PageHeader
+          title="Customers"
+          description="View and manage all registered customer accounts."
+        />
+        <CustomerSectionCards metrics={metrics} />
+        <Suspense>
+          <CustomersTable
+            customers={customers}
+            paginationMeta={paginationMeta}
+          />
+        </Suspense>
+      </PageShell>
     </AppLayout>
   )
 }

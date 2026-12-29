@@ -4,12 +4,7 @@ import { BreadcrumbItem } from "@/types/breadcrumb"
 import getCustomer from "@/actions/customers/getCustomer"
 import { EditCustomerModal } from "@/components/app/customers/edit-customer-modal"
 import { format, formatDistanceToNow } from "date-fns"
-import {
-  IconUser,
-  IconMail,
-  IconPhone,
-  IconClock,
-} from "@tabler/icons-react"
+import { IconUser, IconMail, IconPhone, IconClock } from "@tabler/icons-react"
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -47,7 +42,7 @@ export default async function Page({ params }: PageProps) {
           />
         }
       >
-        <div className="px-4 pb-6 lg:px-6">
+        <div>
           <div className="grid grid-cols-1 gap-6">
             <div className="rounded-lg border p-4 shadow-sm sm:p-6">
               <div className="mb-6">

@@ -88,7 +88,7 @@ export function OnlineRewardsView({
   const pageTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
 
   return (
-    <div className="flex flex-col gap-4 px-4 lg:px-6">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3">
         <div className="grid gap-1.5">
           <label htmlFor="reward-date" className="text-xs font-medium">
@@ -139,9 +139,9 @@ export function OnlineRewardsView({
         ) : null}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table className="min-w-[860px]">
-          <TableHeader className="bg-muted/60">
+          <TableHeader>
             <TableRow>
               <TableHead>Driver</TableHead>
               <TableHead>Reward date</TableHead>
@@ -203,7 +203,9 @@ export function OnlineRewardsView({
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <span className="text-muted-foreground">
           {paginationMeta.total} reward{paginationMeta.total === 1 ? "" : "s"}
-          {rewards.length > 0 ? ` · ${formatNaira(pageTotal)} on this page` : ""}
+          {rewards.length > 0
+            ? ` · ${formatNaira(pageTotal)} on this page`
+            : ""}
         </span>
         <div className="flex items-center gap-2">
           <Select
