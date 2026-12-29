@@ -19,7 +19,7 @@ import {
 } from "lucide-react"
 import { useSession } from "next-auth/react"
 
-import { DrivisLogoMark } from "@/components/brand/drivis-logos"
+import { DrivisLogoBadge } from "@/components/brand/drivis-logos"
 import { NavMain, type NavSection, type NavItem } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
 import {
@@ -180,12 +180,18 @@ function SidebarBrand() {
     <SidebarMenuItem>
       <SidebarMenuButton size="lg" asChild tooltip="Drivis Admin">
         <Link href="/dashboard" prefetch className="gap-2.5">
-          <span className="relative size-8 shrink-0 overflow-hidden rounded-lg bg-background/80 ring-1 ring-sidebar-border">
-            <DrivisLogoMark fill priority />
-          </span>
+          <DrivisLogoBadge
+            priority
+            className="group-data-[collapsible=icon]:size-8"
+          />
           {showTitle ? (
-            <span className="truncate font-semibold tracking-tight">
-              Drivis Admin
+            <span className="grid leading-tight">
+              <span className="truncate text-base font-semibold tracking-tight text-sidebar-accent-foreground">
+                Drivis
+              </span>
+              <span className="truncate text-xs text-sidebar-muted">
+                Admin console
+              </span>
             </span>
           ) : null}
         </Link>
@@ -205,12 +211,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader className="h-14 justify-center border-b border-sidebar-border py-0">
+      <SidebarHeader className="h-16 justify-center py-0">
         <SidebarMenu>
           <SidebarBrand />
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className="py-2">
+      <SidebarContent className="gap-1 pb-2">
         <NavMain sections={sections} />
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border">

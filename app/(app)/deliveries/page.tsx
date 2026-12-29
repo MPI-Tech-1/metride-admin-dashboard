@@ -60,8 +60,8 @@ export default async function Page({
         />
         <DeliverySectionCards metrics={metrics} />
         <Suspense>
-          <DeliveryFilters />
           <DeliveriesTable
+            toolbar={<DeliveryFilters />}
             deliveries={deliveries}
             paginationMeta={paginationMeta}
           />

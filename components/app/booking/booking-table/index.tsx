@@ -10,11 +10,13 @@ import PaginationMeta from "@/types/pagination-meta"
 interface BookingsTableProps {
   bookings: ListBookingDTO[]
   paginationMeta: PaginationMeta
+  toolbar?: React.ReactNode
 }
 
 export function BookingsTable({
   bookings,
   paginationMeta,
+  toolbar,
 }: BookingsTableProps) {
   const router = useRouter()
   const pageNavigation = usePageNavigation(paginationMeta.perPage)
@@ -22,6 +24,7 @@ export function BookingsTable({
   return (
     <DataTable
       data={bookings}
+      toolbar={toolbar}
       columns={bookingColumns}
       onRowClick={(booking) => router.push(`/booking/${booking.identifier}`)}
       initialColumnVisibility={{

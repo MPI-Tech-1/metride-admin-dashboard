@@ -3,6 +3,7 @@
 import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
 import { useEffect, useRef, useState } from "react"
 import {
+  ControlPosition,
   APIProvider,
   Map,
   AdvancedMarker,
@@ -198,6 +199,9 @@ export function LiveTrackingMap({
           defaultCenter={selectedCity ?? COUNTRY_CENTER}
           defaultZoom={selectedCity ? CITY_ZOOM : COUNTRY_ZOOM}
           gestureHandling="greedy"
+          // Google's own buttons default to the corners our controls use.
+          mapTypeControlOptions={{ position: ControlPosition.LEFT_BOTTOM }}
+          fullscreenControlOptions={{ position: ControlPosition.RIGHT_BOTTOM }}
           mapId={googleMaps.mapId}
         >
           {selectedCity ? <MapController center={selectedCity} /> : null}

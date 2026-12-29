@@ -1,8 +1,8 @@
 "use client"
 
 import type { ColumnDef } from "@tanstack/react-table"
-import Link from "next/link"
 
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
 import { DataTable } from "@/components/ui/data-table"
 import { usePageNavigation } from "@/hooks/use-page-navigation"
@@ -19,19 +19,15 @@ const columns: ColumnDef<DeliveryDTO>[] = [
     cell: ({ row }) => {
       const { customer, identifier } = row.original
       return (
-        <div className="min-w-32">
-          <Link
-            href={`/deliveries/${identifier}`}
-            className="font-medium underline-offset-4 hover:underline"
-          >
-            {customer
+        <PersonCell
+          name={
+            customer
               ? `${customer.firstName} ${customer.lastName}`
-              : "Deleted customer"}
-          </Link>
-          <p className="text-xs text-muted-foreground">
-            {customer?.mobileNumber ?? customer?.email}
-          </p>
-        </div>
+              : "Deleted customer"
+          }
+          detail={customer?.mobileNumber ?? customer?.email}
+          href={`/deliveries/${identifier}`}
+        />
       )
     },
   },
@@ -97,19 +93,19 @@ const columns: ColumnDef<DeliveryDTO>[] = [
     cell: ({ row }) => {
       const { payment, price } = row.original
       return (
-        <div className="flex flex-col items-start gap-1">
-          <div>
-            <p className="font-medium tabular-nums">
+        <div className="flex min-w-36 flex-col items-start gap-1">
+          <div className="flex items-center gap-2">
+            <span className="font-medium tabular-nums">
               {formatNaira(price.totalAmount)}
-            </p>
-            <p className="text-xs text-muted-foreground capitalize">
-              {payment.method}
-            </p>
+            </span>
+            <StatusBadge
+              status={payment.status}
+              label={payment.status === "completed" ? "Paid" : undefined}
+            />
           </div>
-          <StatusBadge
-            status={payment.status}
-            label={payment.status === "completed" ? "Paid" : undefined}
-          />
+          <p className="text-xs text-muted-foreground capitalize">
+            {payment.method}
+          </p>
         </div>
       )
     },
@@ -129,15 +125,18 @@ const columns: ColumnDef<DeliveryDTO>[] = [
 export function DeliveriesTable({
   deliveries,
   paginationMeta,
+  toolbar,
 }: {
   deliveries: DeliveryDTO[]
   paginationMeta: PaginationMeta
+  toolbar?: React.ReactNode
 }) {
   const pageNavigation = usePageNavigation(paginationMeta.perPage)
 
   return (
     <DataTable
       data={deliveries}
+      toolbar={toolbar}
       columns={columns}
       paginationMeta={paginationMeta}
       {...pageNavigation}

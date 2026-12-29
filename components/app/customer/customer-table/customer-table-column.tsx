@@ -6,6 +6,7 @@ import { IconDotsVertical } from "@tabler/icons-react"
 import { Eye } from "lucide-react"
 import Link from "next/link"
 import { ListCustomerDTO } from "@/actions/customers/listCustomers"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -58,24 +59,19 @@ export const customerColumns: ColumnDef<ListCustomerDTO>[] = [
     header: "Customer",
     cell: ({ row }) => {
       const { firstName, lastName, email } = row.original
-      return (
-        <div>
-          <p className="font-medium">{`${firstName} ${lastName}`}</p>
-          <p className="text-xs text-muted-foreground">{email}</p>
-        </div>
-      )
+      return <PersonCell name={`${firstName} ${lastName}`} detail={email} />
     },
   },
   {
     id: "Mobile Number",
     accessorKey: "mobileNumber",
-    header: "Mobile Number",
+    header: "Mobile number",
     cell: ({ row }) => <span>{row.original.mobileNumber}</span>,
   },
   {
     id: "Last Seen",
     accessorKey: "lastLoggedInAt",
-    header: "Last Seen",
+    header: "Last seen",
     cell: ({ row }) => {
       const date = row.original.lastLoggedInAt
       if (!date) return <span className="text-muted-foreground">Never</span>

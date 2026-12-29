@@ -1,4 +1,5 @@
 import { ColumnDef } from "@tanstack/react-table"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
 import { IconDotsVertical } from "@tabler/icons-react"
@@ -39,25 +40,23 @@ function DriverActions({ driver }: { driver: ListDriverDTO }) {
 
 export const driverColumns: ColumnDef<ListDriverDTO>[] = [
   {
-    accessorKey: "Full Name",
-    header: "Full Name",
+    accessorKey: "Driver",
+    header: "Driver",
     cell: ({ row }) => (
-      <span className="font-medium">{`${row.original.firstName} ${row.original.lastName}`}</span>
+      <PersonCell
+        name={`${row.original.firstName} ${row.original.lastName}`}
+        detail={row.original.email}
+      />
     ),
   },
   {
-    accessorKey: "Email Address",
-    header: "Email Address",
-    cell: ({ row }) => <span>{row.original.email}</span>,
-  },
-  {
     accessorKey: "Mobile Number",
-    header: "Mobile Number",
+    header: "Mobile number",
     cell: ({ row }) => <span>{row.original.mobileNumber}</span>,
   },
   {
     accessorKey: "Last Logged In At",
-    header: "Last Logged In At",
+    header: "Last seen",
     cell: ({ row }) => (
       <span>
         {row.original.lastLoggedInAt

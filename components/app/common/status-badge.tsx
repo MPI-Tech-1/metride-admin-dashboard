@@ -54,6 +54,7 @@ interface StatusBadgeProps {
 export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   return (
     <Badge variant={STATUS_VARIANTS[status] ?? "neutral"} className={className}>
+      <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {label ?? statusLabel(status)}
     </Badge>
   )

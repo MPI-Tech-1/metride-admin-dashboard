@@ -23,3 +23,15 @@ export function formatDateTime(value: string | Date): string {
 export function businessHour(date = new Date()): number {
   return Number(hourFormatter.format(date))
 }
+
+const todayFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: BUSINESS_TIMEZONE,
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+})
+
+export function formatToday(date = new Date()): string {
+  return todayFormatter.format(date)
+}

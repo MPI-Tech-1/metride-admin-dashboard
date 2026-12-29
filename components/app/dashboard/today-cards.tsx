@@ -27,21 +27,21 @@ export function TodayCards({ today }: { today: DashboardSummary["today"] }) {
         label="Rides booked"
         value={rides.value}
         trend={changeInPercent(rides)}
-        hint={`${rides.sameTimeYesterday.toLocaleString("en-NG")} by this time yesterday`}
+        hint={`vs ${rides.sameTimeYesterday.toLocaleString("en-NG")}`}
         icon={<IconCalendar />}
       />
       <MetricCard
         label="Deliveries requested"
         value={deliveries.value}
         trend={changeInPercent(deliveries)}
-        hint={`${deliveries.sameTimeYesterday.toLocaleString("en-NG")} by this time yesterday`}
+        hint={`vs ${deliveries.sameTimeYesterday.toLocaleString("en-NG")}`}
         icon={<IconPackage />}
       />
       <MetricCard
-        label="Money collected"
+        label="Money collected, less refunds"
         value={formatNaira(moneyCollected.value)}
         trend={changeInPercent(moneyCollected)}
-        hint={`${formatNaira(moneyCollected.sameTimeYesterday)} by this time yesterday. Payments less refunds, not profit.`}
+        hint={`vs ${formatNaira(moneyCollected.sameTimeYesterday)}`}
         icon={<IconCash />}
       />
       <MetricCard

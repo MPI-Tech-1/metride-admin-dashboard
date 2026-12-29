@@ -56,24 +56,24 @@ export function NeedsAttentionList({ counts }: { counts: NeedsAttention }) {
   }
 
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+    <ul className="grid grid-cols-1 gap-3 @md/main:grid-cols-2 @3xl/main:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
       {waiting.map(({ name, one, many, href }) => {
         const count = counts[name]!
         return (
           <li key={name}>
             <Link
               href={href}
-              className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
+              className="group flex h-full items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs transition-colors hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
-              <span className="min-w-8 text-xl font-semibold text-warning tabular-nums">
+              <span className="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg bg-warning/10 px-2 text-base font-semibold text-warning tabular-nums dark:bg-warning/15">
                 {count.toLocaleString("en-NG")}
               </span>
-              <span className="flex-1 text-sm font-medium">
+              <span className="flex-1 text-sm leading-5 font-medium">
                 {count === 1 ? one : many}
               </span>
               <IconChevronRight
                 aria-hidden
-                className="size-4 text-muted-foreground"
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
               />
             </Link>
           </li>

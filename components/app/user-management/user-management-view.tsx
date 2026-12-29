@@ -109,7 +109,20 @@ export function UserManagementView({
         title="User management"
         description="Add and remove admins, and assign the role that controls what they can see."
         actions={
-          <>
+          <Button type="button" onClick={() => setCreateOpen(true)}>
+            <IconPlus size={14} />
+            Add admin
+          </Button>
+        }
+      />
+
+      <div
+        className={isNavigating ? "opacity-70 transition-opacity" : undefined}
+        aria-busy={isNavigating}
+      >
+        <DataTable
+          data={admins}
+          toolbar={
             <div className="relative w-full sm:w-auto">
               <IconSearch
                 size={14}
@@ -124,20 +137,7 @@ export function UserManagementView({
                 aria-label="Search admins"
               />
             </div>
-            <Button type="button" onClick={() => setCreateOpen(true)}>
-              <IconPlus size={14} />
-              Add admin
-            </Button>
-          </>
-        }
-      />
-
-      <div
-        className={isNavigating ? "opacity-70 transition-opacity" : undefined}
-        aria-busy={isNavigating}
-      >
-        <DataTable
-          data={admins}
+          }
           columns={columns}
           paginationMeta={paginationMeta}
           onPageChange={handlePageChange}

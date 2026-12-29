@@ -19,7 +19,7 @@ import { TrendCharts } from "@/components/app/dashboard/trend-charts"
 import AppLayout from "@/components/layouts/app-layout"
 import { authOptions } from "@/lib/auth"
 import { ACTIVITY_TYPES, DEFAULT_TREND_DAYS, TREND_DAYS } from "@/lib/dashboard"
-import { businessHour } from "@/lib/format-date"
+import { businessHour, formatToday } from "@/lib/format-date"
 import { oneOf } from "@/lib/one-of"
 import { normalizeRole } from "@/lib/permissions"
 
@@ -44,12 +44,15 @@ export default async function Page({
   return (
     <AppLayout breadcrumbs={[{ title: "Dashboard", href: "#" }]}>
       <PageShell className="gap-8">
-        <PageHeader title={greeting(session?.user?.name ?? "Admin")} />
+        <PageHeader
+          title={greeting(session?.user?.name ?? "Admin")}
+          description={formatToday()}
+        />
 
         <DashboardSection
           title="Needs attention"
           data={summary}
-          skeletonClassName="h-14 rounded-xl"
+          skeletonClassName="h-20 rounded-xl"
         >
           {({ needsAttention }) => (
             <NeedsAttentionList counts={needsAttention} />
@@ -58,6 +61,7 @@ export default async function Page({
 
         <DashboardSection
           title="Today"
+          description="Compared with this time yesterday"
           data={summary}
           skeletonClassName="h-32 rounded-xl"
         >

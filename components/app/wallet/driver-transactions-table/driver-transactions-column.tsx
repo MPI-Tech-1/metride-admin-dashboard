@@ -5,6 +5,7 @@ import { formatDistanceToNow } from "date-fns"
 import { IconDotsVertical } from "@tabler/icons-react"
 import { DriverWalletTransactionDTO } from "@/actions/wallet/listDriverTransactions"
 import { formatNaira } from "@/lib/format-currency"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -48,9 +49,7 @@ export const driverTransactionColumns: ColumnDef<DriverWalletTransactionDTO>[] =
       id: "Driver",
       accessorKey: "driver",
       header: "Driver",
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.driver.fullName}</span>
-      ),
+      cell: ({ row }) => <PersonCell name={row.original.driver.fullName} />,
     },
     {
       id: "Amount",

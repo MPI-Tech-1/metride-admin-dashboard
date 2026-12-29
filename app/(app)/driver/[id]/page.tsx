@@ -326,7 +326,7 @@ function ProgressItem({
 
 function DocumentCard({ title, url }: { title: string; url: string | null }) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
       <div className="relative aspect-[4/3] bg-muted">
         {url ? (
           <a href={url} target="_blank" rel="noopener noreferrer">

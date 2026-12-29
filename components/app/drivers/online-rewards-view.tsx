@@ -139,7 +139,7 @@ export function OnlineRewardsView({
         ) : null}
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
         <Table className="min-w-[860px]">
           <TableHeader>
             <TableRow>

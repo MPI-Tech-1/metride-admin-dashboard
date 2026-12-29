@@ -9,14 +9,20 @@ import PaginationMeta from "@/types/pagination-meta"
 interface DriversTableProps {
   drivers: ListDriverDTO[]
   paginationMeta: PaginationMeta
+  toolbar?: React.ReactNode
 }
 
-export function DriversTable({ drivers, paginationMeta }: DriversTableProps) {
+export function DriversTable({
+  drivers,
+  paginationMeta,
+  toolbar,
+}: DriversTableProps) {
   const pageNavigation = usePageNavigation(paginationMeta.perPage)
 
   return (
     <DataTable
       data={drivers}
+      toolbar={toolbar}
       columns={driverColumns}
       paginationMeta={paginationMeta}
       {...pageNavigation}

@@ -227,7 +227,7 @@ export function OwnersView({
         </Select>
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
         <Table className="min-w-[850px]">
           <TableHeader>
             <TableRow>

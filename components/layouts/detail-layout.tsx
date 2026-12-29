@@ -73,7 +73,7 @@ export function DetailLayout({
             className={cn(
               "border-b-2 pb-2.5 text-sm transition-colors",
               tab.isActive
-                ? "border-primary font-medium text-foreground"
+                ? "border-brand-gold font-medium text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >

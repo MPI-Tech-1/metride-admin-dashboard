@@ -3,6 +3,7 @@
 import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
+  ControlPosition,
   APIProvider,
   Map,
   AdvancedMarker,
@@ -168,6 +169,11 @@ export function ActiveDriversView({
             defaultCenter={initialCenter}
             defaultZoom={initialZoom}
             gestureHandling="greedy"
+            // Google's own buttons default to the corners our controls use.
+            mapTypeControlOptions={{ position: ControlPosition.LEFT_BOTTOM }}
+            fullscreenControlOptions={{
+              position: ControlPosition.RIGHT_BOTTOM,
+            }}
             mapId={googleMaps.mapId}
           >
             <MapController defaultCenter={initialCenter} focus={focus} />

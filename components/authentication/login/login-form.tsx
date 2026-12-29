@@ -99,18 +99,15 @@ export function LoginForm({
 
   return (
     <form
-      className={cn(
-        "flex flex-col gap-6 rounded-xl border bg-card p-6 sm:p-8",
-        className
-      )}
+      className={cn("flex flex-col gap-6", className)}
       onSubmit={handleSubmit}
       onChange={() => error && setError(null)}
       {...props}
     >
       <div className="flex flex-col gap-1.5">
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
-        <p className="text-sm text-balance text-muted-foreground">
-          Sign in to manage bookings, drivers, and customer activity.
+        <p className="text-sm text-muted-foreground">
+          Sign in to the Drivis admin console.
         </p>
       </div>
 
@@ -200,7 +197,7 @@ export function LoginForm({
         </FieldGroup>
       </fieldset>
 
-      <p className="text-center text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         Forgot your password? Contact a super admin to reset access.
       </p>
     </form>
