@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CheckCircle2 } from "lucide-react"
 
 import { LoginForm } from "@/components/authentication/login/login-form"
-import { DrivisLogoSquare } from "@/components/brand/drivis-logos"
+import { DrivisLogoMark } from "@/components/brand/drivis-logos"
 
 export default function LoginPage() {
   return (
@@ -14,8 +14,8 @@ export default function LoginPage() {
             href="/dashboard"
             className="flex items-center gap-3 font-semibold tracking-tight"
           >
-            <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-background ring-1 ring-border">
-              <DrivisLogoSquare fill priority />
+            <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-border">
+              <DrivisLogoMark fill priority />
             </span>
             <span className="text-lg">Drivis Admin</span>
           </Link>

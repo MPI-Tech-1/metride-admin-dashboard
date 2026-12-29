@@ -1,5 +1,9 @@
 import Image from "next/image"
 import { cn } from "@/lib/utils"
+// Imported, not referenced by URL, so a new file gets a new address and
+// browsers never show a cached old logo.
+import logoMark from "@/public/logo-mark.png"
+import logoSquare from "@/public/logo-square.png"
 
 type LogoProps = {
   className?: string
@@ -10,12 +14,12 @@ type LogoProps = {
   fill?: boolean
 }
 
-/** Circular mark — favicon, sidebar (collapsed), compact headers. */
+/** Figures without the name, for small sizes: sidebar and login header. */
 export function DrivisLogoMark({ className, priority, fill }: LogoProps) {
   if (fill) {
     return (
       <Image
-        src="/logo-mark.png"
+        src={logoMark}
         alt="Drivis"
         fill
         sizes="128px"
@@ -27,7 +31,7 @@ export function DrivisLogoMark({ className, priority, fill }: LogoProps) {
 
   return (
     <Image
-      src="/logo-mark.png"
+      src={logoMark}
       alt="Drivis"
       width={128}
       height={128}
@@ -37,12 +41,12 @@ export function DrivisLogoMark({ className, priority, fill }: LogoProps) {
   )
 }
 
-/** Square wordmark — login and marketing-style placements. */
+/** Figures with the DRIVIS name, for large placements. */
 export function DrivisLogoSquare({ className, priority, fill }: LogoProps) {
   if (fill) {
     return (
       <Image
-        src="/logo-square.png"
+        src={logoSquare}
         alt="Drivis"
         fill
         sizes="(max-width: 1024px) 120px, 256px"
@@ -54,7 +58,7 @@ export function DrivisLogoSquare({ className, priority, fill }: LogoProps) {
 
   return (
     <Image
-      src="/logo-square.png"
+      src={logoSquare}
       alt="Drivis"
       width={256}
       height={256}
