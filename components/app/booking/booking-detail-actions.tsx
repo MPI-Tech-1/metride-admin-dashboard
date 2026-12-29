@@ -67,13 +67,12 @@ export function BookingDetailActions({
     <>
       <div className="flex flex-wrap items-center gap-2">
         {!hasDriver && (
-          <Button variant="outline" size="sm" onClick={() => setAssignOpen(true)}>
+          <Button variant="outline" onClick={() => setAssignOpen(true)}>
             Assign Driver
           </Button>
         )}
         <Button
           variant="outline"
-          size="sm"
           onClick={handleComplete}
           disabled={isCompleting}
         >
@@ -86,11 +85,7 @@ export function BookingDetailActions({
             "Complete Booking"
           )}
         </Button>
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={() => setCancelOpen(true)}
-        >
+        <Button variant="destructive" onClick={() => setCancelOpen(true)}>
           Cancel Booking
         </Button>
       </div>
@@ -109,7 +104,8 @@ export function BookingDetailActions({
           <DialogHeader>
             <DialogTitle>Cancel booking</DialogTitle>
             <DialogDescription>
-              Are you sure you want to cancel this booking? This action cannot be undone.
+              Are you sure you want to cancel this booking? This action cannot
+              be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

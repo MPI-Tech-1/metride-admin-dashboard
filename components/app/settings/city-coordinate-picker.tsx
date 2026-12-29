@@ -30,11 +30,14 @@ function MapClickHandler({
 
   useEffect(() => {
     if (!map || disabled) return
-    const listener = map.addListener("click", (e: google.maps.MapMouseEvent) => {
-      const ll = e.latLng
-      if (!ll) return
-      onPickRef.current(ll.lat(), ll.lng())
-    })
+    const listener = map.addListener(
+      "click",
+      (e: google.maps.MapMouseEvent) => {
+        const ll = e.latLng
+        if (!ll) return
+        onPickRef.current(ll.lat(), ll.lng())
+      }
+    )
     return () => {
       google.maps.event.removeListener(listener)
     }
@@ -81,11 +84,10 @@ export function CityCoordinatesMap({
 }) {
   const parsed = parseLatLng(latitude, longitude)
   const center = parsed ?? DEFAULT_CENTER
-  const mapId =
-    mapIdProp ?? process.env.NEXT_PUBLIC_GOOGLE_MAPS_ID ?? ""
+  const mapId = mapIdProp ?? process.env.NEXT_PUBLIC_GOOGLE_MAPS_ID ?? ""
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border/80 bg-muted/30 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+    <div className="relative overflow-hidden rounded-xl border bg-muted/30">
       <Map
         key={mapKey}
         style={{ width: "100%", height: "232px" }}
@@ -111,8 +113,8 @@ export function CityCoordinatesMap({
         ) : null}
       </Map>
       {!disabled && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-3 pb-2 pt-8">
-          <p className="mx-auto max-w-fit rounded-md border border-border/60 bg-background/95 px-2.5 py-1 text-center text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/80 to-transparent px-3 pt-8 pb-2">
+          <p className="mx-auto max-w-fit rounded-md border border-border/60 bg-background/95 px-2.5 py-1 text-center text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
             Click anywhere to set the pin
           </p>
         </div>

@@ -17,7 +17,7 @@ import {
 } from "lucide-react"
 import { useSession } from "next-auth/react"
 
-import { MetRideLogoMark } from "@/components/brand/met-ride-logos"
+import { DrivisLogoMark } from "@/components/brand/drivis-logos"
 import { NavMain, type NavSection, type NavItem } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
 import {
@@ -85,7 +85,7 @@ const navSections: RoleAwareNavSection[] = [
         ],
       },
       {
-        title: "Mvest",
+        title: "MVest",
         url: "#",
         icon: TrendingUp,
         items: [
@@ -166,14 +166,14 @@ function SidebarBrand() {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton size="lg" asChild tooltip="Met Ride Admin">
+      <SidebarMenuButton size="lg" asChild tooltip="Drivis Admin">
         <Link href="/dashboard" prefetch className="gap-2.5">
           <span className="relative size-8 shrink-0 overflow-hidden rounded-lg bg-background/80 ring-1 ring-sidebar-border">
-            <MetRideLogoMark fill priority />
+            <DrivisLogoMark fill priority />
           </span>
           {showTitle ? (
             <span className="truncate font-semibold tracking-tight">
-              Met Ride Admin
+              Drivis Admin
             </span>
           ) : null}
         </Link>
@@ -193,15 +193,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
+      <SidebarHeader className="h-14 justify-center border-b border-sidebar-border py-0">
         <SidebarMenu>
           <SidebarBrand />
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className="gap-0">
+      <SidebarContent className="py-2">
         <NavMain sections={sections} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-sidebar-border">
         <NavUser
           user={{
             name: session?.user?.name ?? "",

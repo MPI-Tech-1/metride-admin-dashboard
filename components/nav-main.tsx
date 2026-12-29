@@ -68,10 +68,16 @@ function renderNavItem(item: NavItem, activeUrl: string | null) {
       >
         <SidebarMenuItem>
           <CollapsibleTrigger asChild>
-            <SidebarMenuButton tooltip={item.title}>
+            <SidebarMenuButton
+              tooltip={item.title}
+              className={cn(
+                hasActiveChild &&
+                  "font-medium group-data-[collapsible=icon]:bg-primary/10 group-data-[collapsible=icon]:text-primary"
+              )}
+            >
               {item.icon && <item.icon />}
               <span>{item.title}</span>
-              <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              <ChevronRight className="ml-auto text-muted-foreground transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
             </SidebarMenuButton>
           </CollapsibleTrigger>
           <CollapsibleContent>
@@ -122,7 +128,7 @@ export function NavMain({ sections }: { sections: NavSection[] }) {
           key={section.label}
           className={cn(sectionIndex > 0 && "pt-0")}
         >
-          <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-wider text-sidebar-foreground/55">
+          <SidebarGroupLabel className="text-muted-foreground">
             {section.label}
           </SidebarGroupLabel>
           <SidebarMenu>

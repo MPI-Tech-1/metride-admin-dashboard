@@ -43,7 +43,7 @@ export function LogoutConfirmDialog({
           <div className="mb-2 flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
             <LogOut className="size-5" />
           </div>
-          <DialogTitle>Log out of Met Ride Admin?</DialogTitle>
+          <DialogTitle>Log out of Drivis Admin?</DialogTitle>
           <DialogDescription>
             You&apos;ll need to sign in again to access the dashboard.
           </DialogDescription>

@@ -41,9 +41,9 @@ export function GpsCoordinatesPicker({
   return (
     <FieldGroup className="gap-4">
       {showPlacesSearch && (
-        <div className="space-y-4 rounded-xl border border-border/80 bg-muted/20 p-4 ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+        <div className="space-y-4 rounded-xl border bg-muted/30 p-4">
           <div className="space-y-1">
-            <p className="text-sm font-medium leading-none">Pin on map</p>
+            <p className="text-sm leading-none font-medium">Pin on map</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Search or click the map. Coordinates use{" "}
               <span className="font-mono">latitude, longitude</span>.
@@ -62,7 +62,7 @@ export function GpsCoordinatesPicker({
               placeholder="Address or landmark…"
               disabled={disabled}
               onPlaceSelected={applyFromPlace}
-              className="h-9 min-w-0 flex-1 bg-background"
+              className="min-w-0 flex-1 bg-background"
             />
           </div>
           <Field className="gap-1.5">
@@ -98,7 +98,7 @@ export function GpsCoordinatesPicker({
             onChange={(e) => onChange(joinGps(e.target.value, lng))}
             placeholder="11.905750"
             disabled={disabled}
-            className="h-9 min-w-0 flex-1 font-mono text-sm tabular-nums"
+            className="min-w-0 flex-1 font-mono text-sm tabular-nums"
           />
         </div>
         <div className="flex min-w-0 items-center gap-2">
@@ -115,7 +115,7 @@ export function GpsCoordinatesPicker({
             onChange={(e) => onChange(joinGps(lat, e.target.value))}
             placeholder="13.091640"
             disabled={disabled}
-            className="h-9 min-w-0 flex-1 font-mono text-sm tabular-nums"
+            className="min-w-0 flex-1 font-mono text-sm tabular-nums"
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic"
 
+import { PageShell } from "@/components/app/common/page-shell"
 import { listAvailableVehicles } from "@/actions/mvest/agreements"
 import { listOwners } from "@/actions/mvest/owners"
 import { AgreementsView } from "@/components/app/mvest/agreements-view"
@@ -18,14 +19,9 @@ export default async function Page() {
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 px-4 py-4 md:gap-6 md:py-6 lg:px-6">
-          <AgreementsView
-            initialOwners={owners}
-            initialVehicles={vehicles}
-          />
-        </div>
-      </div>
+      <PageShell>
+        <AgreementsView initialOwners={owners} initialVehicles={vehicles} />
+      </PageShell>
     </AppLayout>
   )
 }

@@ -1,9 +1,10 @@
 "use client"
 
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import { DataTable } from "@/components/ui/data-table"
 import { bookingColumns } from "@/components/app/booking/booking-table/booking-table-column"
 import { ListBookingDTO } from "@/actions/bookings/listBookings"
+import { usePageNavigation } from "@/hooks/use-page-navigation"
 import PaginationMeta from "@/types/pagination-meta"
 
 interface BookingsTableProps {
@@ -11,18 +12,12 @@ interface BookingsTableProps {
   paginationMeta: PaginationMeta
 }
 
-export function BookingsTable({ bookings, paginationMeta }: BookingsTableProps) {
+export function BookingsTable({
+  bookings,
+  paginationMeta,
+}: BookingsTableProps) {
   const router = useRouter()
-  const searchParams = useSearchParams()
-
-  function navigate(page: number, limit: number) {
-    const params = new URLSearchParams(searchParams.toString())
-    params.set("page", String(page))
-    params.set("limit", String(limit))
-    router.push(`?${params.toString()}`, { scroll: false })
-  }
-
-  const currentLimit = Number(searchParams.get("limit")) || 50
+  const pageNavigation = usePageNavigation(paginationMeta.perPage)
 
   return (
     <DataTable
@@ -39,8 +34,7 @@ export function BookingsTable({ bookings, paginationMeta }: BookingsTableProps) 
         "Date of Ride": false,
       }}
       paginationMeta={paginationMeta}
-      onPageChange={(page) => navigate(page, currentLimit)}
-      onPageSizeChange={(limit) => navigate(1, limit)}
+      {...pageNavigation}
     />
   )
 }

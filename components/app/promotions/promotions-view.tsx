@@ -1,5 +1,7 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Pencil, Plus, Power } from "lucide-react"
@@ -14,7 +16,6 @@ import type {
   PromotionDTO,
 } from "@/actions/promotions/listPromotions"
 import updatePromotion from "@/actions/promotions/updatePromotion"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -136,7 +137,11 @@ function parseForm(
   const rawDiscount = Number(form.discountValue.replace(/,/g, ""))
   let discountValue: number
   if (form.discountType === "percentage") {
-    if (!Number.isFinite(rawDiscount) || rawDiscount <= 0 || rawDiscount > 100) {
+    if (
+      !Number.isFinite(rawDiscount) ||
+      rawDiscount <= 0 ||
+      rawDiscount > 100
+    ) {
       return {
         ok: false,
         message: "Percentage discount must be greater than 0 and at most 100.",
@@ -154,10 +159,7 @@ function parseForm(
     discountValue = fixedKobo as number
   }
 
-  const maximumDiscountAmount = nairaToKobo(
-    form.maximumDiscountNaira,
-    true
-  )
+  const maximumDiscountAmount = nairaToKobo(form.maximumDiscountNaira, true)
   const minimumBookingAmount = nairaToKobo(form.minimumBookingNaira)
   if (
     Number.isNaN(maximumDiscountAmount) ||
@@ -167,9 +169,7 @@ function parseForm(
   }
 
   const globalUsageLimit = parsePositiveInteger(form.globalUsageLimit)
-  const usageLimitPerCustomer = parsePositiveInteger(
-    form.usageLimitPerCustomer
-  )
+  const usageLimitPerCustomer = parsePositiveInteger(form.usageLimitPerCustomer)
   if (!globalUsageLimit || !usageLimitPerCustomer) {
     return {
       ok: false,
@@ -367,9 +367,7 @@ function PromotionFields({
             min={1}
             step={1}
             value={form.globalUsageLimit}
-            onChange={(event) =>
-              update("globalUsageLimit", event.target.value)
-            }
+            onChange={(event) => update("globalUsageLimit", event.target.value)}
             disabled={disabled}
           />
         </Field>
@@ -394,10 +392,7 @@ function PromotionFields({
           <Select
             value={form.applicableBookingType}
             onValueChange={(value) =>
-              update(
-                "applicableBookingType",
-                value as ApplicableBookingType
-              )
+              update("applicableBookingType", value as ApplicableBookingType)
             }
             disabled={disabled}
           >
@@ -521,29 +516,26 @@ export function PromotionsView({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3 px-4 lg:px-6">
-        <div>
-          <h1 className="text-2xl font-bold">Promotions</h1>
-          <p className="text-sm text-muted-foreground">
-            Create discount codes, set booking eligibility, and control usage.
-            Money is displayed in naira.
-          </p>
-        </div>
-        <Button onClick={openCreate} className="gap-1.5">
-          <Plus className="size-4" />
-          Create promotion
-        </Button>
-      </div>
+      <PageHeader
+        title="Promotions"
+        description="Create discount codes, set booking eligibility, and control usage. Amounts are in naira."
+        actions={
+          <Button onClick={openCreate} className="gap-1.5">
+            <Plus className="size-4" />
+            Create promotion
+          </Button>
+        }
+      />
 
-      <div className="px-4 lg:px-6">
-        <div className="overflow-x-auto rounded-xl border">
-          <Table className="min-w-[980px]">
-            <TableHeader className="bg-muted/60">
+      <div>
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <Table className="min-w-[900px]">
+            <TableHeader>
               <TableRow>
                 <TableHead>Promotion</TableHead>
                 <TableHead>Discount</TableHead>
-                <TableHead>Minimum booking</TableHead>
-                <TableHead>Booking type</TableHead>
+                <TableHead>Min. booking</TableHead>
+                <TableHead>Type</TableHead>
                 <TableHead>Usage</TableHead>
                 <TableHead>Validity</TableHead>
                 <TableHead>Status</TableHead>
@@ -600,16 +592,9 @@ export function PromotionsView({
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge
-                        variant={promotion.isActive ? "default" : "secondary"}
-                        className={
-                          promotion.isActive
-                            ? "bg-emerald-600 text-white"
-                            : undefined
-                        }
-                      >
-                        {promotion.isActive ? "Active" : "Inactive"}
-                      </Badge>
+                      <StatusBadge
+                        status={promotion.isActive ? "active" : "inactive"}
+                      />
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
@@ -645,7 +630,7 @@ export function PromotionsView({
             {paginationMeta.total} promotion
             {paginationMeta.total === 1 ? "" : "s"}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select
               value={String(paginationMeta.perPage)}
               onValueChange={(value) => navigate(1, Number(value))}

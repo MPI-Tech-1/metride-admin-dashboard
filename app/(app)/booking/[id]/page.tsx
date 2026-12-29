@@ -1,16 +1,15 @@
 export const dynamic = "force-dynamic"
 
+import { PageHeader } from "@/components/app/common/page-header"
+import { PageShell } from "@/components/app/common/page-shell"
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { format, formatDistanceToNow } from "date-fns"
 import {
   IconArrowRight,
-  IconCalendar,
-  IconCar,
   IconClock,
-  IconCreditCard,
   IconMapPin,
   IconRoute,
   IconStar,
-  IconUser,
 } from "@tabler/icons-react"
 import getBooking from "@/actions/bookings/getBooking"
 import AppLayout from "@/components/layouts/app-layout"
@@ -45,40 +44,6 @@ function formatTime(time: string): string {
   return `${hour}:${String(m).padStart(2, "0")} ${period}`
 }
 
-function StatusBadge({ status }: { status: string }) {
-  if (status === "completed")
-    return (
-      <Badge className="border-green-200 bg-green-100 capitalize text-green-700">
-        completed
-      </Badge>
-    )
-  if (status === "cancelled")
-    return <Badge variant="destructive">cancelled</Badge>
-  return (
-    <Badge variant="outline" className="capitalize">
-      {status.replace(/-/g, " ")}
-    </Badge>
-  )
-}
-
-function TripProgressBadge({ progress }: { progress: string }) {
-  const colors: Record<string, string> = {
-    "not-started": "bg-muted text-muted-foreground border-border",
-    "heading-to-pickup": "bg-blue-100 text-blue-700 border-blue-200",
-    "picked-up": "bg-yellow-100 text-yellow-700 border-yellow-200",
-    completed: "bg-green-100 text-green-700 border-green-200",
-    "trip-ended": "bg-green-100 text-green-700 border-green-200",
-  }
-  return (
-    <Badge
-      variant="outline"
-      className={`capitalize ${colors[progress] ?? ""}`}
-    >
-      {progress.replace(/-/g, " ")}
-    </Badge>
-  )
-}
-
 export default async function Page({ params }: PageProps) {
   const { id } = await params
   const booking = await getBooking(id)
@@ -90,67 +55,52 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="flex flex-col gap-6 px-4 py-6 lg:px-6">
-        {/* Page header */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold">Booking Details</h1>
-                <Badge variant="outline" className="font-mono text-xs">
-                  {booking.identifier.slice(0, 8)}…
-                </Badge>
-                <Badge
-                  variant={booking.typeOfBooking === "shuttle" ? "default" : "secondary"}
-                  className="capitalize"
-                >
-                  {booking.typeOfBooking}
-                </Badge>
-                <StatusBadge status={booking.status} />
-                <TripProgressBadge progress={booking.tripProgress} />
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Created{" "}
-                {formatDistanceToNow(new Date(booking.createdAt), {
-                  addSuffix: true,
-                })}
-              </p>
-            </div>
+      <PageShell>
+        <PageHeader
+          title="Booking details"
+          description={`Created ${formatDistanceToNow(new Date(booking.createdAt), { addSuffix: true })}`}
+          badges={
+            <>
+              <Badge variant="outline" className="font-mono">
+                {booking.identifier.slice(0, 8)}…
+              </Badge>
+              <Badge variant="outline" className="capitalize">
+                {booking.typeOfBooking}
+              </Badge>
+              <StatusBadge status={booking.status} />
+              <StatusBadge status={booking.tripProgress} />
+            </>
+          }
+          actions={
             <BookingDetailActions
               bookingIdentifier={booking.identifier}
               hasDriver={!!booking.assignedDriver}
               status={booking.status}
             />
-          </div>
-        </div>
+          }
+        />
 
-        {/* Main grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Left column */}
           <div className="flex flex-col gap-6 lg:col-span-2">
             {/* Route */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconRoute size={18} />
-                  Route
-                </CardTitle>
+                <CardTitle>Route</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-8">
                 <div className="flex flex-1 flex-col gap-1">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Departure
-                  </p>
+                  <p className="text-xs text-muted-foreground">Departure</p>
                   <div className="flex items-start gap-2">
                     <IconMapPin
                       size={16}
-                      className="mt-0.5 shrink-0 text-green-500"
+                      className="mt-0.5 shrink-0 text-success"
                     />
                     <div>
                       <p className="font-medium">
                         {booking.departureLocationName}
                       </p>
-                      <p className="text-xs capitalize text-muted-foreground">
+                      <p className="text-xs text-muted-foreground capitalize">
                         {booking.departureLocationType}
                       </p>
                     </div>
@@ -163,19 +113,17 @@ export default async function Page({ params }: PageProps) {
                 />
 
                 <div className="flex flex-1 flex-col gap-1">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Destination
-                  </p>
+                  <p className="text-xs text-muted-foreground">Destination</p>
                   <div className="flex items-start gap-2">
                     <IconMapPin
                       size={16}
-                      className="mt-0.5 shrink-0 text-red-500"
+                      className="mt-0.5 shrink-0 text-destructive"
                     />
                     <div>
                       <p className="font-medium">
                         {booking.destinationLocationName}
                       </p>
-                      <p className="text-xs capitalize text-muted-foreground">
+                      <p className="text-xs text-muted-foreground capitalize">
                         {booking.destinationLocationType}
                       </p>
                     </div>
@@ -185,11 +133,15 @@ export default async function Page({ params }: PageProps) {
                 <div className="flex flex-col gap-3 sm:items-end">
                   <div className="flex items-center gap-1.5 text-sm">
                     <IconRoute size={14} className="text-muted-foreground" />
-                    <span>{formatDistance(booking.estimatedDistanceInMeters)}</span>
+                    <span>
+                      {formatDistance(booking.estimatedDistanceInMeters)}
+                    </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-sm">
                     <IconClock size={14} className="text-muted-foreground" />
-                    <span>{formatDuration(booking.estimatedDurationInSeconds)}</span>
+                    <span>
+                      {formatDuration(booking.estimatedDurationInSeconds)}
+                    </span>
                   </div>
                 </div>
               </CardContent>
@@ -199,14 +151,16 @@ export default async function Page({ params }: PageProps) {
             {booking.bookingReviews.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <IconStar size={18} />
+                  <CardTitle>
                     Reviews ({booking.bookingReviews.length})
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   {booking.bookingReviews.map((review) => (
-                    <div key={review.identifier} className="flex flex-col gap-1.5">
+                    <div
+                      key={review.identifier}
+                      className="flex flex-col gap-1.5"
+                    >
                       <div className="flex items-center gap-1">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <IconStar
@@ -214,7 +168,7 @@ export default async function Page({ params }: PageProps) {
                             size={14}
                             className={
                               i < review.rating
-                                ? "fill-yellow-400 text-yellow-400"
+                                ? "fill-warning text-warning"
                                 : "text-muted-foreground/30"
                             }
                           />
@@ -235,36 +189,34 @@ export default async function Page({ params }: PageProps) {
             )}
 
             {/* Map */}
-            <Card className="overflow-hidden">
+            <Card className="pb-0">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconMapPin size={18} />
-                  GPS Map
-                </CardTitle>
+                <CardTitle>GPS Map</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <BookingMap
                   departureCoordinates={booking.departureLocationGpsCoordinates}
-                  destinationCoordinates={booking.destinationLocationGpsCoordinates}
+                  destinationCoordinates={
+                    booking.destinationLocationGpsCoordinates
+                  }
                   gpsLogs={booking.bookingGpsLogs}
                 />
-                <div className="flex flex-wrap gap-4 px-6 py-3 text-xs text-muted-foreground">
+                <div className="flex flex-wrap gap-4 px-5 py-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-3 w-3 rounded-full bg-green-500" />
+                    <span className="inline-block h-3 w-3 rounded-full bg-success" />
                     Departure
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-3 w-3 rounded-full bg-red-500" />
+                    <span className="inline-block h-3 w-3 rounded-full bg-destructive" />
                     Destination
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-3 w-3 rounded-full bg-blue-500" />
+                    <span className="inline-block h-3 w-3 rounded-full bg-info" />
                     GPS Logs
                   </span>
                 </div>
               </CardContent>
             </Card>
-
           </div>
 
           {/* Right column */}
@@ -272,10 +224,7 @@ export default async function Page({ params }: PageProps) {
             {/* Booking Info */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconCalendar size={18} />
-                  Booking Info
-                </CardTitle>
+                <CardTitle>Booking Info</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">
                 <div className="flex justify-between">
@@ -288,7 +237,7 @@ export default async function Page({ params }: PageProps) {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Trip Progress</span>
-                  <TripProgressBadge progress={booking.tripProgress} />
+                  <StatusBadge status={booking.tripProgress} />
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Scheduled For</span>
@@ -296,7 +245,10 @@ export default async function Page({ params }: PageProps) {
                     {booking.dateOfRide ? (
                       <>
                         <span className="font-medium">
-                          {format(new Date(booking.dateOfRide), "EEE, MMM d, yyyy")}
+                          {format(
+                            new Date(booking.dateOfRide),
+                            "EEE, MMM d, yyyy"
+                          )}
                         </span>
                         {booking.timeOfRide && (
                           <span className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -331,10 +283,7 @@ export default async function Page({ params }: PageProps) {
             {/* Assigned Driver */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconUser size={18} />
-                  Assigned Driver
-                </CardTitle>
+                <CardTitle>Assigned Driver</CardTitle>
               </CardHeader>
               <CardContent className="text-sm">
                 {booking.assignedDriver ? (
@@ -356,37 +305,24 @@ export default async function Page({ params }: PageProps) {
             {/* Payment */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconCreditCard size={18} />
-                  Payment
-                </CardTitle>
+                <CardTitle>Payment</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Payment Timing</span>
-                  <Badge
-                    variant="outline"
-                    className={
-                      booking.paymentTiming === "pay_now"
-                        ? "border-blue-200 bg-blue-50 text-blue-700"
-                        : "border-orange-200 bg-orange-50 text-orange-700"
-                    }
-                  >
-                    {booking.paymentTiming === "pay_now" ? "Paid Upfront" : "Pays on Arrival"}
-                  </Badge>
+                  <span>
+                    {booking.paymentTiming === "pay_now"
+                      ? "Pays upfront"
+                      : "Pays on arrival"}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Payment Status</span>
-                  <Badge
-                    variant="outline"
-                    className={
-                      booking.bookingPayment.amountPaid > 0
-                        ? "border-green-200 bg-green-50 text-green-700"
-                        : "border-yellow-200 bg-yellow-50 text-yellow-700"
+                  <StatusBadge
+                    status={
+                      booking.bookingPayment.amountPaid > 0 ? "paid" : "pending"
                     }
-                  >
-                    {booking.bookingPayment.amountPaid > 0 ? "Paid" : "Pending"}
-                  </Badge>
+                  />
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Base Price</span>
@@ -394,7 +330,13 @@ export default async function Page({ params }: PageProps) {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Discount</span>
-                  <span className={booking.bookingPayment.discountAmount > 0 ? "text-green-600" : ""}>
+                  <span
+                    className={
+                      booking.bookingPayment.discountAmount > 0
+                        ? "text-success"
+                        : ""
+                    }
+                  >
                     -{formatNaira(booking.bookingPayment.discountAmount)}
                   </span>
                 </div>
@@ -408,10 +350,7 @@ export default async function Page({ params }: PageProps) {
             {/* Ride Type */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <IconCar size={18} />
-                  Ride Type
-                </CardTitle>
+                <CardTitle>Ride Type</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">
                 <div>
@@ -440,7 +379,7 @@ export default async function Page({ params }: PageProps) {
             </Card>
           </div>
         </div>
-      </div>
+      </PageShell>
     </AppLayout>
   )
 }

@@ -4,7 +4,15 @@ import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { signIn } from "next-auth/react"
 import { toast } from "sonner"
-import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react"
+import {
+  AlertCircle,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -40,7 +48,11 @@ export function LoginForm({
     try {
       const parsed = new URL(callbackUrl, window.location.origin)
       const normalizedPath = `${parsed.pathname}${parsed.search}${parsed.hash}`
-      if (!normalizedPath || normalizedPath === "/" || normalizedPath === "/login") {
+      if (
+        !normalizedPath ||
+        normalizedPath === "/" ||
+        normalizedPath === "/login"
+      ) {
         return "/dashboard"
       }
       return normalizedPath
@@ -88,7 +100,7 @@ export function LoginForm({
   return (
     <form
       className={cn(
-        "flex flex-col gap-6 rounded-2xl border bg-card p-6 shadow-sm sm:p-8",
+        "flex flex-col gap-6 rounded-xl border bg-card p-6 sm:p-8",
         className
       )}
       onSubmit={handleSubmit}
@@ -96,7 +108,7 @@ export function LoginForm({
       {...props}
     >
       <div className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="text-sm text-balance text-muted-foreground">
           Sign in to manage bookings, drivers, and customer activity.
         </p>
@@ -127,13 +139,13 @@ export function LoginForm({
               Email address
             </FieldLabel>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
+              <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 name="email"
                 type="email"
                 inputMode="email"
-                placeholder="admin@metride.com"
+                placeholder="admin@example.com"
                 className="h-11 pl-10 text-base md:text-sm"
                 autoComplete="username"
                 autoFocus
@@ -147,13 +159,13 @@ export function LoginForm({
               Password
             </FieldLabel>
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 name="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
-                className="h-11 pl-10 pr-11 text-base md:text-sm"
+                className="h-11 pr-11 pl-10 text-base md:text-sm"
                 autoComplete="current-password"
                 aria-invalid={!!error}
                 aria-describedby={capsLockOn ? "caps-lock-hint" : undefined}
@@ -165,7 +177,7 @@ export function LoginForm({
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -176,15 +188,12 @@ export function LoginForm({
               </button>
             </div>
             {capsLockOn && (
-              <p id="caps-lock-hint" className="text-xs text-amber-600 dark:text-amber-500">
+              <p id="caps-lock-hint" className="text-xs text-warning">
                 Caps Lock is on.
               </p>
             )}
           </Field>
-          <Button
-            type="submit"
-            className="h-11 w-full text-sm font-semibold"
-          >
+          <Button type="submit" className="h-11 w-full text-sm font-semibold">
             {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
             {isLoading ? "Signing in..." : "Sign in"}
           </Button>

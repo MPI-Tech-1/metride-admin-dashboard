@@ -1,5 +1,6 @@
 "use client"
 
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import Link from "next/link"
 import { Pencil, Plus } from "lucide-react"
@@ -85,30 +86,36 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Manufacturers or brands (e.g. Toyota, BMW). Add specific trims and
-          lines under{" "}
-          <Link
-            href="/settings/vehicle-models"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            Vehicle models
-          </Link>
-          .
-        </p>
-        <Button type="button" size="sm" className="shrink-0 gap-1.5" onClick={openCreate}>
-          <Plus className="size-4" />
-          Add make
-        </Button>
-      </div>
+      <PageHeader
+        title="Vehicle makes"
+        description={
+          <>
+            Manufacturers such as Toyota or BMW. Add their models under{" "}
+            <Link
+              href="/settings/vehicle-models"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Vehicle models
+            </Link>
+            .
+          </>
+        }
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="size-4" />
+            Add make
+          </Button>
+        }
+      />
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Name</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -123,10 +130,7 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
               </TableRow>
             ) : (
               makes.map((m) => (
-                <TableRow
-                  key={m.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={m.identifier}>
                   <TableCell className="font-medium">{m.name}</TableCell>
                   <TableCell className="text-right">
                     <Button
@@ -150,9 +154,7 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-md">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add vehicle make
-            </DialogTitle>
+            <DialogTitle>Add vehicle make</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Create a manufacturer or brand name.
             </DialogDescription>
@@ -160,7 +162,10 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
           <div className="py-2">
             <FieldGroup className="gap-4">
               <Field>
-                <FieldLabel htmlFor="vmake-name" className="text-sm font-medium">
+                <FieldLabel
+                  htmlFor="vmake-name"
+                  className="text-sm font-medium"
+                >
                   Name
                 </FieldLabel>
                 <Input
@@ -169,7 +174,6 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
                   onChange={(e) => setMakeName(e.target.value)}
                   placeholder="e.g. Audi"
                   disabled={pending}
-                  className="h-9"
                 />
               </Field>
             </FieldGroup>
@@ -190,12 +194,13 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!editMake} onOpenChange={(open) => !open && setEditMake(null)}>
+      <Dialog
+        open={!!editMake}
+        onOpenChange={(open) => !open && setEditMake(null)}
+      >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-md">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit vehicle make
-            </DialogTitle>
+            <DialogTitle>Edit vehicle make</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update the display name.
             </DialogDescription>
@@ -214,7 +219,6 @@ export function VehicleMakesSection({ makes }: { makes: VehicleMakeDTO[] }) {
                   value={editMakeName}
                   onChange={(e) => setEditMakeName(e.target.value)}
                   disabled={pending}
-                  className="h-9"
                 />
               </Field>
             </FieldGroup>

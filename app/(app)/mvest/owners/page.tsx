@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic"
 
+import { PageShell } from "@/components/app/common/page-shell"
 import { listBanks } from "@/actions/mvest/finance"
 import { listOwners, type OwnerStatus } from "@/actions/mvest/owners"
 import AppLayout from "@/components/layouts/app-layout"
@@ -36,17 +37,15 @@ export default async function Page({
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 px-4 py-4 md:gap-6 md:py-6 lg:px-6">
-          <OwnersView
-            owners={owners}
-            banks={banks}
-            paginationMeta={paginationMeta}
-            initialSearch={params.search ?? ""}
-            initialStatus={status ?? ""}
-          />
-        </div>
-      </div>
+      <PageShell>
+        <OwnersView
+          owners={owners}
+          banks={banks}
+          paginationMeta={paginationMeta}
+          initialSearch={params.search ?? ""}
+          initialStatus={status ?? ""}
+        />
+      </PageShell>
     </AppLayout>
   )
 }

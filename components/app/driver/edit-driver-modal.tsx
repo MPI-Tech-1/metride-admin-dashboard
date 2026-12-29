@@ -120,7 +120,7 @@ export function EditDriverModal({
           setOpen(true)
         }}
       >
-        <Pencil className="h-4 w-4 text-gray-500 hover:text-foreground" />
+        <Pencil className="size-4 text-muted-foreground hover:text-foreground" />
       </button>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <form onSubmit={handleSubmit} className="space-y-4">

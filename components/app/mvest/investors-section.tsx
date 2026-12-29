@@ -1,5 +1,6 @@
 "use client"
 
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { Pencil, Plus } from "lucide-react"
 import { toast } from "sonner"
@@ -76,7 +77,6 @@ function InvestorFormFields({
             placeholder="Jane"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
         <Field>
@@ -90,7 +90,6 @@ function InvestorFormFields({
             placeholder="Alex"
             disabled={disabled}
             required
-            className="h-9"
           />
         </Field>
       </div>
@@ -106,7 +105,6 @@ function InvestorFormFields({
           placeholder="jane@example.com"
           disabled={disabled}
           required
-          className="h-9"
         />
       </Field>
       <Field>
@@ -121,7 +119,6 @@ function InvestorFormFields({
           placeholder="08012345678"
           disabled={disabled}
           required
-          className="h-9"
         />
       </Field>
       <Field>
@@ -135,7 +132,6 @@ function InvestorFormFields({
           placeholder="Lagos House"
           disabled={disabled}
           required
-          className="h-9"
         />
       </Field>
     </FieldGroup>
@@ -217,31 +213,29 @@ export function InvestorsSection({ investors }: { investors: InvestorDTO[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Registered investors who hold stakes in vehicles and earn ride shares.
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          className="shrink-0 gap-1.5"
-          onClick={openCreate}
-        >
-          <Plus className="size-4" />
-          Add investor
-        </Button>
-      </div>
+      <PageHeader
+        title="Investors"
+        description={"MVest investors who stake vehicles and earn ride shares."}
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="size-4" />
+            Add investor
+          </Button>
+        }
+      />
 
-      <div className="overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
-          <TableHeader className="bg-muted/60">
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="font-medium">Name</TableHead>
-              <TableHead className="font-medium">Email</TableHead>
-              <TableHead className="font-medium">Mobile</TableHead>
-              <TableHead className="font-medium">Address</TableHead>
-              <TableHead className="font-medium">Joined</TableHead>
-              <TableHead className="w-[72px] text-right font-medium"> </TableHead>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Mobile</TableHead>
+              <TableHead>Address</TableHead>
+              <TableHead>Joined</TableHead>
+              <TableHead className="w-[72px] text-right font-medium">
+                {" "}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -256,17 +250,14 @@ export function InvestorsSection({ investors }: { investors: InvestorDTO[] }) {
               </TableRow>
             ) : (
               investors.map((investor) => (
-                <TableRow
-                  key={investor.identifier}
-                  className="transition-colors hover:bg-muted/40"
-                >
+                <TableRow key={investor.identifier}>
                   <TableCell className="font-medium">
                     {investor.fullName}
                   </TableCell>
                   <TableCell className="text-muted-foreground">
                     {investor.email}
                   </TableCell>
-                  <TableCell className="font-mono text-xs tabular-nums text-muted-foreground">
+                  <TableCell className="font-mono text-xs text-muted-foreground tabular-nums">
                     {investor.mobileNumber}
                   </TableCell>
                   <TableCell className="text-muted-foreground">
@@ -302,11 +293,9 @@ export function InvestorsSection({ investors }: { investors: InvestorDTO[] }) {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Add investor
-            </DialogTitle>
+            <DialogTitle>Add investor</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
-              Register a new investor to the Mvest programme.
+              Register a new investor to the MVest programme.
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
@@ -343,9 +332,7 @@ export function InvestorsSection({ investors }: { investors: InvestorDTO[] }) {
       >
         <DialogContent className="gap-0 overflow-y-auto sm:max-w-lg">
           <DialogHeader className="space-y-2 pb-2 text-left">
-            <DialogTitle className="text-lg font-semibold tracking-tight">
-              Edit investor
-            </DialogTitle>
+            <DialogTitle>Edit investor</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Update the investor&apos;s details.
             </DialogDescription>

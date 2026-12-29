@@ -36,18 +36,13 @@ export default function DriverActions({
     <>
       <div className="flex flex-wrap items-center gap-2">
         <Button
-          className="p-4"
           onClick={handleApprove}
           disabled={isPending || initialStatus === "approved"}
         >
           {isPending ? "Approving..." : "Approve"}
         </Button>
 
-        <Button
-          className="p-4"
-          variant="destructive"
-          onClick={() => setShowRejectModal(true)}
-        >
+        <Button variant="destructive" onClick={() => setShowRejectModal(true)}>
           Reject
         </Button>
       </div>

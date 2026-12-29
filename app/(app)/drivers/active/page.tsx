@@ -20,7 +20,8 @@ export default async function Page() {
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="-mx-4 -mb-4 flex flex-1 overflow-hidden">
+      <h1 className="sr-only">Active drivers</h1>
+      <div className="-mx-4 -mt-2 -mb-4 flex h-[calc(100svh-3.5rem)] overflow-hidden lg:-mx-6">
         <ActiveDriversView
           googleMaps={googleMaps}
           initialDrivers={initialActiveDrivers.drivers}

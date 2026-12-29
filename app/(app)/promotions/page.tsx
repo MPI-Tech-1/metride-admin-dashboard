@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic"
 
+import { PageShell } from "@/components/app/common/page-shell"
 import AppLayout from "@/components/layouts/app-layout"
 import { PromotionsView } from "@/components/app/promotions/promotions-view"
 import listPromotions from "@/actions/promotions/listPromotions"
@@ -22,14 +23,12 @@ export default async function Page({
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          <PromotionsView
-            promotions={promotions}
-            paginationMeta={paginationMeta}
-          />
-        </div>
-      </div>
+      <PageShell>
+        <PromotionsView
+          promotions={promotions}
+          paginationMeta={paginationMeta}
+        />
+      </PageShell>
     </AppLayout>
   )
 }

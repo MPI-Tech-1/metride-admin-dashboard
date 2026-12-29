@@ -1,5 +1,6 @@
 "use client"
 
+import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
 import { useEffect, useRef, useState } from "react"
 import {
   APIProvider,
@@ -219,15 +220,17 @@ export function LiveTrackingMap({
             >
               <div className="group relative flex flex-col items-center">
                 {/* Tooltip */}
-                <div className="pointer-events-none absolute -top-16 whitespace-nowrap rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+                <div className="pointer-events-none absolute -top-16 rounded-lg bg-foreground px-3 py-2 text-xs font-medium whitespace-nowrap text-background opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
                   <p className="font-semibold">{driver.driverFullName}</p>
-                  <p className="text-[11px] text-background/70">{driver.customerFullName}</p>
-                  <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-foreground" />
+                  <p className="text-xs text-background/70">
+                    {driver.customerFullName}
+                  </p>
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-foreground" />
                 </div>
                 {/* Marker */}
                 <div className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-primary text-primary-foreground shadow-xl">
                   <IconCar size={24} />
-                  <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-green-500" />
+                  <span className="absolute -right-1 -bottom-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-success" />
                 </div>
                 <div className="mt-0.5 h-2 w-0.5 bg-foreground/40" />
               </div>
@@ -237,33 +240,14 @@ export function LiveTrackingMap({
       </APIProvider>
 
       {showMapsConfigHint && (
-        <div className="pointer-events-auto absolute bottom-4 left-1/2 z-20 w-[min(100%-1.5rem,28rem)] -translate-x-1/2 rounded-lg border border-amber-200/90 bg-amber-50/95 px-3 py-2 text-xs text-amber-950 shadow-lg backdrop-blur-sm dark:border-amber-800/80 dark:bg-amber-950/90 dark:text-amber-50">
-          <p className="font-medium leading-snug">
-            Maps API key or Map ID missing
-          </p>
-          <p className="mt-1 leading-relaxed opacity-90">
-            Set{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-              GOOGLE_MAPS_API_KEY
-            </code>{" "}
-            +{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-              GOOGLE_MAPS_MAP_ID
-            </code>{" "}
-            on the server, or{" "}
-            <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-              NEXT_PUBLIC_GOOGLE_MAPS_*
-            </code>{" "}
-            at build time.
-          </p>
-        </div>
+        <MapsConfigNotice className="absolute bottom-4 left-1/2 z-20 w-[min(100%-1.5rem,28rem)] -translate-x-1/2 shadow-lg" />
       )}
 
       {/* Connection status — top left */}
-      <div className="absolute left-3 top-3 flex flex-col gap-2">
+      <div className="absolute top-3 left-3 flex flex-col gap-2">
         <div
-          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium shadow-md ${
-            connected ? "bg-green-500 text-white" : "bg-red-500 text-white"
+          className={`flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm ${
+            connected ? "text-success" : "text-destructive"
           }`}
         >
           {connected ? <IconWifi size={13} /> : <IconWifiOff size={13} />}
@@ -271,7 +255,7 @@ export function LiveTrackingMap({
         </div>
 
         {driverEntries.length > 0 && (
-          <div className="rounded-full bg-background/90 px-3 py-1.5 text-xs font-medium shadow backdrop-blur-sm">
+          <div className="rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm">
             {driverEntries.length} driver
             {driverEntries.length !== 1 ? "s" : ""} on a trip
           </div>
@@ -279,7 +263,7 @@ export function LiveTrackingMap({
       </div>
 
       {/* City selector — top right */}
-      <div className="absolute right-3 top-3">
+      <div className="absolute top-3 right-3">
         <Select
           value={selectedCity.name}
           onValueChange={(name) => {
@@ -287,7 +271,7 @@ export function LiveTrackingMap({
             if (city) setSelectedCity(city)
           }}
         >
-          <SelectTrigger className="w-44 bg-background/90 shadow backdrop-blur-sm">
+          <SelectTrigger className="w-44 bg-card shadow-sm dark:bg-card">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -303,7 +287,7 @@ export function LiveTrackingMap({
       {/* Empty state */}
       {connected && driverEntries.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="rounded-xl bg-background/90 px-6 py-4 text-center shadow-lg backdrop-blur-sm">
+          <div className="rounded-xl border bg-card px-6 py-4 text-center shadow-lg">
             <IconCar size={32} className="mx-auto mb-2 text-muted-foreground" />
             <p className="text-sm font-medium">No drivers on a trip</p>
             <p className="text-xs text-muted-foreground">

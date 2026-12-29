@@ -1,5 +1,8 @@
-import type { DashboardOverview } from "@/actions/dashboard/getDashboardOverview"
-import { OverviewStatCard } from "@/components/app/dashboard/overview-stat-card"
+import type {
+  DashboardMetric,
+  DashboardOverview,
+} from "@/actions/dashboard/getDashboardOverview"
+import { MetricCard, MetricGrid } from "@/components/app/common/metric-card"
 import {
   IconCalendarCheck,
   IconCar,
@@ -16,22 +19,48 @@ import {
 function SectionBlock({
   title,
   note,
+  columns,
   children,
 }: {
   title: string
   note: string
+  columns: 4 | 5
   children: React.ReactNode
 }) {
   return (
     <section className="space-y-3">
-      <div className="flex flex-col gap-0.5 px-0.5">
-        <h2 className="text-sm font-semibold tracking-tight">{title}</h2>
-        <p className="text-xs leading-relaxed text-muted-foreground">{note}</p>
+      <div>
+        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+        <p className="text-sm text-muted-foreground">{note}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <MetricGrid
+        className={
+          columns === 5
+            ? "grid-cols-2 gap-3 @4xl/main:grid-cols-5"
+            : "grid-cols-2 gap-3"
+        }
+      >
         {children}
-      </div>
+      </MetricGrid>
     </section>
+  )
+}
+
+function OverviewMetric({
+  metric,
+  ...props
+}: {
+  label: string
+  metric: DashboardMetric
+  icon: React.ReactNode
+  lowerIsBetter?: boolean
+}) {
+  return (
+    <MetricCard
+      value={metric.value}
+      trend={metric.changePercentVsPreviousPeriod}
+      {...props}
+    />
   )
 }
 
@@ -43,83 +72,90 @@ export function DashboardOverviewPanels({
   const { bookings, drivers, customers } = overview
 
   return (
-    <div className="flex flex-col gap-8 lg:gap-10">
-      <SectionBlock title="Bookings" note={bookings.comparisonNote}>
-        <OverviewStatCard
+    <div className="flex flex-col gap-8">
+      <SectionBlock title="Bookings" columns={5} note={bookings.comparisonNote}>
+        <OverviewMetric
           label="Total"
           metric={bookings.total}
-          icon={<IconCalendarCheck className="size-4" />}
+          icon={<IconCalendarCheck />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Completed"
           metric={bookings.completed}
-          icon={<IconCalendarCheck className="size-4" />}
+          icon={<IconCalendarCheck />}
         />
-        <OverviewStatCard
-          label="Pending assignment"
+        <OverviewMetric
+          label="Awaiting driver"
           metric={bookings.pendingAwaitingDriverAssignment}
-          icon={<IconClockHour4 className="size-4" />}
+          icon={<IconClockHour4 />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="In progress"
           metric={bookings.inProgress}
-          icon={<IconRoute className="size-4" />}
+          icon={<IconRoute />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Cancelled"
           metric={bookings.cancelled}
-          icon={<IconClockCancel className="size-4" />}
+          lowerIsBetter
+          icon={<IconClockCancel />}
         />
       </SectionBlock>
 
-      <SectionBlock title="Drivers" note={drivers.comparisonNote}>
-        <OverviewStatCard
+      <SectionBlock title="Drivers" columns={5} note={drivers.comparisonNote}>
+        <OverviewMetric
           label="Total"
           metric={drivers.total}
-          icon={<IconCar className="size-4" />}
+          icon={<IconCar />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Active (24h)"
           metric={drivers.activeLast24Hours}
-          icon={<IconUserCheck className="size-4" />}
+          icon={<IconUserCheck />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Approved"
           metric={drivers.approved}
-          icon={<IconUserCog className="size-4" />}
+          icon={<IconUserCog />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Pending approval"
           metric={drivers.pendingApproval}
-          icon={<IconClockHour4 className="size-4" />}
+          icon={<IconClockHour4 />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Rejected"
           metric={drivers.rejected}
-          icon={<IconClockCancel className="size-4" />}
+          lowerIsBetter
+          icon={<IconClockCancel />}
         />
       </SectionBlock>
 
-      <SectionBlock title="Customers" note={customers.comparisonNote}>
-        <OverviewStatCard
+      <SectionBlock
+        title="Customers"
+        columns={4}
+        note={customers.comparisonNote}
+      >
+        <OverviewMetric
           label="Total"
           metric={customers.total}
-          icon={<IconUsers className="size-4" />}
+          icon={<IconUsers />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Active (30d)"
           metric={customers.activeLast30Days}
-          icon={<IconUserCheck className="size-4" />}
+          icon={<IconUserCheck />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="New this month"
           metric={customers.newThisCalendarMonth}
-          icon={<IconUserPlus className="size-4" />}
+          icon={<IconUserPlus />}
         />
-        <OverviewStatCard
+        <OverviewMetric
           label="Inactive (90d+)"
           metric={customers.inactive90PlusDays}
-          icon={<IconUserOff className="size-4" />}
+          lowerIsBetter
+          icon={<IconUserOff />}
         />
       </SectionBlock>
     </div>

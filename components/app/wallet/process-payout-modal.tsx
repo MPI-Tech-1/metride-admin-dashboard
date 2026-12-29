@@ -1,5 +1,6 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
 import { useTransition } from "react"
 import { toast } from "sonner"
 import { Loader2Icon, CircleCheckIcon, CircleXIcon } from "lucide-react"
@@ -14,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
 
 function formatAmount(amount: number) {
   return new Intl.NumberFormat("en-NG", {
@@ -80,20 +80,22 @@ export function ProcessPayoutModal({
         </DialogHeader>
 
         {/* Payout details */}
-        <div className="rounded-lg border bg-muted/40 p-4 space-y-3 text-sm">
+        <div className="space-y-3 rounded-lg border bg-muted/40 p-4 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Driver</span>
             <span className="font-medium">{transaction.driver.fullName}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Amount</span>
-            <span className="text-lg font-bold text-red-600">
+            <span className="text-lg font-semibold text-destructive">
               -{formatAmount(transaction.amount)}
             </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Remark</span>
-            <span className="max-w-[200px] text-right">{transaction.remark}</span>
+            <span className="max-w-[200px] text-right">
+              {transaction.remark}
+            </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Reference</span>
@@ -103,19 +105,14 @@ export function ProcessPayoutModal({
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Status</span>
-            <Badge
-              variant="outline"
-              className="border-yellow-200 bg-yellow-100 capitalize text-yellow-700"
-            >
-              pending
-            </Badge>
+            <StatusBadge status="pending" />
           </div>
         </div>
 
         {/* Actions */}
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button
-            className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+            className="flex-1"
             onClick={handleApprove}
             disabled={isPending}
           >

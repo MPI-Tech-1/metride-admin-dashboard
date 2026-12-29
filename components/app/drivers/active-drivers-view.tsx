@@ -1,5 +1,6 @@
 "use client"
 
+import { MapsConfigNotice } from "@/components/app/common/maps-config-notice"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   APIProvider,
@@ -151,7 +152,7 @@ export function ActiveDriversView({
   return (
     <div className="flex h-full w-full">
       {/* Sidebar — desktop */}
-      <div className="hidden h-full w-80 shrink-0 border-r border-border/80 md:block">
+      <div className="hidden h-full w-80 shrink-0 border-r md:block">
         <ActiveDriversPanel
           drivers={drivers}
           selectedDriverId={selectedDriverId}
@@ -182,15 +183,15 @@ export function ActiveDriversView({
                 >
                   <div className="group relative flex flex-col items-center">
                     <div
-                      className={`flex size-8 items-center justify-center rounded-full border border-white bg-emerald-600 text-white shadow-md ring-2 ring-emerald-300/60 transition-transform ${
-                        isSelected ? "scale-110 ring-4 ring-emerald-300" : ""
+                      className={`flex size-8 items-center justify-center rounded-full border border-white bg-success text-card shadow-md ring-2 ring-success/30 transition-transform ${
+                        isSelected ? "scale-110 ring-4 ring-success/50" : ""
                       }`}
                     >
                       <IconCar size={14} />
                     </div>
-                    <div className="pointer-events-none absolute -top-12 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-medium text-background opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100">
+                    <div className="pointer-events-none absolute -top-12 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-background opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100">
                       <p>{driver.fullName}</p>
-                      <p className="text-[11px] text-background/80">
+                      <p className="text-xs text-background/80">
                         Online · No active trip
                       </p>
                     </div>
@@ -202,40 +203,21 @@ export function ActiveDriversView({
         </APIProvider>
 
         {showMapsConfigHint && (
-          <div className="pointer-events-auto absolute bottom-4 left-1/2 z-20 w-[min(100%-1.5rem,28rem)] -translate-x-1/2 rounded-lg border border-amber-200/90 bg-amber-50/95 px-3 py-2 text-xs text-amber-950 shadow-lg backdrop-blur-sm dark:border-amber-800/80 dark:bg-amber-950/90 dark:text-amber-50">
-            <p className="font-medium leading-snug">
-              Maps API key or Map ID missing
-            </p>
-            <p className="mt-1 leading-relaxed opacity-90">
-              Set{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-                GOOGLE_MAPS_API_KEY
-              </code>{" "}
-              +{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-                GOOGLE_MAPS_MAP_ID
-              </code>{" "}
-              on the server, or{" "}
-              <code className="rounded bg-amber-100/90 px-1 py-px font-mono text-[10px] dark:bg-amber-900/70">
-                NEXT_PUBLIC_GOOGLE_MAPS_*
-              </code>{" "}
-              at build time.
-            </p>
-          </div>
+          <MapsConfigNotice className="absolute bottom-4 left-1/2 z-20 w-[min(100%-1.5rem,28rem)] -translate-x-1/2 shadow-lg" />
         )}
 
         {/* Top toolbar */}
-        <div className="absolute left-3 top-3 flex items-center gap-2">
+        <div className="absolute top-3 left-3 flex items-center gap-2">
           <Sheet open={isMobilePanelOpen} onOpenChange={setIsMobilePanelOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
                 size="sm"
-                className="bg-background/95 shadow md:hidden"
+                className="bg-card shadow-sm md:hidden dark:bg-card"
               >
                 <IconUsers size={14} />
                 Drivers
-                <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                   {drivers.length}
                 </span>
               </Button>
@@ -258,7 +240,7 @@ export function ActiveDriversView({
           <Button
             variant="outline"
             size="sm"
-            className="bg-background/95 shadow"
+            className="bg-card shadow-sm dark:bg-card"
             onClick={handleManualRefresh}
             disabled={isRefreshing}
           >
@@ -273,7 +255,7 @@ export function ActiveDriversView({
         {/* Empty state */}
         {drivers.length === 0 && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="rounded-xl bg-background/90 px-6 py-4 text-center shadow-lg backdrop-blur-sm">
+            <div className="rounded-xl border bg-card px-6 py-4 text-center shadow-lg">
               <IconCar
                 size={32}
                 className="mx-auto mb-2 text-muted-foreground"

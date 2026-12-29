@@ -1,5 +1,7 @@
 "use client"
 
+import { StatusBadge } from "@/components/app/common/status-badge"
+import { PageHeader } from "@/components/app/common/page-header"
 import { useState, useTransition } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "sonner"
@@ -10,7 +12,7 @@ import {
   type MvestEarningsSummary,
 } from "@/actions/mvest/earnings"
 import type { MvestOwnerDTO } from "@/actions/mvest/owners"
-import { Badge } from "@/components/ui/badge"
+import { MetricCard, MetricGrid } from "@/components/app/common/metric-card"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -37,15 +39,6 @@ import {
 } from "@/components/ui/table"
 import { formatNaira } from "@/lib/format-currency"
 import type PaginationMeta from "@/types/pagination-meta"
-
-function SummaryCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border bg-card p-4">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 text-lg font-semibold tabular-nums">{value}</p>
-    </div>
-  )
-}
 
 function formatApiDate(value: string | null): string {
   if (!value) return "—"
@@ -97,57 +90,54 @@ export function EarningsView({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">MVest earnings</h1>
-          <p className="text-sm text-muted-foreground">
-            Review owner commissions and record completed payouts. Amounts are
-            shown in naira.
-          </p>
-        </div>
-        <Select
-          value={ownerIdentifier || "all"}
-          onValueChange={(value) =>
-            navigate({
-              ownerIdentifier: value === "all" ? undefined : value,
-              page: "1",
-            })
-          }
-        >
-          <SelectTrigger className="w-64">
-            <SelectValue placeholder="Filter by owner" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All owners</SelectItem>
-            {owners.map((owner) => (
-              <SelectItem key={owner.identifier} value={owner.identifier}>
-                {owner.firstName} {owner.lastName}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <PageHeader
+        title="MVest earnings"
+        description="Review owner commissions and record completed payouts. Amounts are in naira."
+        actions={
+          <Select
+            value={ownerIdentifier || "all"}
+            onValueChange={(value) =>
+              navigate({
+                ownerIdentifier: value === "all" ? undefined : value,
+                page: "1",
+              })
+            }
+          >
+            <SelectTrigger className="w-64">
+              <SelectValue placeholder="Filter by owner" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All owners</SelectItem>
+              {owners.map((owner) => (
+                <SelectItem key={owner.identifier} value={owner.identifier}>
+                  {owner.firstName} {owner.lastName}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        }
+      />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <SummaryCard label="Records" value={String(summary.totalRecords)} />
-        <SummaryCard
+      <MetricGrid className="@4xl/main:grid-cols-3 @6xl/main:grid-cols-5">
+        <MetricCard label="Records" value={summary.totalRecords} />
+        <MetricCard
           label="Eligible amount"
           value={formatNaira(summary.totalEligibleAmount)}
         />
-        <SummaryCard
+        <MetricCard
           label="Total commission"
           value={formatNaira(summary.totalCommissionAmount)}
         />
-        <SummaryCard
+        <MetricCard
           label="Pending"
           value={formatNaira(summary.pendingAmount)}
         />
-        <SummaryCard label="Paid" value={formatNaira(summary.paidAmount)} />
-      </div>
+        <MetricCard label="Paid" value={formatNaira(summary.paidAmount)} />
+      </MetricGrid>
 
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table className="min-w-[1180px]">
-          <TableHeader className="bg-muted/60">
+          <TableHeader>
             <TableRow>
               <TableHead>Owner</TableHead>
               <TableHead>Vehicle & driver</TableHead>
@@ -189,7 +179,7 @@ export function EarningsView({
                       {earning.booking.departureLocationName} →{" "}
                       {earning.booking.destinationLocationName}
                     </div>
-                    <div className="font-mono text-[11px] text-muted-foreground">
+                    <div className="font-mono text-xs text-muted-foreground">
                       {earning.booking.identifier}
                     </div>
                   </TableCell>
@@ -203,18 +193,7 @@ export function EarningsView({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant={
-                        earning.status === "paid" ? "default" : "secondary"
-                      }
-                      className={
-                        earning.status === "paid"
-                          ? "bg-emerald-600 text-white"
-                          : undefined
-                      }
-                    >
-                      {earning.status}
-                    </Badge>
+                    <StatusBadge status={earning.status} />
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {formatApiDate(earning.paidAt)}
@@ -284,7 +263,10 @@ export function EarningsView({
           <DialogHeader>
             <DialogTitle>Confirm payout</DialogTitle>
             <DialogDescription>
-              Mark {confirmEarning ? formatNaira(confirmEarning.commissionAmount) : ""}{" "}
+              Mark{" "}
+              {confirmEarning
+                ? formatNaira(confirmEarning.commissionAmount)
+                : ""}{" "}
               as paid? This records the earning as settled.
             </DialogDescription>
           </DialogHeader>

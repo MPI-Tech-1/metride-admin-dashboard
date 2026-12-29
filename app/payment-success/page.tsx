@@ -5,14 +5,14 @@ export default function PaymentSuccessPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
       <div className="flex w-full max-w-md flex-col items-center gap-6 text-center">
         {/* Icon */}
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-          <CircleCheckIcon className="h-10 w-10 text-green-600 dark:text-green-400" />
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-success/10">
+          <CircleCheckIcon className="h-10 w-10 text-success" />
         </div>
 
         {/* Heading */}
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Payment Received!
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Payment received
           </h1>
           <p className="text-muted-foreground">
             Thank you for your payment. We have successfully received your

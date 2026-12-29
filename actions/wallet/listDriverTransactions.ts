@@ -33,11 +33,13 @@ export default async function listDriverTransactions({
   limit = 10,
   driverIdentifier,
   typeOfTransaction,
+  status,
 }: {
   page?: number
   limit?: number
   driverIdentifier?: string
   typeOfTransaction?: "credit" | "debit"
+  status?: DriverWalletTransactionDTO["status"]
 } = {}): Promise<{
   transactions: DriverWalletTransactionDTO[]
   paginationMeta: PaginationMeta
@@ -50,6 +52,7 @@ export default async function listDriverTransactions({
         limit,
         ...(driverIdentifier ? { driverIdentifier } : {}),
         ...(typeOfTransaction ? { typeOfTransaction } : {}),
+        ...(status ? { status } : {}),
       },
     }
   )

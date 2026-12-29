@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic"
 
+import { PageShell } from "@/components/app/common/page-shell"
 import { listEarnings } from "@/actions/mvest/earnings"
 import { listOwners } from "@/actions/mvest/owners"
 import { EarningsView } from "@/components/app/mvest/earnings-view"
@@ -20,14 +21,16 @@ export default async function Page({
   const limit = [10, 20, 30, 40, 50].includes(Number(params.limit))
     ? Number(params.limit)
     : 20
-  const [{ earnings, summary, paginationMeta }, { owners }] = await Promise.all([
-    listEarnings({
-      page,
-      limit,
-      ownerIdentifier: params.ownerIdentifier,
-    }),
-    listOwners({ page: 1, limit: 50, status: "active" }),
-  ])
+  const [{ earnings, summary, paginationMeta }, { owners }] = await Promise.all(
+    [
+      listEarnings({
+        page,
+        limit,
+        ownerIdentifier: params.ownerIdentifier,
+      }),
+      listOwners({ page: 1, limit: 50, status: "active" }),
+    ]
+  )
   const breadcrumbs: BreadcrumbItem[] = [
     { title: "MVest", href: "#" },
     { title: "Earnings", href: "/mvest/earnings" },
@@ -35,17 +38,15 @@ export default async function Page({
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 px-4 py-4 md:gap-6 md:py-6 lg:px-6">
-          <EarningsView
-            earnings={earnings}
-            summary={summary}
-            owners={owners}
-            paginationMeta={paginationMeta}
-            ownerIdentifier={params.ownerIdentifier ?? ""}
-          />
-        </div>
-      </div>
+      <PageShell>
+        <EarningsView
+          earnings={earnings}
+          summary={summary}
+          owners={owners}
+          paginationMeta={paginationMeta}
+          ownerIdentifier={params.ownerIdentifier ?? ""}
+        />
+      </PageShell>
     </AppLayout>
   )
 }
