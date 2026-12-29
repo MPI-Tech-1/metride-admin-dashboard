@@ -3,7 +3,7 @@
 Implements [design.md](design.md). Each phase leaves the app working and is one commit.
 
 ## Phase 1: Foundation
-- [x] 1.1 Swap Nunito for Inter, with `latin` and `latin-ext` (R1.4)
+- [x] 1.1 Swap Nunito for Roboto, with `latin` and `latin-ext` (R1.4)
 - [x] 1.2 Override type tokens in `app/globals.css` (R1.1, R1.2)
 - [x] 1.3 Update surface and primary colours; add success, warning and info tokens (R4)
 - [x] 1.4 Update `button`, `input`, `select`, `badge`, `card`, `table` (R3.3, R3.4)

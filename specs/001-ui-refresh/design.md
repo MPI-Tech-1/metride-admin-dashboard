@@ -8,7 +8,7 @@ Change the shared layers first (theme tokens, then `components/ui`, then shared 
 
 ## 1. Type (R1)
 
-Load Inter through `next/font/google` in `app/layout.tsx` and point `--font-sans` and `--font-heading` at it. Preload both `latin` and `latin-ext`, because ₦ (U+20A6) is served in `latin-ext`.
+Load Roboto through `next/font/google` in `app/layout.tsx` and point `--font-sans` and `--font-heading` at it. Preload both `latin` and `latin-ext`, because ₦ (U+20A6) is served in `latin-ext`.
 
 Override Tailwind's own size tokens in the `@theme` block of `app/globals.css`:
 

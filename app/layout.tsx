@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Inter } from "next/font/google"
+import { Geist_Mono, Roboto } from "next/font/google"
 import { getServerSession } from "next-auth/next"
 
 import "./globals.css"
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 }
 
 // latin-ext carries the Naira sign (U+20A6), so preload it with latin.
-const inter = Inter({
+const roboto = Roboto({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  variable: "--font-roboto",
   display: "swap",
 })
 
@@ -44,7 +44,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased", fontMono.variable, "font-sans", roboto.variable)}
     >
       <body suppressHydrationWarning>
         <ThemeProvider>

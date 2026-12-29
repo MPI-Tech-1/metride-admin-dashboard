@@ -1,6 +1,6 @@
 # 001: Admin dashboard UI refresh
 
-Status: **Approved 2026-12-29** (D1–D4 as recommended)
+Status: **Approved 2026-12-29** (D2–D4 as recommended; D1 changed to Roboto)
 Branch: `feat_ui_refresh_v2` (from `origin/main`)
 Related: [design.md](design.md) (how), [tasks.md](tasks.md) (order of work)
 
@@ -59,7 +59,7 @@ Make the admin dashboard look clean and modern, and make its text comfortable to
 
 | # | Question | Recommendation |
 |---|---|---|
-| D1 | Which typeface? | **Inter**, replacing Nunito. Nunito's rounded shapes look casual in dense tables. Geist was considered but has no ₦ glyph. |
+| D1 | Which typeface? | **Roboto**, replacing Nunito (chosen 2026-12-29; Inter was used first). Nunito's rounded shapes look casual in dense tables. Geist was considered but has no ₦ glyph; Roboto has one. |
 | D2 | How much larger should text be? | **One step**: 12→13px and 14→15px. Going to 14/16px would push more table columns off screen. |
 | D3 | Keep the blue primary colour? | **Yes**, slightly more vivid. |
 | D4 | Add a visible light/dark switch? | **Yes**, in the user menu. Today the only control is an undocumented `D` key. This is the one small addition to scope. |
