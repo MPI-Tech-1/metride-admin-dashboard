@@ -3,6 +3,7 @@
 import { DataTable } from "@/components/ui/data-table"
 import { driverTransactionColumns } from "@/components/app/wallet/driver-transactions-table/driver-transactions-column"
 import { DriverWalletTransactionDTO } from "@/actions/wallet/listDriverTransactions"
+import { usePageNavigation } from "@/hooks/use-page-navigation"
 import PaginationMeta from "@/types/pagination-meta"
 
 interface DriverTransactionsTableProps {
@@ -14,13 +15,14 @@ export function DriverTransactionsTable({
   transactions,
   paginationMeta,
 }: DriverTransactionsTableProps) {
+  const pageNavigation = usePageNavigation(paginationMeta.perPage)
+
   return (
     <DataTable
       data={transactions}
       columns={driverTransactionColumns}
       paginationMeta={paginationMeta}
-      onPageChange={() => console.log("page changed")}
-      onPageSizeChange={() => console.log("size changed")}
+      {...pageNavigation}
     />
   )
 }

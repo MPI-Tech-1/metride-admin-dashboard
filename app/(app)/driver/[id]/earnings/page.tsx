@@ -1,32 +1,39 @@
 export const dynamic = "force-dynamic"
 
+import {
+  parsePagination,
+  type PaginationSearchParams,
+} from "@/lib/parse-pagination"
 import AppLayout from "@/components/layouts/app-layout"
 import DriverLayout from "@/components/layouts/driver-layout"
 import { BreadcrumbItem } from "@/types/breadcrumb"
 import getDriver from "@/actions/drivers/getDriver"
+import countDriverTransactions from "@/actions/wallet/countDriverTransactions"
 import listDriverTransactions from "@/actions/wallet/listDriverTransactions"
 import { DriverTransactionsTable } from "@/components/app/wallet/driver-transactions-table"
 import { WalletTransactionSectionCards } from "@/components/app/wallet/section-cards"
 
 interface PageProps {
   params: Promise<{ id: string }>
+  searchParams: Promise<PaginationSearchParams>
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   const { id } = await params
+  const pagination = parsePagination(await searchParams)
+  const filter = {
+    driverIdentifier: id,
+    typeOfTransaction: "credit",
+  } as const
 
-  const [driver, { transactions, paginationMeta }] = await Promise.all([
-    getDriver(id),
-    listDriverTransactions({
-      driverIdentifier: id,
-      typeOfTransaction: "credit",
-      limit: 100,
-    }),
-  ])
-
-  const pending = transactions.filter((t) => t.status === "pending").length
-  const completed = transactions.filter((t) => t.status === "completed").length
-  const failed = transactions.filter((t) => t.status === "failed").length
+  const [driver, { transactions, paginationMeta }, pending, completed, failed] =
+    await Promise.all([
+      getDriver(id),
+      listDriverTransactions({ ...filter, ...pagination }),
+      countDriverTransactions({ ...filter, status: "pending" }),
+      countDriverTransactions({ ...filter, status: "completed" }),
+      countDriverTransactions({ ...filter, status: "failed" }),
+    ])
 
   const breadcrumbs: BreadcrumbItem[] = [
     { title: "Drivers", href: "/driver" },

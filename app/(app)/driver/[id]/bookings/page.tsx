@@ -1,5 +1,9 @@
 export const dynamic = "force-dynamic"
 
+import {
+  parsePagination,
+  type PaginationSearchParams,
+} from "@/lib/parse-pagination"
 import AppLayout from "@/components/layouts/app-layout"
 import DriverLayout from "@/components/layouts/driver-layout"
 import { BreadcrumbItem } from "@/types/breadcrumb"
@@ -9,14 +13,16 @@ import { BookingsTable } from "@/components/app/booking/booking-table"
 
 interface PageProps {
   params: Promise<{ id: string }>
+  searchParams: Promise<PaginationSearchParams>
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   const { id } = await params
+  const pagination = parsePagination(await searchParams)
 
   const [driver, { bookings, paginationMeta }] = await Promise.all([
     getDriver(id),
-    listBookings({ assignedDriverIdentifier: id }),
+    listBookings({ ...pagination, assignedDriverIdentifier: id }),
   ])
 
   const breadcrumbs: BreadcrumbItem[] = [
