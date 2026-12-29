@@ -140,7 +140,7 @@ export function ActiveDriversPanel({
                         <p className="truncate text-xs text-muted-foreground">
                           Online
                         </p>
-                        <p className="truncate font-mono text-xs text-muted-foreground/80 tabular-nums">
+                        <p className="truncate font-mono text-xs text-muted-foreground tabular-nums">
                           {formatCoords(driver.lat, driver.lng)}
                         </p>
                       </div>

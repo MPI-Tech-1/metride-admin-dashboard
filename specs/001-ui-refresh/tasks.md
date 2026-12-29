@@ -27,9 +27,9 @@ Implements [design.md](design.md). Each phase leaves the app working and is one 
 - [x] 4.6 Dialogs and forms
 
 ## Phase 5: Verify
-- [ ] 5.1 No small text left: `grep -rnE 'text-\[(8|9|10|11|12)px\]|text-\[0\.' app components` returns nothing (R1.1)
-- [ ] 5.2 No local status colour maps left outside `status-badge.tsx` (R3.2)
-- [ ] 5.3 Contrast of text and badge colours checked in both modes (R4.3)
-- [ ] 5.4 Typecheck and build pass; lint is at or below 14 problems (R5.2)
-- [ ] 5.5 Visual check at 375, 1280 and 1536px, light and dark (R2.3)
-- [ ] 5.6 `git diff origin/main -- actions lib/permissions.ts middleware.ts` shows only the table paging fix (`listDriverTransactions.ts`, `countDriverTransactions.ts`) (R5.1)
+- [x] 5.1 No small text left: `grep -rnE 'text-\[(8|9|10|11|12)px\]|text-\[0\.' app components` returns nothing (R1.1)
+- [x] 5.2 No local status colour maps left outside `status-badge.tsx` (R3.2)
+- [x] 5.3 Contrast of text and badge colours checked in both modes (R4.3)
+- [x] 5.4 Typecheck and build pass; lint is at or below 14 problems (R5.2)
+- [x] 5.5 Visual check at 375, 1280 and 1536px, light and dark (R2.3)
+- [x] 5.6 `git diff origin/main -- actions lib/permissions.ts middleware.ts` shows only the table paging fix (`listDriverTransactions.ts`, `countDriverTransactions.ts`) (R5.1)
