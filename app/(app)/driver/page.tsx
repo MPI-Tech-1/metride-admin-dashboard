@@ -39,18 +39,21 @@ export default async function Page({
         <PageHeader
           title="Drivers"
           description="Manage and view driver information and performance."
-          actions={
-            <Suspense>
-              <FilterSelect
-                name="status"
-                label="Status"
-                options={approvalStatusOptions}
-              />
-            </Suspense>
-          }
         />
         <Suspense>
-          <DriversTable drivers={drivers} paginationMeta={paginationMeta} />
+          <DriversTable
+            toolbar={
+              <Suspense>
+                <FilterSelect
+                  name="status"
+                  label="Status"
+                  options={approvalStatusOptions}
+                />
+              </Suspense>
+            }
+            drivers={drivers}
+            paginationMeta={paginationMeta}
+          />
         </Suspense>
       </PageShell>
     </AppLayout>

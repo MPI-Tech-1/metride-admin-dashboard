@@ -42,7 +42,10 @@ export default async function Page({
         <PageHeader
           title="Driver payout requests"
           description="Review and process driver withdrawal requests."
-          actions={
+        />
+        <PayoutSectionCards metrics={metrics} />
+        <PayoutsTable
+          toolbar={
             <Suspense>
               <FilterSelect
                 name="status"
@@ -51,9 +54,6 @@ export default async function Page({
               />
             </Suspense>
           }
-        />
-        <PayoutSectionCards metrics={metrics} />
-        <PayoutsTable
           withdrawalRequests={withdrawalRequests}
           paginationMeta={paginationMeta}
         />

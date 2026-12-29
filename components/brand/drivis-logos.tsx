@@ -67,3 +67,25 @@ export function DrivisLogoSquare({ className, priority, fill }: LogoProps) {
     />
   )
 }
+
+/**
+ * The figures on a white circle, so they read on light and dark backgrounds.
+ * Set the size with `className`. The inset keeps their tips inside the circle.
+ */
+export function DrivisLogoBadge({
+  className,
+  priority,
+}: Pick<LogoProps, "className" | "priority">) {
+  return (
+    <span
+      className={cn(
+        "relative block size-9 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-black/10",
+        className
+      )}
+    >
+      <span className="absolute inset-[11%]">
+        <DrivisLogoMark fill priority={priority} />
+      </span>
+    </span>
+  )
+}

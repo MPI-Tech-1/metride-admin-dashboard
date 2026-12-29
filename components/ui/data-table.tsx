@@ -60,6 +60,8 @@ interface DataTableProps<TData> {
   getRowHref?: (row: TData) => string
   initialColumnVisibility?: VisibilityState
   onRowClick?: (row: TData) => void
+  /** Search and filters, shown at the top of the table card. */
+  toolbar?: React.ReactNode
 }
 
 const INTERACTIVE_SELECTOR =
@@ -74,6 +76,7 @@ export function DataTable<TData>({
   getRowHref,
   initialColumnVisibility,
   onRowClick,
+  toolbar,
 }: DataTableProps<TData>) {
   const router = useRouter()
 
@@ -134,16 +137,22 @@ export function DataTable<TData>({
   const canNextPage = paginationMeta.currentPage < paginationMeta.lastPage
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      {/* Toolbar */}
-      <div className="flex items-center justify-end">
+    <div className="w-full min-w-0 overflow-hidden rounded-xl border bg-card shadow-xs">
+      <div className="flex flex-wrap items-start gap-2 border-b px-3 py-2.5">
+        <div className="flex min-h-9 min-w-0 flex-1 items-center">
+          {toolbar ?? (
+            <p className="px-2 text-sm text-muted-foreground tabular-nums">
+              {paginationMeta.total.toLocaleString("en-NG")}{" "}
+              {paginationMeta.total === 1 ? "record" : "records"}
+            </p>
+          )}
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm">
+            <Button variant="ghost" className="ml-auto text-muted-foreground">
               <IconLayoutColumns />
-              <span className="hidden lg:inline">Customize Columns</span>
-              <span className="lg:hidden">Columns</span>
-              <IconChevronDown />
+              <span className="sr-only sm:not-sr-only">Columns</span>
+              <IconChevronDown className="hidden sm:block" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
@@ -168,152 +177,142 @@ export function DataTable<TData>({
         </DropdownMenu>
       </div>
 
-      {/* Table */}
-      <div className="flex min-w-0 flex-col gap-4">
-        <div className="overflow-hidden rounded-xl border bg-card">
-          <Table>
-            <TableHeader className="sticky top-0 z-10 bg-muted">
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} colSpan={header.colSpan}>
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext()
-                          )}
-                    </TableHead>
-                  ))}
-                </TableRow>
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead key={header.id} colSpan={header.colSpan}>
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                </TableHead>
               ))}
-            </TableHeader>
-            <TableBody>
-              {table.getRowModel().rows?.length ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow
-                    key={row.id}
-                    data-state={row.getIsSelected() && "selected"}
-                    className={
-                      getRowHref || onRowClick ? "cursor-pointer" : undefined
-                    }
-                    onClick={(e) => {
-                      if (getRowHref)
-                        handleRowClick(e, getRowHref(row.original))
-                      else onRowClick?.(row.original)
-                    }}
-                    onAuxClick={
-                      getRowHref
-                        ? (e) => handleRowClick(e, getRowHref(row.original))
-                        : undefined
-                    }
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={columns.length}
-                    className="h-32 text-center text-sm text-muted-foreground"
-                  >
-                    No records found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </div>
-
-        {/* Pagination */}
-        <div className="flex items-center justify-between">
-          <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-            {paginationMeta.total === 0
-              ? "No records"
-              : `Showing ${(paginationMeta.currentPage - 1) * paginationMeta.perPage + 1}–${Math.min(
-                  paginationMeta.currentPage * paginationMeta.perPage,
-                  paginationMeta.total
-                )} of ${paginationMeta.total.toLocaleString()}`}
-          </div>
-          <div className="flex w-full items-center gap-8 lg:w-fit">
-            <div className="hidden items-center gap-2 lg:flex">
-              <Label
-                htmlFor="rows-per-page"
-                className="text-sm font-normal text-muted-foreground"
-              >
-                Rows per page
-              </Label>
-              <Select
-                value={`${paginationMeta.perPage}`}
-                onValueChange={(value) => {
-                  onPageSizeChange(Number(value))
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                data-state={row.getIsSelected() && "selected"}
+                className={
+                  getRowHref || onRowClick ? "cursor-pointer" : undefined
+                }
+                onClick={(e) => {
+                  if (getRowHref) handleRowClick(e, getRowHref(row.original))
+                  else onRowClick?.(row.original)
                 }}
+                onAuxClick={
+                  getRowHref
+                    ? (e) => handleRowClick(e, getRowHref(row.original))
+                    : undefined
+                }
               >
-                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
-                  <SelectValue placeholder={paginationMeta.perPage} />
-                </SelectTrigger>
-                <SelectContent side="top">
-                  {[10, 20, 30, 40, 50].map((pageSize) => (
-                    <SelectItem key={pageSize} value={`${pageSize}`}>
-                      {pageSize}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableRow>
+              <TableCell
+                colSpan={columns.length}
+                className="h-32 text-center text-sm text-muted-foreground"
+              >
+                No records found.
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
 
-            <div className="flex w-fit items-center justify-center text-sm text-muted-foreground">
-              Page {paginationMeta.currentPage} of {paginationMeta.lastPage}
-            </div>
+      <div className="flex items-center justify-between border-t px-5 py-2.5 text-sm">
+        <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
+          {paginationMeta.total === 0
+            ? "No records"
+            : `Showing ${(paginationMeta.currentPage - 1) * paginationMeta.perPage + 1}–${Math.min(
+                paginationMeta.currentPage * paginationMeta.perPage,
+                paginationMeta.total
+              )} of ${paginationMeta.total.toLocaleString()}`}
+        </div>
+        <div className="flex w-full items-center gap-8 lg:w-fit">
+          <div className="hidden items-center gap-2 lg:flex">
+            <Label
+              htmlFor="rows-per-page"
+              className="text-sm font-normal text-muted-foreground"
+            >
+              Rows per page
+            </Label>
+            <Select
+              value={`${paginationMeta.perPage}`}
+              onValueChange={(value) => {
+                onPageSizeChange(Number(value))
+              }}
+            >
+              <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                <SelectValue placeholder={paginationMeta.perPage} />
+              </SelectTrigger>
+              <SelectContent side="top">
+                {[10, 20, 30, 40, 50].map((pageSize) => (
+                  <SelectItem key={pageSize} value={`${pageSize}`}>
+                    {pageSize}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-            <div className="ml-auto flex items-center gap-2 lg:ml-0">
-              <Button
-                variant="outline"
-                className="hidden h-8 w-8 p-0 lg:flex"
-                onClick={() => onPageChange(paginationMeta.firstPage)}
-                disabled={!canPreviousPage}
-              >
-                <span className="sr-only">Go to first page</span>
-                <IconChevronsLeft />
-              </Button>
-              <Button
-                variant="outline"
-                className="size-8"
-                size="icon"
-                onClick={() => onPageChange(paginationMeta.currentPage - 1)}
-                disabled={!canPreviousPage}
-              >
-                <span className="sr-only">Go to previous page</span>
-                <IconChevronLeft />
-              </Button>
-              <Button
-                variant="outline"
-                className="size-8"
-                size="icon"
-                onClick={() => onPageChange(paginationMeta.currentPage + 1)}
-                disabled={!canNextPage}
-              >
-                <span className="sr-only">Go to next page</span>
-                <IconChevronRight />
-              </Button>
-              <Button
-                variant="outline"
-                className="hidden size-8 lg:flex"
-                size="icon"
-                onClick={() => onPageChange(paginationMeta.lastPage)}
-                disabled={!canNextPage}
-              >
-                <span className="sr-only">Go to last page</span>
-                <IconChevronsRight />
-              </Button>
-            </div>
+          <div className="flex w-fit items-center justify-center text-sm text-muted-foreground">
+            Page {paginationMeta.currentPage} of {paginationMeta.lastPage}
+          </div>
+
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <Button
+              variant="outline"
+              className="hidden h-8 w-8 p-0 lg:flex"
+              onClick={() => onPageChange(paginationMeta.firstPage)}
+              disabled={!canPreviousPage}
+            >
+              <span className="sr-only">Go to first page</span>
+              <IconChevronsLeft />
+            </Button>
+            <Button
+              variant="outline"
+              className="size-8"
+              size="icon"
+              onClick={() => onPageChange(paginationMeta.currentPage - 1)}
+              disabled={!canPreviousPage}
+            >
+              <span className="sr-only">Go to previous page</span>
+              <IconChevronLeft />
+            </Button>
+            <Button
+              variant="outline"
+              className="size-8"
+              size="icon"
+              onClick={() => onPageChange(paginationMeta.currentPage + 1)}
+              disabled={!canNextPage}
+            >
+              <span className="sr-only">Go to next page</span>
+              <IconChevronRight />
+            </Button>
+            <Button
+              variant="outline"
+              className="hidden size-8 lg:flex"
+              size="icon"
+              onClick={() => onPageChange(paginationMeta.lastPage)}
+              disabled={!canNextPage}
+            >
+              <span className="sr-only">Go to last page</span>
+              <IconChevronsRight />
+            </Button>
           </div>
         </div>
       </div>

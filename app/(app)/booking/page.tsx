@@ -50,19 +50,22 @@ export default async function Page({
         <PageHeader
           title="Bookings"
           description="View and manage all customer ride bookings."
-          actions={
-            <Suspense>
-              <FilterSelect
-                name="status"
-                label="Status"
-                options={bookingFilterOptions}
-              />
-            </Suspense>
-          }
         />
         <BookingSectionCards metrics={metrics} />
         <Suspense>
-          <BookingsTable bookings={bookings} paginationMeta={paginationMeta} />
+          <BookingsTable
+            toolbar={
+              <Suspense>
+                <FilterSelect
+                  name="status"
+                  label="Status"
+                  options={bookingFilterOptions}
+                />
+              </Suspense>
+            }
+            bookings={bookings}
+            paginationMeta={paginationMeta}
+          />
         </Suspense>
       </PageShell>
     </AppLayout>

@@ -9,6 +9,7 @@ import { DriverWithdrawalRequestDTO } from "@/actions/wallet/listDriverWithdrawa
 import { formatNaira } from "@/lib/format-currency"
 import approveWithdrawalRequest from "@/actions/wallet/approveWithdrawalRequest"
 import rejectWithdrawalRequest from "@/actions/wallet/rejectWithdrawalRequest"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -87,9 +88,7 @@ export const payoutsColumns: ColumnDef<DriverWithdrawalRequestDTO>[] = [
     id: "Driver",
     accessorKey: "driver",
     header: "Driver",
-    cell: ({ row }) => (
-      <span className="font-medium">{row.original.driver.fullName}</span>
-    ),
+    cell: ({ row }) => <PersonCell name={row.original.driver.fullName} />,
   },
   {
     id: "Amount",

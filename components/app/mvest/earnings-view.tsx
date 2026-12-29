@@ -135,7 +135,7 @@ export function EarningsView({
         <MetricCard label="Paid" value={formatNaira(summary.paidAmount)} />
       </MetricGrid>
 
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
         <Table className="min-w-[1180px]">
           <TableHeader>
             <TableRow>

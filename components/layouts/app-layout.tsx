@@ -29,7 +29,7 @@ export default function Layout({ children, breadcrumbs }: LayoutProps) {
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 backdrop-blur">
+          <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 backdrop-blur-md">
             <div className="flex min-w-0 items-center gap-2 px-4 lg:px-6">
               <SidebarTrigger className="-ml-1 text-muted-foreground" />
               <Separator
@@ -69,7 +69,9 @@ export default function Layout({ children, breadcrumbs }: LayoutProps) {
               </Breadcrumb>
             </div>
           </header>
-          <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 pt-2 pb-4 lg:px-6">{children}</div>
+          <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 pt-2 pb-4 lg:px-6">
+            {children}
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

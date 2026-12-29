@@ -11,8 +11,8 @@ import { ListBookingDTO } from "@/actions/bookings/listBookings"
 import cancelBooking from "@/actions/bookings/cancelBooking"
 import completeBooking from "@/actions/bookings/completeBooking"
 import { AssignDriverModal } from "@/components/app/booking/assign-driver-modal"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -162,12 +162,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
     header: "Customer",
     cell: ({ row }) => {
       const { firstName, lastName, email } = row.original.customer
-      return (
-        <div className="min-w-[140px]">
-          <p className="font-medium">{`${firstName} ${lastName}`}</p>
-          <p className="text-xs text-muted-foreground">{email}</p>
-        </div>
-      )
+      return <PersonCell name={`${firstName} ${lastName}`} detail={email} />
     },
   },
   {
@@ -175,9 +170,7 @@ export const bookingColumns: ColumnDef<ListBookingDTO>[] = [
     accessorKey: "typeOfBooking",
     header: "Type",
     cell: ({ row }) => (
-      <Badge variant="outline" className="capitalize">
-        {row.original.typeOfBooking}
-      </Badge>
+      <span className="capitalize">{row.original.typeOfBooking}</span>
     ),
   },
   {

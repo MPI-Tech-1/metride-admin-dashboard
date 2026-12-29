@@ -31,7 +31,7 @@ export function SegmentedFilter({
       role="group"
       aria-label={label}
       aria-busy={isPending}
-      className="inline-flex h-9 w-fit items-center rounded-lg bg-muted p-1"
+      className="inline-flex h-8 w-fit items-center rounded-lg bg-muted p-0.5"
     >
       {options.map((option) => {
         const isCurrent = option.value === current
@@ -46,8 +46,9 @@ export function SegmentedFilter({
               })
             }
             className={cn(
-              "h-full rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-              isCurrent && "bg-card text-foreground ring-1 ring-border"
+              "h-full rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+              isCurrent &&
+                "bg-card text-foreground shadow-xs ring-1 ring-border"
             )}
           >
             {option.label}

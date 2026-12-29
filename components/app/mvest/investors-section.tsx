@@ -224,7 +224,7 @@ export function InvestorsSection({ investors }: { investors: InvestorDTO[] }) {
         }
       />
 
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
         <Table>
           <TableHeader>
             <TableRow>

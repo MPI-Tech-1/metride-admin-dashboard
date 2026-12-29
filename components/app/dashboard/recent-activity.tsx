@@ -1,8 +1,8 @@
-import Link from "next/link"
+import { IconCar, IconPackage } from "@tabler/icons-react"
 
 import type { Activity } from "@/actions/dashboard/operationsDashboard"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { StatusBadge } from "@/components/app/common/status-badge"
-import { Badge } from "@/components/ui/badge"
 import {
   Table,
   TableBody,
@@ -15,16 +15,26 @@ import { DELIVERY_STATUS_LABELS } from "@/lib/deliveries"
 import { formatDateTime } from "@/lib/format-date"
 
 const KINDS = {
-  ride: { label: "Ride", path: "/booking" },
-  delivery: { label: "Delivery", path: "/deliveries" },
+  ride: { label: "Ride", icon: IconCar, path: "/booking" },
+  delivery: { label: "Delivery", icon: IconPackage, path: "/deliveries" },
 } as const
 
 const deliveryLabels: Record<string, string | undefined> =
   DELIVERY_STATUS_LABELS
 
+function ActivityKind({ type }: { type: Activity["type"] }) {
+  const { label, icon: Icon } = KINDS[type]
+  return (
+    <span className="flex items-center gap-1.5">
+      <Icon aria-hidden className="size-4 text-muted-foreground" />
+      {label}
+    </span>
+  )
+}
+
 export function RecentActivity({ activity }: { activity: Activity[] }) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
       <Table>
         <TableHeader>
           <TableRow>
@@ -50,15 +60,13 @@ export function RecentActivity({ activity }: { activity: Activity[] }) {
             activity.map((item) => (
               <TableRow key={item.identifier}>
                 <TableCell>
-                  <Link
+                  <PersonCell
+                    name={item.customerName ?? "Deleted customer"}
                     href={`${KINDS[item.type].path}/${item.identifier}`}
-                    className="font-medium underline-offset-4 hover:underline"
-                  >
-                    {item.customerName ?? "Deleted customer"}
-                  </Link>
+                  />
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline">{KINDS[item.type].label}</Badge>
+                  <ActivityKind type={item.type} />
                 </TableCell>
                 <TableCell>
                   <div className="max-w-60 min-w-36">

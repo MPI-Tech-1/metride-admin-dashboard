@@ -41,7 +41,10 @@ function matchesPath(pathname: string, url: string): boolean {
 }
 
 /** The most specific nav URL matching the current path, so only one link lights up. */
-function findActiveUrl(sections: NavSection[], pathname: string): string | null {
+function findActiveUrl(
+  sections: NavSection[],
+  pathname: string
+): string | null {
   let best: string | null = null
   for (const section of sections) {
     for (const item of section.items) {
@@ -72,12 +75,12 @@ function renderNavItem(item: NavItem, activeUrl: string | null) {
               tooltip={item.title}
               className={cn(
                 hasActiveChild &&
-                  "font-medium group-data-[collapsible=icon]:bg-primary/10 group-data-[collapsible=icon]:text-primary"
+                  "font-medium text-sidebar-accent-foreground group-data-[collapsible=icon]:bg-sidebar-accent [&>svg:first-child]:text-sidebar-primary"
               )}
             >
               {item.icon && <item.icon />}
               <span>{item.title}</span>
-              <ChevronRight className="ml-auto text-muted-foreground transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              <ChevronRight className="ml-auto text-sidebar-muted transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
             </SidebarMenuButton>
           </CollapsibleTrigger>
           <CollapsibleContent>
@@ -128,7 +131,7 @@ export function NavMain({ sections }: { sections: NavSection[] }) {
           key={section.label}
           className={cn(sectionIndex > 0 && "pt-0")}
         >
-          <SidebarGroupLabel className="text-muted-foreground">
+          <SidebarGroupLabel className="text-sidebar-muted">
             {section.label}
           </SidebarGroupLabel>
           <SidebarMenu>

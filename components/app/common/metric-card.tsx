@@ -5,7 +5,6 @@ import {
 } from "@tabler/icons-react"
 
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
 function TrendBadge({
@@ -45,6 +44,7 @@ interface MetricCardProps {
   lowerIsBetter?: boolean
 }
 
+/** One figure. Must be inside a `MetricGrid`, which draws the card around it. */
 export function MetricCard({
   label,
   value,
@@ -56,33 +56,31 @@ export function MetricCard({
   const hasTrend = typeof trend === "number" && Number.isFinite(trend)
 
   return (
-    <Card className="gap-2 px-5">
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-sm text-muted-foreground">{label}</p>
+    <div className="-mr-px -mb-px flex min-w-0 flex-col gap-1.5 border-r border-b px-4 py-3.5 @max-4xl/main:last:odd:col-span-2 @2xl/main:px-5 @2xl/main:py-4">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
         {icon ? (
-          <span
-            aria-hidden
-            className="mt-0.5 shrink-0 text-muted-foreground [&>svg]:size-4"
-          >
+          <span aria-hidden className="shrink-0 [&>svg]:size-4">
             {icon}
           </span>
         ) : null}
+        <p>{label}</p>
       </div>
-      <p className="text-2xl font-semibold tracking-tight break-words tabular-nums">
+      <p className="text-2xl font-semibold tracking-tight break-words tabular-nums @2xl/main:text-[1.75rem] @2xl/main:leading-9">
         {typeof value === "number" ? value.toLocaleString("en-NG") : value}
       </p>
       {hasTrend || hint ? (
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           {hasTrend ? (
             <TrendBadge percent={trend} lowerIsBetter={lowerIsBetter} />
           ) : null}
           {hint ? <span>{hint}</span> : null}
         </div>
       ) : null}
-    </Card>
+    </div>
   )
 }
 
+/** One card divided into figures. Each figure draws its own right and bottom line. */
 export function MetricGrid({
   className,
   ...props
@@ -90,7 +88,7 @@ export function MetricGrid({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-4 @md/main:grid-cols-2 @4xl/main:grid-cols-4",
+        "grid grid-cols-2 overflow-hidden rounded-xl border bg-card shadow-xs @4xl/main:grid-cols-4",
         className
       )}
       {...props}

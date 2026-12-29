@@ -1,11 +1,12 @@
 "use client"
 
+import { IconChevronDown, IconTable } from "@tabler/icons-react"
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
-  Line,
-  LineChart,
   XAxis,
   YAxis,
 } from "recharts"
@@ -32,17 +33,18 @@ import { formatNaira } from "@/lib/format-currency"
 
 /** Checked for colour blindness against the light and the dark card. */
 const countConfig = {
-  rides: { label: "Rides", theme: { light: "#257de0", dark: "#338ced" } },
+  rides: { label: "Rides", theme: { light: "#b8860b", dark: "#c4922a" } },
   deliveries: {
     label: "Deliveries",
-    theme: { light: "#f47230", dark: "#e76624" },
+    theme: { light: "#3b6ea8", dark: "#4a8ac8" },
   },
 } satisfies ChartConfig
 
 const moneyConfig = {
   moneyCollected: {
     label: "Money collected",
-    theme: { light: "#257de0", dark: "#338ced" },
+    // Neither rides nor deliveries, so it borrows neither of their colours.
+    theme: { light: "#57524b", dark: "#a8a196" },
   },
 } satisfies ChartConfig
 
@@ -86,13 +88,14 @@ export function TrendCharts({ days }: { days: TrendDay[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 @4xl/main:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @4xl/main:grid-cols-5">
         <SectionCard
+          className="@4xl/main:col-span-3"
           title="Rides and deliveries per day"
           description={`${total("rides").toLocaleString("en-NG")} rides and ${total("deliveries").toLocaleString("en-NG")} deliveries`}
         >
           <ChartContainer config={countConfig} className="h-64 w-full">
-            <LineChart accessibilityLayer data={days} margin={chartMargin}>
+            <AreaChart accessibilityLayer data={days} margin={chartMargin}>
               <CartesianGrid vertical={false} />
               <XAxis {...xAxisProps} />
               <YAxis {...yAxisProps} width={36} allowDecimals={false} />
@@ -106,23 +109,26 @@ export function TrendCharts({ days }: { days: TrendDay[] }) {
               />
               <ChartLegend content={<ChartLegendContent />} itemSorter={null} />
               {(["rides", "deliveries"] as const).map((name) => (
-                <Line
+                <Area
                   key={name}
                   dataKey={name}
                   stroke={`var(--color-${name})`}
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  fill={`var(--color-${name})`}
+                  fillOpacity={0.08}
                   dot={false}
                   activeDot={{ r: 4, stroke: "var(--card)", strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               ))}
-            </LineChart>
+            </AreaChart>
           </ChartContainer>
         </SectionCard>
 
         <SectionCard
+          className="@4xl/main:col-span-2"
           title="Money collected per day"
           description={`${formatNaira(total("moneyCollected"))} in payments less refunds, not profit`}
         >
@@ -162,9 +168,14 @@ export function TrendCharts({ days }: { days: TrendDay[] }) {
         </SectionCard>
       </div>
 
-      <details className="rounded-xl border bg-card">
-        <summary className="cursor-pointer rounded-xl px-5 py-3 text-sm font-medium focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+      <details className="group rounded-xl border bg-card shadow-xs">
+        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+          <IconTable aria-hidden className="size-4 text-muted-foreground" />
           Show these figures as a table
+          <IconChevronDown
+            aria-hidden
+            className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180"
+          />
         </summary>
         <div className="max-h-96 overflow-y-auto border-t">
           <Table>

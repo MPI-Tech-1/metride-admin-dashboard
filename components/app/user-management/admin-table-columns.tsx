@@ -9,6 +9,7 @@ import {
 } from "@tabler/icons-react"
 
 import type { AdminListItemDTO } from "@/actions/userManagement/listAdmins"
+import { PersonCell } from "@/components/app/common/person-cell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -36,12 +37,10 @@ export function buildAdminColumns(
       cell: ({ row }) => {
         const isMe = ctx.currentUserId === row.original.identifier
         return (
-          <div className="flex items-center gap-2">
-            <span className="font-medium">
-              {row.original.firstName} {row.original.lastName}
-            </span>
-            {isMe ? <Badge variant="outline">You</Badge> : null}
-          </div>
+          <PersonCell
+            name={`${row.original.firstName} ${row.original.lastName}`}
+            detail={isMe ? "You" : undefined}
+          />
         )
       },
     },
